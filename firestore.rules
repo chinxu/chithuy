@@ -1,0 +1,58 @@
+rules_version = '2';
+// Luật bảo mật Firestore cho web "Hành trình Tu từ 7"
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function myRole() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
+    function isTeacher() { return signedIn() && myRole() == 'teacher'; }
+
+    // Mã giáo viên: chỉ quản trị tạo trong Firebase Console, không ai đọc được từ web
+    match /teacherKeys/{key} { allow read, write: if false; }
+
+    // Hồ sơ tài khoản
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isTeacher());
+      allow create: if signedIn() && request.auth.uid == uid && (
+        request.resource.data.role == 'student' ||
+        (request.resource.data.role == 'teacher' &&
+         exists(/databases/$(database)/documents/teacherKeys/$(request.resource.data.teacherKey))));
+      allow update: if signedIn() && request.auth.uid == uid && request.resource.data.role == resource.data.role;
+    }
+
+    // Tiến độ học (bạn cùng lớp đọc được để xếp hạng; chỉ chủ tài khoản được ghi)
+    match /progress/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Lớp học: ai cũng kiểm tra được mã lớp khi đăng ký; chỉ giáo viên tạo/sửa lớp của mình
+    match /classes/{cid} {
+      allow get: if true;
+      allow list: if signedIn();
+      allow create: if isTeacher() && request.resource.data.teacherUid == request.auth.uid;
+      allow update, delete: if isTeacher() && resource.data.teacherUid == request.auth.uid;
+    }
+
+    // Nhận xét, nhắc nhở: giáo viên gửi; học sinh chỉ đọc thư của mình và đánh dấu đã xem
+    match /comments/{id} {
+      allow read: if signedIn() && (resource.data.studentUid == request.auth.uid || isTeacher());
+      allow create, delete: if isTeacher();
+      allow update: if isTeacher() || (signedIn() && resource.data.studentUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']));
+    }
+
+    // Bài kiểm tra
+    match /tests/{id} {
+      allow read: if signedIn();
+      allow write: if isTeacher();
+    }
+
+    // Bài làm: học sinh tạo và nộp bài của mình đúng một lần; giáo viên xem và xóa
+    match /submissions/{id} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isTeacher());
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.submitted == false;
+      allow update: if signedIn() && resource.data.uid == request.auth.uid && resource.data.submitted != true;
+      allow delete: if isTeacher();
+    }
+  }
+}

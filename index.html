@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hành trình Tu từ 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* ===== CẤU HÌNH FIREBASE =====
+   Dán firebaseConfig của dự án Firebase vào đây (xem HUONG DAN CAI DAT.md).
+   Để trống apiKey = CHẾ ĐỘ CHẠY THỬ: dữ liệu chỉ lưu trên trình duyệt của máy đang mở. */
+window.FIREBASE_CONFIG = { apiKey: "", authDomain: "", projectId: "", appId: "" };
+</script>
+<style>
+/* VOICE: vui, khích lệ, như một trò chơi lớp học cho học sinh lớp 7; phần giáo viên gọn và rõ như sổ điểm
+   IDEA: bản đồ hành trình 4 chặng, mỗi biện pháp tu từ là một cửa ải; linh vật chú cò đội nón lá
+   PICTURE: con đường uốn lượn các nút bài học; huy hiệu tròn như mề đay
+   COLOUR+TYPE: nền trắng, mỗi chặng một màu phẳng (ngọc, san hô, chàm, vàng nghệ); Baloo 2 + Be Vietnam Pro
+   LAYOUT: thanh bên (máy tính) hoặc thanh dưới (điện thoại); một cột nội dung chính */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121722);--ink:light-dark(#1c2230,#eef1f7);--mute:light-dark(#6a7385,#9aa4b8);--line:light-dark(#e3e7ee,#2a3243);--card:light-dark(#f6f8fb,#1a2130);--ok:#2fae5b;--okbg:light-dark(#e3f7ea,#143522);--bad:#e5484d;--badbg:light-dark(#fde8e8,#3a1719);--warn:#e09a12;--c1:#0f9e99;--c2:#ef6448;--c3:#4656d8;--c4:#e09a12;--acc:var(--c1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:700;font-size:16px;background:var(--acc);color:#fff;box-shadow:0 4px 0 rgb(0 0 0/.22);min-height:46px;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgb(0 0 0/.22)}.btn:disabled{background:var(--line);color:var(--mute);box-shadow:none;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}.btn.sm{min-height:38px;padding:7px 14px;font-size:14px;border-radius:11px}
+.btn.red{background:var(--bad)}
+input,select,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--bg);font-size:16px}
+textarea{min-height:90px;resize:vertical}label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none}
+.muted{color:var(--mute)}.hide{display:none!important}
+.card{background:var(--card);border-radius:18px;padding:18px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;z-index:60;font-weight:600;max-width:90vw}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3-1-3 0-6 1-9z" fill="#ff8a1f"/><path d="M12 13c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 2-3 0 1 1 1 1 1 0-1-.4-2 0-3z" fill="#ffd23f"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffc531" stroke="#e8a20c" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff4b6a"/><ellipse cx="8.2" cy="8.6" rx="1.6" ry="1.1" fill="#fff" opacity=".6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z" fill="#fff"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.4 9.3l6-.7z" fill="#fff"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M10 14h4l1 4H9zM7 21h10v-3H7z" fill="#fff"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2" fill="currentColor"/><rect x="9" y="2" width="6" height="4" rx="1" fill="currentColor" stroke="var(--bg)" stroke-width="1.5"/><path d="M8.5 12l2 2 4-4M8.5 18h7" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="medal" viewBox="0 0 24 24"><path d="M7 2h4l2 6H9zM13 2h4l-2 6h-2z" fill="currentColor" opacity=".7"/><circle cx="12" cy="15" r="7" fill="currentColor"/><path d="M12 11l1.3 2.6 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4z" fill="var(--bg)"/></symbol>
+<symbol id="rank" viewBox="0 0 24 24"><path d="M2 21v-7h6v7zM9 21V8h6v13zM16 21v-10h6v10z" fill="currentColor"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="currentColor"/><path d="M3 6l9 7 9-7" stroke="var(--bg)" stroke-width="2" fill="none"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" fill="currentColor"/><path d="M1 21a8 8 0 0 1 16 0z" fill="currentColor"/><circle cx="17.5" cy="7" r="3" fill="currentColor" opacity=".6"/><path d="M17 12a6 6 0 0 1 6 7h-5a9 9 0 0 0-3-6.6z" fill="currentColor" opacity=".6"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="co" viewBox="0 0 120 140"><ellipse cx="60" cy="134" rx="30" ry="5" fill="#000" opacity=".12"/><path d="M52 104v28M66 104v28M46 132h10M60 132h10" stroke="#f29a38" stroke-width="4" stroke-linecap="round"/><ellipse cx="62" cy="86" rx="34" ry="24" fill="#fff" stroke="#c9d3df" stroke-width="2"/><path d="M80 78c14 2 22 10 24 22-10-6-18-6-26-8z" fill="#2b3245"/><path d="M50 84c-6-14-8-30-2-42" fill="none" stroke="#c9d3df" stroke-width="15" stroke-linecap="round"/><path d="M50 84c-6-14-8-30-2-42" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/><circle cx="50" cy="38" r="15" fill="#fff" stroke="#c9d3df" stroke-width="2"/><path d="M36 38L6 46l30 0z" fill="#f29a38"/><circle cx="48" cy="35" r="3.2" fill="#1c2230"/><circle cx="49" cy="34" r="1" fill="#fff"/><path d="M28 26L50 6l22 20z" fill="#e7c46a" stroke="#b98d2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M35 22h30M42 15h16" stroke="#b98d2e" stroke-width="1.2"/><circle cx="57" cy="44" r="3" fill="#ff9aa8" opacity=".7"/></symbol>
+</defs></svg>
+<style>
+.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--c1)}
+.auth .art{display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:40px;text-align:center}
+.auth .art svg{width:min(260px,60%);height:auto;animation:bob 3s ease-in-out infinite}.auth .art h1{font-size:clamp(34px,5vw,52px);margin-top:14px}.auth .art p{opacity:.9;max-width:420px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.auth .pane{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.auth form{width:100%;max-width:400px}.auth h2{font-size:32px;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:14px;padding:4px;gap:4px;margin:14px 0 4px}
+.seg button{border:0;background:none;border-radius:11px;padding:10px;font-weight:700;min-height:44px;color:var(--mute)}.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.err{color:var(--bad);font-weight:600;min-height:24px;margin-top:10px}
+.demo{margin-top:22px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:14px}.demo .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media(max-width:760px){.auth{grid-template-columns:1fr}.auth .art{padding:28px 20px 20px}.auth .art svg{width:120px}.auth .art p{display:none}}
+</style>
+<section class="auth hide" id="authV">
+  <div class="art"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#co"/></svg><h1>Hành trình Tu từ 7</h1><p>Học biện pháp tu từ Ngữ văn 7 mỗi ngày một chút: vượt 14 cửa ải, nhận huy hiệu, đua XP cùng cả lớp.</p></div>
+  <div class="pane"><form id="authF" novalidate>
+    <h2 id="aTitle">Đăng nhập</h2><div class="muted" id="aSub">Chào mừng em quay lại!</div>
+    <div class="seg" id="roleSeg"><button type="button" data-r="student" class="on">Học sinh</button><button type="button" data-r="teacher">Giáo viên</button></div>
+    <div id="regOnly" class="hide"><label class="f" for="aName">Họ và tên</label><input id="aName" autocomplete="name">
+      <label class="f" for="aCode" id="aCodeL">Mã lớp (giáo viên cung cấp)</label><input id="aCode" autocomplete="off" style="text-transform:uppercase"></div>
+    <label class="f" for="aUser">Tên đăng nhập</label><input id="aUser" autocomplete="username" autocapitalize="none" placeholder="vd: an.nguyen">
+    <label class="f" for="aPass">Mật khẩu</label><input id="aPass" type="password" autocomplete="current-password" placeholder="Ít nhất 6 ký tự">
+    <div class="err" id="aErr" role="alert"></div>
+    <button class="btn" style="width:100%" id="aGo">Đăng nhập</button>
+    <p style="text-align:center;margin:14px 0 0"><button type="button" class="btn ghost sm" id="aSwap">Chưa có tài khoản? Đăng ký</button></p>
+    <div class="demo hide" id="demoBox"><b>Chế độ chạy thử</b> · dữ liệu chỉ lưu trên máy này. Đăng nhập nhanh (mật khẩu 123456):<div class="row" id="demoBtns"></div></div>
+  </form></div>
+</section>
+
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{border-right:2px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font-family:"Baloo 2";font-weight:800;font-size:26px;color:var(--c1);padding:0 12px 14px}
+.nav{display:flex;align-items:center;gap:14px;border:2px solid transparent;background:none;border-radius:14px;padding:10px 12px;font-weight:700;color:var(--mute);min-height:48px;text-align:left;position:relative}
+.nav.on{border-color:color-mix(in srgb,var(--c1) 45%,transparent);background:color-mix(in srgb,var(--c1) 10%,transparent);color:var(--c1)}
+.nav .dot{position:absolute;left:30px;top:6px;background:var(--bad);color:#fff;font-size:11px;border-radius:9px;padding:0 6px;line-height:17px}
+.side .me{margin-top:auto;padding:10px 12px;font-size:14px;border-top:2px solid var(--line)}
+.main{padding:0 0 90px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);background:var(--bg);border-bottom:2px solid var(--line)}
+.top .ttl{margin-right:auto;font-family:"Baloo 2";font-weight:800;font-size:22px}
+.stat{display:flex;align-items:center;gap:5px;font-weight:700;font-size:17px}
+.view{max-width:860px;margin:0 auto;padding:22px max(4vw,16px)}
+.view h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px;background:var(--bg);border-right:0;border-top:2px solid var(--line);z-index:15}
+ .brand,.side .me{display:none}.nav{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;min-width:56px}.nav .dot{left:auto;right:6px}}
+</style>
+<div class="app hide" id="appV"><nav class="side" id="side"></nav><div class="main"><header class="top" id="topbar"></header><div id="view"></div></div></div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}.ov.on{display:flex}
+.lhead{display:flex;align-items:center;gap:14px;padding:14px max(4vw,14px);max-width:820px;width:100%;margin:0 auto}
+.prog{height:14px;border-radius:9px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .4s}
+.lhead .prog{flex:1}.xb{border:0;background:none;color:var(--mute);padding:8px;min-width:44px;min-height:44px}
+.lbody{flex:1;overflow-y:auto;padding:8px max(4vw,16px) 24px}.qwrap{max-width:720px;margin:0 auto}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:8px;padding:2px 10px}
+.qp{font-size:clamp(20px,3.4vw,26px);margin:10px 0 14px;font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.2}
+.poem{white-space:pre-line;background:var(--card);border-left:5px solid var(--acc);border-radius:12px;padding:14px 18px;font-size:17px;margin-bottom:18px;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);border-radius:12px;padding:10px 14px;font-weight:600;min-height:46px;text-align:left}
+.chip.sel{border-color:var(--c3);background:color-mix(in srgb,var(--c3) 12%,var(--bg));color:var(--c3)}
+.chip.good{border-color:var(--ok);background:var(--okbg)}.chip.wrong{border-color:var(--bad);background:var(--badbg)}.chip.gone{opacity:.25;pointer-events:none}
+.opts{display:grid;gap:10px}.opts .chip{width:100%;display:flex;gap:12px;align-items:flex-start}
+.opts .chip b{flex:none;width:26px;height:26px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:13px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:16px}
+.pairs div{background:var(--card);border-radius:12px;padding:12px 14px;font-style:italic}.pairs b{font-style:normal;color:var(--acc);display:block}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.mgrid .chips{flex-direction:column}
+.baskets{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.bk{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:96px;background:var(--card);display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.bk>span{font-weight:700;font-size:14px;color:var(--acc)}.bk.hot{border-color:var(--c3)}
+.sent{font-size:20px;line-height:2;margin-bottom:18px}.blank{display:inline-block;min-width:120px;border-bottom:3px solid var(--acc);padding:0 8px;text-align:center;font-weight:700;color:var(--c3)}
+.chat{display:flex;gap:10px;align-items:flex-end;margin-bottom:16px}.chat svg{width:64px;height:76px;flex:none}
+.bub{background:var(--card);border-radius:16px 16px 16px 4px;padding:12px 16px}.bub small{display:block;color:var(--mute)}
+.lfoot{border-top:2px solid var(--line);padding:14px max(4vw,16px)}.lfoot.ok{background:var(--okbg);border-color:transparent}.lfoot.bad{background:var(--badbg);border-color:transparent}
+.fin{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fb{flex:1 1 300px}.fb h3{font-size:24px}.lfoot.ok h3{color:var(--ok)}.lfoot.bad h3{color:var(--bad)}.fb p{margin:4px 0 0;font-size:15px}
+.fin .btn{margin-left:auto;min-width:150px}.lfoot.bad .btn{background:var(--bad)}.lfoot.ok .btn{background:var(--ok)}
+.end{max-width:560px;margin:4vh auto 0;text-align:center}.end>svg{width:130px;height:150px}.end h2{font-size:36px;margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}
+.kpis div{border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center}.kpis b{display:block;font-size:24px;font-family:"Baloo 2"}
+.newb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}.newb .bdg{animation:pop .6s both}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}}
+.timer{font-weight:800;font-family:"Baloo 2";font-size:20px;min-width:64px;text-align:right}.timer.low{color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.shake{animation:shake .25s 2}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="lhead"><button class="xb" id="lClose" aria-label="Thoát"><svg class="i"><use href="#x"/></svg></button><div class="prog"><i id="lp" style="width:0"></i></div><div class="stat" id="lHearts"><svg class="i"><use href="#heart"/></svg><span id="lh">5</span></div><div class="timer hide" id="lTimer"></div></div>
+<div class="lbody" id="lb"></div><div class="lfoot" id="lf"></div></div>
+
+<style>
+.drawer{position:fixed;inset:0;z-index:25;display:none}.drawer.on{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgb(10 14 24/.45)}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(640px,100%);background:var(--bg);overflow-y:auto;padding:18px max(3vw,16px) 40px;box-shadow:-10px 0 30px rgb(0 0 0/.2)}
+</style>
+<div class="drawer" id="drw"><div class="bg" data-close></div><div class="pn" id="drwP"></div></div>
+<style>
+.goal{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center;background:var(--c1);color:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 5px 0 color-mix(in srgb,var(--c1) 60%,#000)}
+.goal h2{font-size:clamp(24px,4vw,32px)}.goal .prog{background:rgb(255 255 255/.3);margin-top:12px}.goal .prog i{background:#ffd23f}
+.goal svg{width:100%;height:auto;animation:bob 3s ease-in-out infinite}
+.notice{display:flex;gap:12px;align-items:center;border:2px solid var(--c2);border-radius:16px;padding:12px 14px;margin-top:14px;background:color-mix(in srgb,var(--c2) 8%,var(--bg))}
+.notice .btn{margin-left:auto}
+.path{padding:4px 0 20px}
+.sec{border-radius:20px;padding:16px 20px;color:#fff;background:var(--sc);margin:26px 0 8px;box-shadow:0 5px 0 rgb(0 0 0/.15)}
+.sec small{opacity:.88;font-weight:600}.sec h3{font-size:23px;margin-top:2px}
+.unit{display:flex;flex-direction:column;align-items:center;padding:6px 0}
+.ulab{font-weight:700;color:var(--mute);font-size:14px;margin:14px 0 6px}
+.nodes{display:flex;gap:22px;align-items:center}
+.node{position:relative;width:74px;height:70px;border:0;border-radius:50%;background:var(--sc);box-shadow:0 7px 0 color-mix(in srgb,var(--sc) 60%,#000);display:grid;place-items:center}
+.node svg{width:32px;height:32px}.node.g{width:56px;height:54px;background:color-mix(in srgb,var(--sc) 55%,#fff)}.node.g svg{width:24px;height:24px}
+.node.lock{background:var(--line);box-shadow:0 6px 0 color-mix(in srgb,var(--line) 70%,#000);color:var(--mute);cursor:default}
+.node.done::after{content:attr(data-p);position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:#ffc531;color:#5a3d00;font-size:12px;font-weight:800;border-radius:10px;padding:1px 8px}
+.node.next{animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.07)}}
+.node.trophy{width:92px;height:84px;border-radius:26px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:18px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border:2px solid var(--line);border-radius:18px;padding:14px 10px}
+.bdg .m{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--bc);color:#fff;font-family:"Baloo 2";font-weight:800;font-size:22px;box-shadow:0 5px 0 color-mix(in srgb,var(--bc) 60%,#000),inset 0 -6px 0 rgb(0 0 0/.12);border:4px solid color-mix(in srgb,var(--bc) 40%,#fff)}
+.bdg b{font-size:15px;line-height:1.25}.bdg small{color:var(--mute);font-size:13px;line-height:1.3}
+.bdg.off{opacity:.45;filter:grayscale(1)}
+.lb{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.lbr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:2px solid var(--line)}
+.lbr.me{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 8%,var(--bg))}
+.lbr .r{font-family:"Baloo 2";font-weight:800;font-size:20px;text-align:center}.lbr .r.g1{color:#e0a400}.lbr .r.g2{color:#8a96a8}.lbr .r.g3{color:#c0703a}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs button{border:2px solid var(--line);background:none;border-radius:12px;padding:8px 14px;font-weight:700;min-height:42px}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.item{border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.item .grow{flex:1 1 240px}.item h3{font-size:20px}
+.pill{display:inline-block;border-radius:9px;padding:1px 9px;font-size:13px;font-weight:700;background:var(--card)}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:color-mix(in srgb,var(--warn) 18%,var(--bg));color:#a46c00}
+.msg{border-left:4px solid var(--c1);background:var(--card);border-radius:12px;padding:12px 14px}.msg.unread{border-left-color:var(--c2)}.msg small{color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}.empty svg{width:90px;height:105px;display:block;margin:0 auto 8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.kpi{border:2px solid var(--line);border-radius:16px;padding:12px 14px}.kpi b{display:block;font-family:"Baloo 2";font-size:28px;line-height:1.1}.kpi span{color:var(--mute);font-size:14px}
+table.t{width:100%;border-collapse:collapse;font-size:15px}.t th{text-align:left;font-size:13px;color:var(--mute);padding:8px;border-bottom:2px solid var(--line);white-space:nowrap;cursor:pointer}
+.t td{padding:10px 8px;border-bottom:1px solid var(--line)}.t tr.row{cursor:pointer}.t tr.row:hover td{background:var(--card)}.t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.heat{display:grid;gap:6px;margin-top:12px}.hr{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.bar{height:18px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.ug{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}.ug div{border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;font-weight:700;background:var(--line);color:var(--mute)}
+.ug div.d{background:var(--okbg);color:var(--ok)}.ug div.w{background:color-mix(in srgb,var(--warn) 18%,var(--bg));color:#a46c00}
+.uchk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.uchk label{display:flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px;min-height:40px}.uchk input{width:18px;height:18px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}
+.code{font-family:"Baloo 2";font-weight:800;font-size:34px;letter-spacing:.08em;color:var(--c3)}
+@media(max-width:600px){.goal{grid-template-columns:minmax(0,1fr) 90px}.hr{grid-template-columns:96px minmax(0,1fr) 70px;font-size:12px}.ug{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<style>@media(min-width:901px){.top #logout2{display:none}}</style><script>
+(()=>{
+const D={"units": [{"unit": "UNIT_01", "sec": "SEC_01", "secName": "Chặng 1: Cơ chế Chuyển nghĩa & Liên tưởng", "bp": "So sánh", "subs": [{"criterion": "Theo cấu tạo", "subName": "So sánh đầy đủ 4 yếu tố", "sign": "Có đủ Vế A, phương diện so sánh, từ so sánh (như, là, tựa...) và Vế B.", "example": "Rừng đước (A) dựng lên cao ngất (PD) như (từ SS) hai dãy trường thành vô tận (B). (Đoàn Giỏi)", "effect": "Làm nổi bật đặc điểm sự vật được nói đến; tăng sức gợi hình, gợi cảm."}, {"criterion": "Theo cấu tạo", "subName": "So sánh khuyết yếu tố / Đảo trật tự", "sign": "Vắng phương diện so sánh hoặc từ so sánh; hoặc đảo Vế B lên trước Vế A.", "example": "Trẻ em như búp trên cành (vắng PD); Trường Sơn: chí lớn ông cha (vắng PD, từ SS); Như tre mọc thẳng, con người không chịu khuất (đảo Vế B).", "effect": "Tạo nhịp điệu linh hoạt, hàm súc, gây ấn tượng mạnh cho hình ảnh so sánh."}, {"criterion": "Theo đối tượng", "subName": "So sánh đồng loại & So sánh khác loại", "sign": "Đồng loại (người–người, vật–vật); Khác loại (vật–người, cụ thể–trừu tượng).", "example": "Thầy thuốc như mẹ hiền (người-người); Vai mẹ gầy như mảnh trăng cong (người-vật); Quê hương là chùm khế ngọt (trừu tượng-cụ thể).", "effect": "Cụ thể hóa cái trừu tượng hoặc thổi hồn, tạo sự gần gũi cho đối tượng miêu tả."}, {"criterion": "Theo mức độ", "subName": "So sánh ngang bằng & Không ngang bằng", "sign": "Ngang bằng (là, như, tựa...); Không ngang bằng (hơn, kém, chẳng bằng, khác gì...).", "example": "Những ngôi sao thức ngoài kia / Chẳng bằng mẹ đã thức vì chúng con (không ngang bằng) / Mẹ là ngọn gió của con suốt đời (ngang bằng).", "effect": "Đề cao, khẳng định giá trị vượt trội hoặc sự tương đương của đối tượng."}]}, {"unit": "UNIT_02", "sec": "SEC_01", "secName": "Chặng 1: Cơ chế Chuyển nghĩa & Liên tưởng", "bp": "Ẩn dụ", "subs": [{"criterion": "Theo cơ chế tương đồng", "subName": "Ẩn dụ hình thức", "sign": "Gọi tên sự vật này bằng sự vật khác dựa trên nét giống nhau về hình dáng, màu sắc bên ngoài.", "example": "Về thăm nhà Bác làng Sen / Có hàng râm bụt thắp lên lửa hồng. ('lửa hồng' chỉ màu đỏ rực của hoa râm bụt).", "effect": "Tăng tính tạo hình, giúp hình ảnh hiện lên rực rỡ, sinh động."}, {"criterion": "Theo cơ chế tương đồng", "subName": "Ẩn dụ cách thức", "sign": "Gọi tên hoạt động/cách thức này bằng hoạt động/cách thức khác có nét tương đồng.", "example": "Ăn quả nhớ kẻ trồng cây ('ăn quả' = hưởng thụ thành quả; 'trồng cây' = lao động tạo ra thành quả).", "effect": "Diễn đạt hàm súc, giàu triết lý và dễ đi vào lòng người."}, {"criterion": "Theo cơ chế tương đồng", "subName": "Ẩn dụ phẩm chất", "sign": "Dùng tên sự vật có phẩm chất tiêu biểu để chỉ sự vật/con người có phẩm chất tương đồng (ẩn Vế A).", "example": "Người Cha mái tóc bạc / Đốt lửa cho anh nằm ('Người Cha' chỉ Bác Hồ); Thuyền về có nhớ bến chăng ('thuyền' = chàng trai, 'bến' = cô gái).", "effect": "Bộc lộ tình cảm tôn kính, yêu thương sâu sắc và chiều sâu tư tưởng."}, {"criterion": "Theo cơ chế tương đồng", "subName": "Ẩn dụ chuyển đổi cảm giác", "sign": "Miêu tả đặc điểm của giác quan này bằng từ ngữ vốn dành cho giác quan khác.", "example": "Ướt tiếng cười của bố (thính giác -> xúc giác); Nắng giòn tan (vị giác -> thị giác); Từng giọt long lanh rơi / Tôi đưa tay tôi hứng (thính giác -> thị giác -> xúc giác).", "effect": "Thể hiện sự cảm nhận tinh tế, nhạy cảm, giao hòa nhiều giác quan của tác giả."}]}, {"unit": "UNIT_03", "sec": "SEC_01", "secName": "Chặng 1: Cơ chế Chuyển nghĩa & Liên tưởng", "bp": "Hoán dụ", "subs": [{"criterion": "Theo quan hệ tương cận", "subName": "Lấy bộ phận để chỉ toàn thể", "sign": "Dùng tên một bộ phận tiêu biểu của cơ thể/sự vật để chỉ cả con người/sự vật đó.", "example": "Bàn tay ta làm nên tất cả / Có sức người sỏi đá cũng thành cơm ('Bàn tay' chỉ người lao động).", "effect": "Nhấn mạnh vai trò, sức mạnh của bộ phận tiêu biểu đại diện cho toàn thể."}, {"criterion": "Theo quan hệ tương cận", "subName": "Lấy vật chứa đựng chỉ vật bị chứa đựng", "sign": "Dùng tên địa danh, không gian, tập thể chứa đựng để chỉ con người sống/hoạt động bên trong.", "example": "Xe vẫn chạy vì miền Nam phía trước ('miền Nam' chỉ nhân dân miền Nam); Cả lớp 6/1 phát biểu sôi nổi.", "effect": "Tạo cách nói trang trọng, khái quát, thể hiện sự gắn bó cộng đồng."}, {"criterion": "Theo quan hệ tương cận", "subName": "Lấy dấu hiệu của sự vật chỉ sự vật", "sign": "Dùng trang phục, màu sắc, đặc điểm gắn liền với đối tượng để gọi tên đối tượng.", "example": "Áo chàm đưa buổi phân li ('Áo chàm' chỉ đồng bào Việt Bắc); Áo nâu liền với áo xanh ('áo nâu' = nông dân, 'áo xanh' = công nhân).", "effect": "Gợi hình ảnh cụ thể, đặc trưng của từng tầng lớp, vùng miền."}, {"criterion": "Theo quan hệ tương cận", "subName": "Lấy cái cụ thể chỉ cái trừu tượng", "sign": "Dùng con số, bộ phận cơ thể, mùa hoa cụ thể để chỉ khái niệm trừu tượng (số lượng, tình cảm, thời gian).", "example": "Một cây làm chẳng nên non / Ba cây chụm lại nên hòn núi cao ('một' = ít, 'ba' = nhiều); Trái tim lầm chỗ để trên đầu ('trái tim' = tình cảm).", "effect": "Giúp khái niệm trừu tượng trở nên hữu hình, dễ cảm nhận và sâu sắc."}]}, {"unit": "UNIT_04", "sec": "SEC_01", "secName": "Chặng 1: Cơ chế Chuyển nghĩa & Liên tưởng", "bp": "Nhân hóa", "subs": [{"criterion": "Theo phương thức thể hiện", "subName": "Dùng từ gọi người để gọi vật", "sign": "Gắn danh từ xưng hô của người (ông, bà, bác, cô, cậu, lão...) cho loài vật, đồ vật.", "example": "Từ đó, lão Miệng, bác Tai, cô Mắt, cậu Chân, cậu Tay lại thân mật sống với nhau.", "effect": "Làm thế giới loài vật, đồ vật trở nên gần gũi, thân thiết như con người."}, {"criterion": "Theo phương thức thể hiện", "subName": "Dùng từ chỉ hoạt động/tính chất người cho vật", "sign": "Gán động từ, tính từ tâm lý/hành động của người cho sự vật vô tri hoặc tự nhiên.", "example": "Tre xung phong vào xe tăng, đại bác (Thép Mới); Giấy đỏ buồn không thắm / Mực đọng trong nghiên sầu (Vũ Đình Liên).", "effect": "Thổi hồn vào cảnh vật, biến vật vô tri thành sinh thể có tâm trạng, phẩm chất."}, {"criterion": "Theo phương thức thể hiện", "subName": "Trò chuyện, xưng hô với vật như người", "sign": "Dùng đại từ nhân xưng (ơi, ta, mình, bạn...) để gọi hỏi, tâm tình trực tiếp với sự vật.", "example": "Trâu ơi, ta bảo trâu này / Trâu ra ngoài ruộng, trâu cày với ta; Núi cao chi lắm núi ơi!", "effect": "Tạo cái cớ để con người giãi bày tâm tư, tình cảm kín đáo một cách tự nhiên."}]}, {"unit": "UNIT_05", "sec": "SEC_01", "secName": "Chặng 1: Cơ chế Chuyển nghĩa & Liên tưởng", "bp": "Vật hóa", "subs": [{"criterion": "Theo chiều chuyển hóa", "subName": "Đồng nhất người với loài vật, cây cỏ", "sign": "Chiều ngược lại của nhân hóa: biến con người thành chim, hoa, cỏ cây để bộc lộ khát vọng.", "example": "Muốn làm con chim hót quanh lăng Bác / Muốn làm đóa hoa tỏa hương đâu đây / Muốn làm cây tre trung hiếu chốn này (Viễn Phương).", "effect": "Diễn tả khát vọng hòa nhập với thiên nhiên, ước nguyện cống hiến thầm lặng, thanh cao."}]}, {"unit": "UNIT_06", "sec": "SEC_02", "secName": "Chặng 2: Cơ chế Điều chỉnh Sắc thái & Ngữ dụng", "bp": "Nói quá", "subs": [{"criterion": "Theo phạm vi sử dụng", "subName": "Nói quá trong văn chương (Khoa trương nghệ thuật)", "sign": "Phóng đại quy mô, mức độ sự vật vượt xa thực tế để cực tả sức mạnh, nỗi đau hoặc vẻ đẹp.", "example": "Gươm mài đá, đá núi cũng mòn / Voi uống nước, nước sông phải cạn (Nguyễn Trãi); Lệ rơi thấm đá, tơ chia rũ tằm (Nguyễn Du).", "effect": "Nhấn mạnh bản chất, gây ấn tượng thẩm mỹ mãnh liệt, tăng sức biểu cảm."}, {"criterion": "Theo phạm vi sử dụng", "subName": "Nói quá trong thành ngữ & đời sống", "sign": "Các thành ngữ, quán ngữ phóng đại dùng trong giao tiếp hằng ngày.", "example": "Cười vỡ cả bụng; Lạnh cắt da cắt thịt; Chó ăn đá gà ăn sỏi; Vắt chân lên cổ mà chạy.", "effect": "Làm lời ăn tiếng nói sinh động, giàu hình ảnh, giàu sắc thái biểu cảm."}]}, {"unit": "UNIT_07", "sec": "SEC_02", "secName": "Chặng 2: Cơ chế Điều chỉnh Sắc thái & Ngữ dụng", "bp": "Nói giảm, nói tránh", "subs": [{"criterion": "Theo cách thức cấu tạo", "subName": "Dùng từ đồng nghĩa / Từ Hán Việt", "sign": "Thay từ ngữ gây đau buồn, ghê sợ, thô tục bằng từ đồng nghĩa trang nhã hoặc từ Hán Việt.", "example": "Tôi sẽ đi gặp cụ Các Mác, cụ Lê-nin (chỉ cái chết); Lớp học cho trẻ em khiếm thị (thay cho 'mù'); Bầu sữa nóng của người mẹ.", "effect": "Giảm nhẹ cảm giác đau thương, mất mát; giữ sự lịch sự, trang trọng, tế nhị."}, {"criterion": "Theo cách thức cấu tạo", "subName": "Phủ định từ trái nghĩa & Nói vòng", "sign": "Dùng 'chưa + từ trái nghĩa' hoặc diễn đạt vòng vo thay vì chê trách trực diện.", "example": "Con dạo này chưa được chăm chỉ lắm (thay cho 'lười'); Bài văn của bạn chưa xuất sắc lắm (thay cho 'dở').", "effect": "Khuyên bảo, nhận xét nhẹ nhàng, khéo léo, tránh làm tổn thương người nghe."}]}, {"unit": "UNIT_08", "sec": "SEC_02", "secName": "Chặng 2: Cơ chế Điều chỉnh Sắc thái & Ngữ dụng", "bp": "Chơi chữ", "subs": [{"criterion": "Theo cơ chế ngữ nghĩa", "subName": "Chơi chữ dùng từ đồng âm, đa nghĩa, trái nghĩa, đồng nghĩa", "sign": "Lợi dụng các từ phát âm giống nhau, nhiều nghĩa hoặc cùng trường nghĩa (tên rắn, món ăn, tre trúc).", "example": "Lợi thì có lợi nhưng răng không còn (đồng âm); Sầu riêng mà hóa vui chung trăm nhà (trái nghĩa); Chuồng gà kê sát chuồng vịt (đồng nghĩa + đồng âm).", "effect": "Tạo sắc thái dí dỏm, hài hước, bất ngờ hoặc châm biếm sâu cay."}, {"criterion": "Theo cơ chế ngữ âm", "subName": "Chơi chữ nói lái, trại âm, điệp âm", "sign": "Đảo thanh/vần (nói lái), đọc chệch âm (trại âm) hoặc lặp phụ âm đầu (điệp âm).", "example": "Con cá đối bỏ trong cối đá (nói lái); Sánh với Na-va 'ranh tướng' Pháp (trại âm); Mênh mông muôn mẫu một màu mưa (điệp âm).", "effect": "Tạo ấn tượng âm thanh độc đáo, hóm hỉnh hoặc đả kích thâm thúy."}]}, {"unit": "UNIT_09", "sec": "SEC_03", "secName": "Chặng 3: Cơ chế Tổ chức Cú pháp & Kết cấu", "bp": "Điệp ngữ", "subs": [{"criterion": "Theo vị trí xuất hiện", "subName": "Điệp ngữ nối tiếp", "sign": "Từ ngữ được lặp lại liên tiếp nhau trong cùng một câu hoặc hai câu liền kề.", "example": "Đoàn kết, đoàn kết, đại đoàn kết / Thành công, thành công, đại thành công (Hồ Chí Minh); Thương em, thương em, thương em biết mấy.", "effect": "Tạo nhịp điệu dồn dập, nhấn mạnh cao độ ý chí và cảm xúc."}, {"criterion": "Theo vị trí xuất hiện", "subName": "Điệp ngữ cách quãng", "sign": "Từ ngữ lặp lại cách nhau một vài từ hoặc ở đầu các dòng thơ/câu văn.", "example": "Nghe xao động nắng trưa / Nghe bàn chân đỡ mỏi / Nghe gọi về tuổi thơ (Xuân Quỳnh); Buồn trông... (4 lần trong Truyện Kiều).", "effect": "Tạo âm hưởng ngân vang, khắc sâu tâm trạng hoặc lý tưởng nối tiếp."}, {"criterion": "Theo vị trí xuất hiện", "subName": "Điệp ngữ vòng (chuyển tiếp)", "sign": "Từ ngữ ở cuối câu/dòng trước được lặp lại ngay ở đầu câu/dòng sau.", "example": "Thấy xanh xanh những mấy ngàn dâu / Ngàn dâu xanh ngắt một màu; Đây chỉ là một giấc mơ. Một giấc mơ thôi.", "effect": "Tạo sự kết nối liền mạch, vương vấn, xoáy sâu vào tâm trạng nhân vật."}]}, {"unit": "UNIT_10", "sec": "SEC_03", "secName": "Chặng 3: Cơ chế Tổ chức Cú pháp & Kết cấu", "bp": "Liệt kê", "subs": [{"criterion": "Theo cấu tạo & ý nghĩa", "subName": "Liệt kê không tăng tiến (theo cặp / không cặp)", "sign": "Sắp xếp nối tiếp các yếu tố cùng loại ngang hàng, có thể thay đổi thứ tự.", "example": "Tre, nứa, trúc, mai, vầu mấy chục loại khác nhau (Thép Mới); Chèo cạn, bài thai, hò đưa linh, hò giã gạo... (Hà Ánh Minh).", "effect": "Diễn tả đầy đủ, toàn diện sự phong phú, đa dạng của sự vật, hiện tượng."}, {"criterion": "Theo cấu tạo & ý nghĩa", "subName": "Liệt kê tăng tiến", "sign": "Sắp xếp các yếu tố theo trình tự mức độ tăng dần (không thể đảo trật tự).", "example": "Điện giật, dùi đâm, dao cắt, lửa nung (Tố Hữu); Khóc nức nở. Khóc nấc lên. Khóc như người ta thổ (Nam Cao).", "effect": "Tăng dần sức nặng biểu cảm, làm nổi bật mức độ tàn bạo hoặc nỗi đau tột cùng."}]}, {"unit": "UNIT_11", "sec": "SEC_03", "secName": "Chặng 3: Cơ chế Tổ chức Cú pháp & Kết cấu", "bp": "Đảo ngữ", "subs": [{"criterion": "Theo trật tự cú pháp", "subName": "Đảo thành phần vị ngữ / bổ ngữ / trạng ngữ", "sign": "Đưa vị ngữ, tính từ hoặc trạng ngữ lên trước chủ ngữ (khác trật tự C–V chuẩn).", "example": "Ung dung buồng lái ta ngồi (Phạm Tiến Duật - đảo 'ung dung' lên đầu câu); Lom khom dưới núi, tiều vài chú (Bà Huyện Thanh Quan).", "effect": "Nhấn mạnh tư thế, trạng thái hoặc đặc điểm nổi bật của hình tượng."}]}, {"unit": "UNIT_12", "sec": "SEC_03", "secName": "Chặng 3: Cơ chế Tổ chức Cú pháp & Kết cấu", "bp": "Đối ngữ (Sóng đôi)", "subs": [{"criterion": "Theo phạm vi & quan hệ ý", "subName": "Tiểu đối & Bình đối (Tương phản / Tương hỗ)", "sign": "Tiểu đối (2 vế trong 1 câu); Bình đối (2 câu liền nhau cân xứng về từ loại, thanh điệu, ý nghĩa).", "example": "Lom khom dưới núi, tiều vài chú / Lác đác bên sông, chợ mấy nhà (Bình đối); Gần mực thì đen, gần đèn thì sáng (Tiểu đối).", "effect": "Tạo sự cân đối, hài hòa, nhịp nhàng về nhạc điệu và làm nổi bật ý đối xứng."}]}, {"unit": "UNIT_13", "sec": "SEC_03", "secName": "Chặng 3: Cơ chế Tổ chức Cú pháp & Kết cấu", "bp": "Tương phản (Đối lập)", "subs": [{"criterion": "Theo cấp độ từ ngữ & cấu trúc", "subName": "Tương phản cặp từ trái nghĩa & Hệ thống hình ảnh", "sign": "Đặt các từ trái nghĩa hoặc hai hệ thống hình ảnh đối lập cạnh nhau (không cần đối xứng cú pháp).", "example": "Nơi hầm tối lại là nơi sáng nhất (Dương Hương Ly); Ngẩng đầu nhìn trăng sáng / Cúi đầu nhớ cố hương (Lí Bạch).", "effect": "Tạo sự tương phản gay gắt, làm nổi bật bản chất cao đẹp hoặc bi kịch của đối tượng."}]}, {"unit": "UNIT_14", "sec": "SEC_04", "secName": "Chặng 4: Cơ chế Ngữ khí & Mục đích phát ngôn", "bp": "Câu hỏi tu từ", "subs": [{"criterion": "Theo mục đích biểu đạt", "subName": "Hỏi để khẳng định, phủ định hoặc bộc lộ cảm xúc", "sign": "Dùng hình thức câu nghi vấn (có dấu ?) nhưng không yêu cầu người nghe trả lời.", "example": "Than ôi! Thời oanh liệt nay còn đâu? (Thế Lữ - phủ định, nuối tiếc); Những người muôn năm cũ / Hồn ở đâu bây giờ? (Vũ Đình Liên - hoài niệm).", "effect": "Khơi gợi sự đồng cảm sâu sắc, xoáy sâu nỗi niềm băn khoăn, nuối tiếc hoặc ngợi ca."}]}], "questions": [{"id": "Q_U01_001", "unit": "UNIT_01", "sec": "SEC_01", "bp": "So sánh", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào từ ngữ đóng vai trò là TỪ SO SÁNH trong câu thơ sau:", "text": "Tiếng suối trong như tiếng hát xa,\nTrăng lồng cổ thụ, bóng lồng hoa. (Hồ Chí Minh)", "tip": "Từ 'như' nối hai vế so sánh có nét tương đồng về sự trong trẻo, ngân vang giữa tiếng suối và tiếng hát.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Tiếng suối", "trong", "như", "tiếng hát xa"], "correct": [2]}, {"id": "Q_U01_002", "unit": "UNIT_01", "sec": "SEC_01", "bp": "So sánh", "lesson": "Chấm 2: Phân loại", "level": "Thông hiểu", "prompt": "Phân loại các câu thơ sau vào đúng 2 giỏ: So sánh ngang bằng và So sánh không ngang bằng.", "text": null, "tip": "'Là' biểu thị sự ngang bằng; 'ấm hơn', 'chẳng bằng' biểu thị mức độ hơn kém (không ngang bằng).", "xp": 15, "src": "Sorting_Baskets", "kind": "sort", "baskets": ["So sánh ngang bằng", "So sánh không ngang bằng"], "items": ["Mẹ là ngọn gió của con suốt đời.", "Bóng Bác cao lồng lộng / Ấm hơn ngọn lửa hồng.", "Những ngôi sao thức ngoài kia / Chẳng bằng mẹ đã thức vì chúng con."], "assign": [0, 1, 1]}, {"id": "Q_U01_003", "unit": "UNIT_01", "sec": "SEC_01", "bp": "So sánh", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng", "prompt": "Phép so sánh 'Cánh buồm giương to như mảnh hồn làng' (Tế Hanh) có tác dụng nghệ thuật nổi bật nào?", "text": "Chiếc thuyền nhẹ hăng như con tuấn mã\nPhăng mái chèo mạnh mẽ vượt trường giang.\nCánh buồm giương to như mảnh hồn làng\nRướn thân trắng bao la thâu góp gió...", "tip": "Đây là phép so sánh cái cụ thể (cánh buồm) với cái trừu tượng (mảnh hồn làng), nâng cánh buồm lên thành biểu tượng thiêng liêng của quê hương.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Miêu tả kích thước khổng lồ của con thuyền đánh cá.", "Biến cánh buồm hữu hình thành biểu tượng thiêng liêng mang linh hồn, tình yêu quê hương của dân chài.", "So sánh tốc độ thuyền chạy nhanh như ngựa phi.", "Khẳng định nghề đánh cá mang lại nhiều lợi ích kinh tế."], "answer": 1}, {"id": "Q_U02_001", "unit": "UNIT_02", "sec": "SEC_01", "bp": "Ẩn dụ", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào từ ngữ tạo nên phép ẨN DỤ CHUYỂN ĐỔI CẢM GIÁC trong câu thơ của Trần Đăng Khoa:", "text": "Ngoài thềm rơi chiếc lá đa\nTiếng rơi rất mỏng như là rơi nghiêng.", "tip": "'Tiếng rơi' vốn cảm nhận bằng thính giác nhưng được miêu tả là 'mỏng' (cảm nhận bằng thị giác/xúc giác).", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Ngoài thềm", "tiếng rơi", "rất", "mỏng", "rơi nghiêng"], "correct": [3]}, {"id": "Q_U02_002", "unit": "UNIT_02", "sec": "SEC_01", "bp": "Ẩn dụ", "lesson": "Chấm 3: Phân biệt ranh giới", "level": "Thông hiểu", "prompt": "So sánh hai câu thơ về Bác Hồ. Câu nào sử dụng SO SÁNH, câu nào sử dụng ẨN DỤ?", "text": "Câu 1: Bác Hồ như Người Cha thân yêu của chúng em.\nCâu 2: Người Cha mái tóc bạc / Đốt lửa cho anh nằm. (Minh Huệ)", "tip": "Câu 1 có đủ Vế A (Bác Hồ) và Vế B (Người Cha). Câu 2 ẩn đi Vế A, chỉ giữ lại Vế B nên là Ẩn dụ (so sánh ngầm).", "xp": 15, "src": "Contrastive_Pairs", "kind": "pair", "options": ["Câu 1: So sánh – Câu 2: Ẩn dụ", "Câu 1: Ẩn dụ – Câu 2: So sánh", "Cả hai đều là So sánh", "Cả hai đều là Ẩn dụ"], "answer": 0, "pairs": ["Bác Hồ như Người Cha thân yêu của chúng em.", "Người Cha mái tóc bạc / Đốt lửa cho anh nằm. (Minh Huệ)"]}, {"id": "Q_U02_003", "unit": "UNIT_02", "sec": "SEC_01", "bp": "Ẩn dụ", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng cao", "prompt": "Hình ảnh 'Sấm' và 'hàng cây đứng tuổi' trong khổ cuối bài thơ 'Sang thu' (Hữu Thỉnh) mang ý nghĩa ẩn dụ gì?", "text": "Vẫn còn bao nhiêu nắng\nĐã vơi dần cơn mưa\nSấm cũng bớt bất ngờ\nTrên hàng cây đứng tuổi.", "tip": "Ngoài nghĩa tả thực về thiên nhiên sang thu, 'sấm' ẩn dụ cho vang động bất thường của ngoại cảnh, 'hàng cây đứng tuổi' ẩn dụ cho con người từng trải.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Dự báo thời tiết mùa thu ít mưa bão hơn mùa hạ.", "Con người khi đã từng trải sẽ vững vàng, điềm tĩnh hơn trước những biến động bất thường của cuộc đời.", "Cây cối lâu năm có bộ rễ chắc chắn nên không sợ sét đánh.", "Thiên nhiên đang chuyển giao đột ngột từ hạ sang đông."], "answer": 1}, {"id": "Q_U03_001", "unit": "UNIT_03", "sec": "SEC_01", "bp": "Hoán dụ", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào cụm từ hoán dụ dùng để chỉ đồng bào Việt Bắc trong câu thơ của Tố Hữu:", "text": "Áo chàm đưa buổi phân li\nCầm tay nhau biết nói gì hôm nay.", "tip": "'Áo chàm' là trang phục đặc trưng của đồng bào Việt Bắc (quan hệ dấu hiệu – sự vật mang dấu hiệu).", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Áo chàm", "đưa", "buổi phân li", "Cầm tay nhau"], "correct": [0]}, {"id": "Q_U03_002", "unit": "UNIT_03", "sec": "SEC_01", "bp": "Hoán dụ", "lesson": "Chấm 2: Phân loại", "level": "Thông hiểu", "prompt": "Ghép mỗi hình ảnh hoán dụ với đúng kiểu quan hệ tương cận của nó:", "text": "1. Bàn tay ta làm nên tất cả\n2. Xe vẫn chạy vì miền Nam phía trước\n3. Áo nâu liền với áo xanh\n4. Ba cây chụm lại nên hòn núi cao", "tip": "Hoán dụ luôn dựa trên mối quan hệ gần gũi thực tế (tương cận), khác với nét giống nhau (tương đồng) của ẩn dụ.", "xp": 15, "src": "Match_Madness", "kind": "match", "left": ["Bàn tay", "Miền Nam", "Áo nâu - áo xanh", "Ba cây"], "right": ["Bộ phận - Toàn thể", "Vật chứa - Vật bị chứa", "Dấu hiệu - Sự vật", "Cụ thể - Trừu tượng"], "pairs": [0, 1, 2, 3]}, {"id": "Q_U03_003", "unit": "UNIT_03", "sec": "SEC_01", "bp": "Hoán dụ", "lesson": "Chấm 3: Phân biệt ranh giới", "level": "Vận dụng", "prompt": "Từ 'trái tim' trong hai câu sau thuộc biện pháp tu từ nào?", "text": "Câu 1: Chỉ cần trong xe có một trái tim. (Phạm Tiến Duật)\nCâu 2: Bác Hồ là trái tim của cả dân tộc Việt Nam.", "tip": "Câu 1: 'trái tim' là bộ phận cơ thể chỉ người chiến sĩ lái xe (Hoán dụ). Câu 2: ví Bác Hồ với trung tâm sự sống quan trọng nhất (Ẩn dụ).", "xp": 20, "src": "Contrastive_Pairs", "kind": "pair", "options": ["Câu 1: Hoán dụ – Câu 2: Ẩn dụ", "Câu 1: Ẩn dụ – Câu 2: Hoán dụ", "Cả hai đều là Hoán dụ", "Cả hai đều là Ẩn dụ"], "answer": 0, "pairs": ["Chỉ cần trong xe có một trái tim. (Phạm Tiến Duật)", "Bác Hồ là trái tim của cả dân tộc Việt Nam."]}, {"id": "Q_U04_001", "unit": "UNIT_04", "sec": "SEC_01", "bp": "Nhân hóa", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào 2 động từ nhân hóa biến vầng trăng thành người bạn tri âm của Bác Hồ:", "text": "Người ngắm trăng soi ngoài cửa sổ,\nTrăng nhòm khe cửa ngắm nhà thơ. (Hồ Chí Minh)", "tip": "Hai động từ 'nhòm' và 'ngắm' vốn chỉ hành động của con người, làm trăng trở nên có hồn, chủ động giao cảm với thi nhân.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Trăng", "nhòm", "khe cửa", "ngắm", "nhà thơ"], "correct": [1, 3]}, {"id": "Q_U04_002", "unit": "UNIT_04", "sec": "SEC_01", "bp": "Nhân hóa", "lesson": "Chấm 2: Phân loại", "level": "Thông hiểu", "prompt": "Xếp các ví dụ nhân hóa vào đúng 3 nhóm phương thức thể hiện:", "text": null, "tip": "Ba cách nhân hóa kinh điển giúp thế giới đồ vật, cây cối, loài vật trở nên sinh động như con người.", "xp": 15, "src": "Sorting_Baskets", "kind": "sort", "baskets": ["Dùng từ gọi người gọi vật", "Dùng từ chỉ hoạt động người cho vật", "Trò chuyện với vật như người"], "items": ["Lão Miệng, bác Tai, cô Mắt", "Tre xung phong vào xe tăng, đại bác", "Trâu ơi, ta bảo trâu này"], "assign": [0, 1, 2]}, {"id": "Q_U04_003", "unit": "UNIT_04", "sec": "SEC_01", "bp": "Nhân hóa", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng", "prompt": "Phép nhân hóa trong hai câu thơ 'Giấy đỏ buồn không thắm / Mực đọng trong nghiên sầu' (Vũ Đình Liên) gợi lên điều gì?", "text": "Nhưng mỗi năm mỗi vắng\nNgười thuê viết nay đâu?\nGiấy đỏ buồn không thắm;\nMực đọng trong nghiên sầu...", "tip": "Vật vô tri cũng biết 'buồn', biết 'sầu', qua đó cực tả nỗi cô đơn, lạc lõng và bi kịch của ông đồ thời buổi Nho học tàn phai.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Giấy và mực để lâu ngày bị phai màu và khô cạn.", "Nỗi buồn tủi, bẽ bàng của ông đồ lan sang cả những vật vô tri vô giác trước sự tàn phai của một nét văn hóa.", "Cảnh phố phường ngày Tết đông vui, nhộn nhịp người qua lại.", "Ông đồ không còn muốn viết chữ cho khách nữa."], "answer": 1}, {"id": "Q_U05_001", "unit": "UNIT_05", "sec": "SEC_01", "bp": "Vật hóa", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào 3 hình ảnh thiên nhiên mà nhà thơ Viễn Phương muốn hóa thân thành (phép Vật hóa):", "text": "Mai về miền Nam thương trào nước mắt\nMuốn làm con chim hót quanh lăng Bác\nMuốn làm đóa hoa tỏa hương đâu đây\nMuốn làm cây tre trung hiếu chốn này.", "tip": "Tác giả biến mình thành chim, hoa, cây tre để được ở mãi bên lăng Bác – đây là phép Vật hóa.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["con chim", "lăng Bác", "đóa hoa", "cây tre", "miền Nam"], "correct": [0, 2, 3]}, {"id": "Q_U05_002", "unit": "UNIT_05", "sec": "SEC_01", "bp": "Vật hóa", "lesson": "Chấm 3: Phân biệt ranh giới", "level": "Thông hiểu", "prompt": "Phân biệt phép NHÂN HÓA và phép VẬT HÓA qua hai ngữ liệu sau:", "text": "Câu 1: Ông trời mặc áo giáp đen ra trận. (Trần Đăng Khoa)\nCâu 2: Trần trụi với thiên nhiên / Hồn nhiên như cây cỏ. (Nguyễn Duy)", "tip": "Nhân hóa: biến vật thành người (ông trời mặc áo giáp). Vật hóa: biến người thành vật/cây cỏ (người lính hồn nhiên như cây cỏ).", "xp": 15, "src": "Contrastive_Pairs", "kind": "pair", "options": ["Câu 1: Nhân hóa – Câu 2: Vật hóa", "Câu 1: Vật hóa – Câu 2: Nhân hóa", "Cả hai đều là Nhân hóa", "Cả hai đều là So sánh"], "answer": 0, "pairs": ["Ông trời mặc áo giáp đen ra trận. (Trần Đăng Khoa)", "Trần trụi với thiên nhiên / Hồn nhiên như cây cỏ. (Nguyễn Duy)"]}, {"id": "Q_U05_003", "unit": "UNIT_05", "sec": "SEC_01", "bp": "Vật hóa", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng", "prompt": "Việc sử dụng biện pháp vật hóa trong khổ cuối bài thơ 'Viếng lăng Bác' có ý nghĩa biểu đạt gì?", "text": "Muốn làm con chim hót quanh lăng Bác\nMuốn làm đóa hoa tỏa hương đâu đây\nMuốn làm cây tre trung hiếu chốn này.", "tip": "Vật hóa giúp giãi bày khát vọng cống hiến thầm lặng, lòng thành kính và nỗi lưu luyến không muốn rời xa Bác của người con miền Nam.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Thể hiện ước nguyện được hóa thân vào thiên nhiên quanh lăng để mãi mãi ở bên, canh giấc ngủ và cống hiến cho Bác.", "Miêu tả cảnh quan thiên nhiên phong phú xung quanh Quảng trường Ba Đình.", "Thể hiện mong muốn được đi du lịch khắp mọi miền đất nước.", "So sánh sức sống bền bỉ của cây tre với con người Việt Nam."], "answer": 0}, {"id": "Q_U06_001", "unit": "UNIT_06", "sec": "SEC_02", "bp": "Nói quá", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào cụm từ thể hiện biện pháp NÓI QUÁ trong câu tục ngữ sau:", "text": "Đêm tháng năm chưa nằm đã sáng,\nNgày tháng mười chưa cười đã tối.", "tip": "Phóng đại độ ngắn của đêm mùa hạ và ngày mùa đông để nhấn mạnh quy luật thời gian tự nhiên.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Đêm tháng năm", "chưa nằm đã sáng", "Ngày tháng mười", "chưa cười đã tối"], "correct": [1, 3]}, {"id": "Q_U06_002", "unit": "UNIT_06", "sec": "SEC_02", "bp": "Nói quá", "lesson": "Chấm 4: Chuyển đổi & Tạo lập", "level": "Thông hiểu", "prompt": "Điền thành ngữ nói quá thích hợp vào chỗ trống:", "text": null, "tip": "'Chó ăn đá gà ăn sỏi' phóng đại sự khô cằn, khắc nghiệt của đất đai.", "xp": 15, "src": "Fill_in_Blank", "kind": "fill", "sentence": "Ở nơi [...] thế này, cỏ không mọc nổi nữa là trồng rau.", "choices": ["chó ăn đá gà ăn sỏi", "vắt chân lên cổ", "nở từng khúc ruột", "bầm gan tím ruột"], "answer": "chó ăn đá gà ăn sỏi"}, {"id": "Q_U06_003", "unit": "UNIT_06", "sec": "SEC_02", "bp": "Nói quá", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng", "prompt": "Biện pháp nói quá 'Gươm mài đá, đá núi cũng mòn / Voi uống nước, nước sông phải cạn' (Nguyễn Trãi) nhằm mục đích gì?", "text": "Gươm mài đá, đá núi cũng mòn,\nVoi uống nước, nước sông phải cạn. (Bình Ngô đại cáo)", "tip": "Nói quá nâng tầm vóc nghĩa quân lên ngang tầm vũ trụ, tạo âm hưởng sử thi hào hùng.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Phản ánh tình trạng hạn hán và sạt lở núi đá ở vùng Lam Sơn.", "Khắc họa khí thế hào hùng, sức mạnh quật khởi phi thường của nghĩa quân Lam Sơn.", "Phê phán sự lãng phí tài nguyên thiên nhiên trong chiến tranh.", "Tả thực số lượng voi chiến của quân đội nhà Minh."], "answer": 1}, {"id": "Q_U07_001", "unit": "UNIT_07", "sec": "SEC_02", "bp": "Nói giảm, nói tránh", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào cụm từ nói giảm nói tránh chỉ sự qua đời của Bác Hồ trong 'Di chúc':", "text": "Phòng khi tôi sẽ đi gặp cụ Các Mác, cụ Lê-nin và các vị cách mạng đàn anh khác...", "tip": "Bác dùng cách nói thanh thản, nhẹ nhàng để đồng bào cả nước khỏi cảm thấy đau buồn đột ngột.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Phòng khi", "tôi sẽ", "đi gặp cụ Các Mác, cụ Lê-nin", "các vị cách mạng"], "correct": [2]}, {"id": "Q_U07_002", "unit": "UNIT_07", "sec": "SEC_02", "bp": "Nói giảm, nói tránh", "lesson": "Chấm 4: Chuyển đổi & Tạo lập", "level": "Vận dụng", "prompt": "Tình huống hội thoại: Cô giáo muốn nhắc nhở học sinh dạo này lười học một cách tế nhị, khích lệ. Chọn câu nói phù hợp nhất:", "text": null, "tip": "Dùng cách phủ định từ trái nghĩa ('chưa được chăm chỉ lắm' thay cho 'lười') giúp lời góp ý lịch sự, dễ tiếp nhận.", "xp": 15, "src": "Context_Chat", "kind": "chat", "options": ["Dạo này con lười học quá, điểm số tụt dốc không phanh.", "Con không phải không thông minh, song dạo này con chưa được chăm chỉ lắm.", "Nếu con cứ lười biếng như vậy thì sẽ không theo kịp các bạn.", "Bài làm của con dạo này rất dở và cẩu thả."], "answer": 1, "note": "Tin nhắn phản hồi phụ huynh/học sinh cuối tuần."}, {"id": "Q_U07_003", "unit": "UNIT_07", "sec": "SEC_02", "bp": "Nói giảm, nói tránh", "lesson": "Chấm 4: Chuyển đổi & Tạo lập", "level": "Thông hiểu", "prompt": "Điền từ Hán Việt nói giảm nói tránh phù hợp vào chỗ trống:", "text": null, "tip": "'Khiếm thị' là từ Hán Việt mang sắc thái tôn trọng, tránh gây mặc cảm cho người bị mất thị lực.", "xp": 15, "src": "Fill_in_Blank", "kind": "fill", "sentence": "Đây là ngôi trường dành riêng cho trẻ em [...].", "choices": ["khiếm thị", "có tuổi", "đi nghỉ", "đi bước nữa"], "answer": "khiếm thị"}, {"id": "Q_U08_001", "unit": "UNIT_08", "sec": "SEC_02", "bp": "Chơi chữ", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào 2 từ ĐỒNG ÂM được thầy bói dùng để chơi chữ trong bài ca dao sau:", "text": "Bà già đi chợ Cầu Đông,\nBói xem một quẻ lấy chồng lợi chăng?\nThầy bói xem quẻ nói rằng:\nLợi thì có lợi nhưng răng không còn.", "tip": "'Lợi' (1) là lợi ích, may mắn; 'Lợi' (2) là phần thịt bao quanh chân răng – tạo tiếng cười dí dỏm, bất ngờ.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Bà già", "lợi", "chăng", "Lợi", "răng"], "correct": [1, 3]}, {"id": "Q_U08_002", "unit": "UNIT_08", "sec": "SEC_02", "bp": "Chơi chữ", "lesson": "Chấm 2: Phân loại", "level": "Thông hiểu", "prompt": "Nối mỗi câu thơ/ca dao với đúng lối chơi chữ được sử dụng:", "text": "1. Con cá đối bỏ trong cối đá\n2. Sầu riêng mà hóa vui chung trăm nhà\n3. Mênh mông muôn mẫu một màu mưa\n4. Sánh với Na-va 'ranh tướng' Pháp", "tip": "Nhận diện đúng 4 cơ chế chơi chữ kinh điển về âm và nghĩa trong tiếng Việt.", "xp": 15, "src": "Match_Madness", "kind": "match", "left": ["Cá đối - cối đá", "Sầu riêng - vui chung", "Mênh mông muôn mẫu...", "Ranh tướng"], "right": ["Nói lái", "Từ trái nghĩa", "Điệp âm", "Trại âm (gần âm)"], "pairs": [0, 1, 2, 3]}, {"id": "Q_U08_003", "unit": "UNIT_08", "sec": "SEC_02", "bp": "Chơi chữ", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng cao", "prompt": "Trong bài thơ cảm ơn bà Hằng Phương biếu cam (1946), Bác Hồ chơi chữ ở chữ 'cam' trong câu 'Phải chăng khổ tận đến ngày cam lai?' dựa trên hiện tượng gì?", "text": "Cảm ơn bà biếu gói cam,\nNhận thì không đúng, từ làm sao đây?\nĂn quả nhớ kẻ trồng cây,\nPhải chăng khổ tận đến ngày cam lai?", "tip": "Bác kết hợp khéo léo nghĩa thực 'quả cam' với yếu tố Hán Việt 'cam' (ngọt) trong thành ngữ 'khổ tận cam lai' để nói về ngày độc lập.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Từ đồng âm: 'cam' (quả cam) đồng âm với 'cam' trong thành ngữ Hán Việt 'khổ tận cam lai' (hết đắng đến ngọt).", "Nói lái giữa 'gói cam' và 'cam lai'.", "Dùng từ trái nghĩa giữa 'nhận' và 'từ'.", "Điệp phụ âm đầu 'c' để tạo nhạc điệu."], "answer": 0}, {"id": "Q_U09_001", "unit": "UNIT_09", "sec": "SEC_03", "bp": "Điệp ngữ", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào điệp ngữ được lặp lại 3 lần ở đầu các dòng thơ trong bài 'Tiếng gà trưa' (Xuân Quỳnh):", "text": "Nghe xao động nắng trưa\nNghe bàn chân đỡ mỏi\nNghe gọi về tuổi thơ.", "tip": "Điệp ngữ 'Nghe' lặp lại ở đầu 3 dòng thơ nhấn mạnh cảm xúc xao xuyến, tiếp thêm sức mạnh cho người chiến sĩ.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Nghe", "xao động", "Nghe", "bàn chân", "Nghe", "tuổi thơ"], "correct": [0, 2, 4]}, {"id": "Q_U09_002", "unit": "UNIT_09", "sec": "SEC_03", "bp": "Điệp ngữ", "lesson": "Chấm 2: Phân loại", "level": "Thông hiểu", "prompt": "Phân loại 3 ngữ liệu sau vào đúng dạng điệp ngữ: Nối tiếp, Cách quãng, Vòng (chuyển tiếp).", "text": null, "tip": "Nối tiếp: lặp liền nhau; Cách quãng: lặp cách từ/dòng; Vòng: cuối câu trước lặp lại ở đầu câu sau.", "xp": 15, "src": "Sorting_Baskets", "kind": "sort", "baskets": ["Điệp ngữ nối tiếp", "Điệp ngữ cách quãng", "Điệp ngữ vòng"], "items": ["Đoàn kết, đoàn kết, đại đoàn kết.", "Thấy xanh xanh những mấy ngàn dâu / Ngàn dâu xanh ngắt một màu.", "Trông trời, trông đất, trông mây / Trông mưa, trông gió..."], "assign": [0, 2, 1]}, {"id": "Q_U09_003", "unit": "UNIT_09", "sec": "SEC_03", "bp": "Điệp ngữ", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng", "prompt": "Điệp ngữ 'Buồn trông' lặp lại 4 lần ở đầu các cặp câu lục bát trong 'Truyện Kiều' có tác dụng gì?", "text": "Buồn trông cửa bể chiều hôm...\nBuồn trông ngọn nước mới sa...\nBuồn trông nội cỏ rầu rầu...\nBuồn trông gió cuốn mặt duềnh...", "tip": "Điệp cấu trúc 'Buồn trông' tạo điệp khúc buồn thương, mở ra bốn bức tranh tâm cảnh càng lúc càng dữ dội, hãi hùng.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Tạo âm hưởng trầm buồn, diễn tả nỗi buồn lớp lớp dâng lên bủa vây tâm trạng cô đơn, bế tắc của Thúy Kiều.", "Miêu tả bức tranh thiên nhiên bốn mùa tươi đẹp ở lầu Ngưng Bích.", "Thể hiện niềm háo hức mong chờ ngày đoàn tụ gia đình.", "Kể lại hành trình du ngoạn trên biển của nhân vật."], "answer": 0}, {"id": "Q_U10_001", "unit": "UNIT_10", "sec": "SEC_03", "bp": "Liệt kê", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào chuỗi danh từ được liệt kê nối tiếp nhau trong câu văn của Thép Mới:", "text": "Tre, nứa, trúc, mai, vầu mấy chục loại khác nhau, nhưng cùng một mầm non măng mọc thẳng.", "tip": "Chuỗi 5 danh từ cùng loại nối tiếp làm chủ ngữ, thể hiện sự phong phú của họ hàng nhà tre.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Tre", "nứa", "trúc", "mai", "vầu", "măng mọc thẳng"], "correct": [0, 1, 2, 3, 4]}, {"id": "Q_U10_002", "unit": "UNIT_10", "sec": "SEC_03", "bp": "Liệt kê", "lesson": "Chấm 2: Phân loại", "level": "Thông hiểu", "prompt": "So sánh hai phép liệt kê sau. Câu nào là LIỆT KÊ TĂNG TIẾN, câu nào là LIỆT KÊ KHÔNG TĂNG TIẾN?", "text": "Câu 1: Điện giật, dùi đâm, dao cắt, lửa nung / Không giết được em, người con gái anh hùng! (Tố Hữu)\nCâu 2: Chèo cạn, bài thai, hò đưa linh, hò giã gạo, ru em, giã vôi, giã điệp... (Hà Ánh Minh)", "tip": "Câu 1 sắp xếp hình thức tra tấn theo mức độ tàn bạo tăng dần (không thể đảo vị trí); Câu 2 liệt kê các làn điệu dân ca ngang hàng.", "xp": 15, "src": "Contrastive_Pairs", "kind": "pair", "options": ["Câu 1: Tăng tiến – Câu 2: Không tăng tiến", "Câu 1: Không tăng tiến – Câu 2: Tăng tiến", "Cả hai đều là Tăng tiến", "Cả hai đều là Không tăng tiến"], "answer": 0, "pairs": ["Điện giật, dùi đâm, dao cắt, lửa nung / Không giết được em, người con gái anh hùng! (Tố Hữu)", "Chèo cạn, bài thai, hò đưa linh, hò giã gạo, ru em, giã vôi, giã điệp... (Hà Ánh Minh)"]}, {"id": "Q_U10_003", "unit": "UNIT_10", "sec": "SEC_03", "bp": "Liệt kê", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng", "prompt": "Phép liệt kê tăng tiến trong đoạn văn của Nam Cao giúp người đọc cảm nhận điều gì về nhân vật dì Hảo?", "text": "Chao ôi, dì Hảo khóc. Khóc nức nở. Khóc nấc lên. Khóc như người ta thổ. Dì thổ ra nước mắt.", "tip": "Nhịp văn ngắn kết hợp liệt kê tăng tiến đẩy cảm xúc đau thương lên đến tột độ.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Diễn tả chi tiết các cung bậc tiếng khóc tăng dần, khắc họa nỗi đau đớn uất nghẹn vỡ òa không thể kìm nén.", "Kể lại thói quen hay khóc lóc của nhân vật dì Hảo.", "Chứng minh sức khỏe của dì Hảo đang suy yếu nghiêm trọng.", "Tạo giọng điệu hài hước, châm biếm nhẹ nhàng."], "answer": 0}, {"id": "Q_U11_001", "unit": "UNIT_11", "sec": "SEC_03", "bp": "Đảo ngữ", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào từ ngữ bị đảo lên đầu câu để nhấn mạnh tư thế của người lính lái xe:", "text": "Ung dung buồng lái ta ngồi,\nNhìn đất, nhìn trời, nhìn thẳng. (Phạm Tiến Duật)", "tip": "Trật tự thông thường là 'Ta ngồi ung dung trong buồng lái'. Đảo 'Ung dung' lên đầu câu làm nổi bật phong thái hiên ngang.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Ung dung", "buồng lái", "ta", "ngồi"], "correct": [0]}, {"id": "Q_U11_002", "unit": "UNIT_11", "sec": "SEC_03", "bp": "Đảo ngữ", "lesson": "Chấm 4: Chuyển đổi & Tạo lập", "level": "Thông hiểu", "prompt": "Chuyển câu văn xuôi 'Vài chú tiều lom khom dưới núi' thành câu thơ sử dụng phép ĐẢO NGỮ để nhấn mạnh dáng vẻ nhỏ bé, thưa thớt:", "text": null, "tip": "Đưa từ láy gợi hình 'Lom khom' lên đầu câu và đảo 'tiều vài chú' ra sau tạo nhịp thơ đăng đối, nhấn mạnh sự heo hút.", "xp": 15, "src": "Context_Chat", "kind": "chat", "options": ["Dưới núi vài chú tiều lom khom.", "Lom khom dưới núi, tiều vài chú.", "Vài chú tiều đang đi lom khom dưới chân núi.", "Dưới chân núi có vài chú tiều lom khom."], "answer": 1, "note": "Luyện tập chuyển đổi trật tự cú pháp (Bà Huyện Thanh Quan)."}, {"id": "Q_U11_003", "unit": "UNIT_11", "sec": "SEC_03", "bp": "Đảo ngữ", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng", "prompt": "Tác dụng của phép đảo ngữ trong câu 'Ung dung buồng lái ta ngồi' (Phạm Tiến Duật) là gì?", "text": "Không có kính, rồi xe không có đèn...\nUng dung buồng lái ta ngồi,\nNhìn đất, nhìn trời, nhìn thẳng.", "tip": "Đảo tính từ 'ung dung' lên vị trí tiêu điểm đầu câu khắc họa vẻ đẹp tâm thế anh hùng của thế hệ trẻ thời chống Mỹ.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Nhấn mạnh tư thế ung dung, bình tĩnh, hiên ngang làm chủ hoàn cảnh bất chấp hiểm nguy của người lính lái xe Trường Sơn.", "Tả chiếc ghế ngồi êm ái trong buồng lái xe quân sự.", "Giải thích lý do xe chạy chậm trên đường Trường Sơn.", "Tạo vần trắc ở đầu câu thơ."], "answer": 0}, {"id": "Q_U12_001", "unit": "UNIT_12", "sec": "SEC_03", "bp": "Đối ngữ (Sóng đôi)", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Ghép các từ/cụm từ ở câu 3 với từ/cụm từ ĐỐI XỨNG ở câu 4 trong bài 'Qua Đèo Ngang':", "text": "Lom khom dưới núi, tiều vài chú,\nLác đác bên sông, chợ mấy nhà.", "tip": "Đây là phép Bình đối chỉnh tề cả về từ loại (từ láy, cụm danh từ, số từ + danh từ), thanh điệu và hình ảnh.", "xp": 10, "src": "Match_Madness", "kind": "match", "left": ["Lom khom", "dưới núi", "tiều", "vài chú"], "right": ["Lác đác", "bên sông", "chợ", "mấy nhà"], "pairs": [0, 1, 2, 3]}, {"id": "Q_U12_002", "unit": "UNIT_12", "sec": "SEC_03", "bp": "Đối ngữ (Sóng đôi)", "lesson": "Chấm 2: Phân loại", "level": "Thông hiểu", "prompt": "Phân loại 2 câu sau vào đúng nhóm: Tiểu đối (đối trong 1 câu) và Bình đối (2 câu đối nhau).", "text": null, "tip": "Tiểu đối chia một câu thành hai vế cân xứng; Bình đối đặt hai câu liền nhau đối xứng toàn diện.", "xp": 15, "src": "Sorting_Baskets", "kind": "sort", "baskets": ["Tiểu đối", "Bình đối"], "items": ["Mẹ già ở túp lều tranh / Sớm thăm tối viếng mới đành dạ con.", "Nhớ nước đau lòng, con quốc quốc / Thương nhà mỏi miệng, cái gia gia."], "assign": [0, 1]}, {"id": "Q_U12_003", "unit": "UNIT_12", "sec": "SEC_03", "bp": "Đối ngữ (Sóng đôi)", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng", "prompt": "Phép đối ngữ 'Làn thu thủy nét xuân sơn / Hoa ghen thua thắm, liễu hờn kém xanh' (Nguyễn Du) có tác dụng gì?", "text": "Làn thu thủy nét xuân sơn,\nHoa ghen thua thắm, liễu hờn kém xanh. (Truyện Kiều)", "tip": "Tiểu đối kết hợp nhân hóa tạo nên vẻ đẹp chuẩn mực cổ điển, đồng thời ẩn chứa dự cảm 'tài hoa bạc mệnh'.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Tạo nhịp điệu cân đối, hài hòa; làm nổi bật vẻ đẹp tuyệt thế giai nhân của Thúy Kiều khiến thiên nhiên cũng ghen hờn, dự báo số phận truân chuyên.", "So sánh Thúy Kiều với Thúy Vân xem ai đẹp hơn.", "Miêu tả cảnh mùa thu và mùa xuân tươi đẹp.", "Kể lại tài năng đàn họa của Thúy Kiều."], "answer": 0}, {"id": "Q_U13_001", "unit": "UNIT_13", "sec": "SEC_03", "bp": "Tương phản (Đối lập)", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào cặp tính từ TRÁI NGHĨA tạo nên phép tương phản trong câu thơ của Dương Hương Ly:", "text": "Nơi hầm tối lại là nơi sáng nhất\nNơi con nhìn ra sức mạnh Việt Nam.", "tip": "Cặp từ trái nghĩa 'tối' >< 'sáng' tạo thế tương phản giữa không gian hầm tối tăm và ánh sáng rạng ngời của lý tưởng cách mạng.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Nơi hầm", "tối", "lại là nơi", "sáng", "nhất"], "correct": [1, 3]}, {"id": "Q_U13_002", "unit": "UNIT_13", "sec": "SEC_03", "bp": "Tương phản (Đối lập)", "lesson": "Chấm 3: Phân biệt ranh giới", "level": "Thông hiểu", "prompt": "Phân biệt phép ĐỐI NGỮ (Sóng đôi) và phép TƯƠNG PHẢN (Đối lập) qua 2 ngữ liệu sau:", "text": "Câu 1: Lom khom dưới núi, tiều vài chú / Lác đác bên sông, chợ mấy nhà. (Bà Huyện Thanh Quan)\nCâu 2: Không có kính, rồi xe không có đèn... / Xe vẫn chạy vì miền Nam phía trước: / Chỉ cần trong xe có một trái tim. (Phạm Tiến Duật)", "tip": "Câu 1 đối xứng chặt chẽ về thanh điệu, từ loại và ý nghĩa (không trái ngược). Câu 2 đối lập gay gắt giữa 'không có' (vật chất) và 'có' (tinh thần).", "xp": 15, "src": "Contrastive_Pairs", "kind": "pair", "options": ["Câu 1: Đối ngữ – Câu 2: Tương phản", "Câu 1: Tương phản – Câu 2: Đối ngữ", "Cả hai đều là Đối ngữ", "Cả hai đều là Liệt kê"], "answer": 0, "pairs": ["Lom khom dưới núi, tiều vài chú / Lác đác bên sông, chợ mấy nhà. (Bà Huyện Thanh Quan)", "Không có kính, rồi xe không có đèn... / Xe vẫn chạy vì miền Nam phía trước: / Chỉ cần trong xe có một trái tim. (Phạm Tiến Duật)"]}, {"id": "Q_U13_003", "unit": "UNIT_13", "sec": "SEC_03", "bp": "Tương phản (Đối lập)", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng", "prompt": "Hai cặp từ tương phản 'Trẻ – già', 'đi – trở lại' trong bài thơ của Hạ Tri Chương nhấn mạnh điều gì?", "text": "Trẻ đi, già trở lại nhà,\nGiọng quê không đổi, sương pha mái đầu.", "tip": "Tương phản giữa cái thay đổi (tuổi trẻ – tuổi già) và cái bất biến (giọng quê) khắc sâu nỗi niềm hoài hương xúc động.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Sự thay đổi nghiệt ngã của tuổi tác, ngoại hình sau bao năm xa cách nhưng tình quê, giọng quê vẫn thủy chung không đổi.", "Niềm vui mừng khi gặp lại bạn bè thời thơ ấu ở quê nhà.", "Phê phán sự thay đổi cảnh quan ở làng quê.", "Kể lại chuyến đi xa vất vả của tác giả."], "answer": 0}, {"id": "Q_U14_001", "unit": "UNIT_14", "sec": "SEC_04", "bp": "Câu hỏi tu từ", "lesson": "Chấm 1: Nhận diện", "level": "Nhận biết", "prompt": "Chạm vào dòng thơ chứa CÂU HỎI TU TỪ bộc lộ nỗi nhớ tiếc của vị chúa sơn lâm trong 'Nhớ rừng' (Thế Lữ):", "text": "Nào đâu những đêm vàng bên bờ suối\nTa say mồi đứng uống ánh trăng tan?\n...\nThan ôi! Thời oanh liệt nay còn đâu?", "tip": "Câu hỏi không nhằm tìm câu trả lời mà để phủ định thực tại và bật lên tiếng than u uất, tiếc nuối thời vàng son.", "xp": 10, "src": "Tap_the_Tokens", "kind": "tap", "tokens": ["Than ôi!", "Thời oanh liệt nay còn đâu?"], "correct": [1]}, {"id": "Q_U14_002", "unit": "UNIT_14", "sec": "SEC_04", "bp": "Câu hỏi tu từ", "lesson": "Chấm 2: Phân loại", "level": "Thông hiểu", "prompt": "Xác định sắc thái biểu đạt chính của các câu hỏi tu từ sau:", "text": null, "tip": "Câu hỏi tu từ có thể dùng để khẳng định, phủ định hoặc bộc lộ đa dạng cung bậc cảm xúc.", "xp": 15, "src": "Sorting_Baskets", "kind": "sort", "baskets": ["Phủ định, nuối tiếc", "Ngạc nhiên, ngợi ca thán phục", "Hoài niệm, day dứt xót thương"], "items": ["Than ôi! Thời oanh liệt nay còn đâu? (Thế Lữ)", "Em là ai? Cô gái hay nàng tiên? (Tố Hữu)", "Những người muôn năm cũ / Hồn ở đâu bây giờ? (Vũ Đình Liên)"], "assign": [0, 1, 2]}, {"id": "Q_U14_003", "unit": "UNIT_14", "sec": "SEC_04", "bp": "Câu hỏi tu từ", "lesson": "Chấm 5: Giải mã tác dụng", "level": "Vận dụng", "prompt": "Câu hỏi tu từ kết thúc bài thơ 'Ông đồ' (Vũ Đình Liên) để lại dư âm gì trong lòng người đọc?", "text": "Năm nay đào lại nở,\nKhông thấy ông đồ xưa.\nNhững người muôn năm cũ\nHồn ở đâu bây giờ?", "tip": "Câu hỏi tu từ khép lại bài thơ mở ra khoảng lặng mênh mang, day dứt khôn nguôi về thân phận con người và giá trị văn hóa.", "xp": 20, "src": "Analytical_MCQ", "kind": "mcq", "options": ["Nỗi niềm hoài niệm, tiếc thương da diết cho lớp người tài hoa và một nét đẹp văn hóa truyền thống đã lùi vào dĩ vãng.", "Sự tò mò muốn tìm kiếm địa chỉ nhà mới của ông đồ.", "Niềm vui đón chào mùa xuân mới với hoa đào nở rộ.", "Lời trách móc người dân thành thị đã quên lãng ông đồ."], "answer": 0}, {"id": "R_UNIT_01", "unit": "UNIT_01", "sec": "SEC_01", "bp": "So sánh", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Trẻ em như búp trên cành,\nBiết ăn ngủ, biết học hành là ngoan. (Hồ Chí Minh)", "tip": "Có đủ vế A (trẻ em), từ so sánh 'như' và vế B (búp trên cành) – vắng phương diện so sánh.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["So sánh", "Ẩn dụ", "Hoán dụ", "Nhân hóa"], "answer": 0}, {"id": "R_UNIT_02", "unit": "UNIT_02", "sec": "SEC_01", "bp": "Ẩn dụ", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Em thấy cơn mưa rào\nƯớt tiếng cười của bố. (Phan Thế Cải)", "tip": "'Ướt' (xúc giác) dùng cho 'tiếng cười' (thính giác) – ẩn dụ chuyển đổi cảm giác.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Ẩn dụ", "So sánh", "Hoán dụ", "Điệp ngữ"], "answer": 0}, {"id": "R_UNIT_03", "unit": "UNIT_03", "sec": "SEC_01", "bp": "Hoán dụ", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Bàn tay ta làm nên tất cả\nCó sức người sỏi đá cũng thành cơm. (Hoàng Trung Thông)", "tip": "'Bàn tay' là bộ phận tiêu biểu, dùng để chỉ người lao động – hoán dụ lấy bộ phận chỉ toàn thể.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Hoán dụ", "Ẩn dụ", "So sánh", "Nhân hóa"], "answer": 0}, {"id": "R_UNIT_04", "unit": "UNIT_04", "sec": "SEC_01", "bp": "Nhân hóa", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Trâu ơi, ta bảo trâu này\nTrâu ra ngoài ruộng, trâu cày với ta. (Ca dao)", "tip": "Người nông dân gọi 'trâu ơi', trò chuyện với trâu như với người – nhân hóa.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Nhân hóa", "Vật hóa", "Hoán dụ", "So sánh"], "answer": 0}, {"id": "R_UNIT_05", "unit": "UNIT_05", "sec": "SEC_01", "bp": "Vật hóa", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Muốn làm con chim hót quanh lăng Bác\nMuốn làm đóa hoa tỏa hương đâu đây. (Viễn Phương)", "tip": "Nhà thơ muốn hóa thân thành chim, thành hoa – chiều ngược lại của nhân hóa, gọi là vật hóa.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Vật hóa", "Nhân hóa", "Hoán dụ", "Ẩn dụ"], "answer": 0}, {"id": "R_UNIT_06", "unit": "UNIT_06", "sec": "SEC_02", "bp": "Nói quá", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Lỗ mũi mười tám gánh lông\nChồng yêu chồng bảo râu rồng trời cho. (Ca dao)", "tip": "'Mười tám gánh lông' phóng đại quá mức thực tế để gây cười, châm biếm – nói quá.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Nói quá", "Nói giảm, nói tránh", "Hoán dụ", "Chơi chữ"], "answer": 0}, {"id": "R_UNIT_07", "unit": "UNIT_07", "sec": "SEC_02", "bp": "Nói giảm, nói tránh", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Bác đã đi rồi sao Bác ơi!\nMùa thu đang đẹp, nắng xanh trời. (Tố Hữu)", "tip": "'Đã đi rồi' thay cho 'đã mất' – giảm nhẹ nỗi đau thương, mất mát.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Nói giảm, nói tránh", "Nói quá", "Ẩn dụ", "Chơi chữ"], "answer": 0}, {"id": "R_UNIT_08", "unit": "UNIT_08", "sec": "SEC_02", "bp": "Chơi chữ", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Con cá đối bỏ trong cối đá,\nCon mèo cái nằm trên mái kèo. (Ca dao)", "tip": "'Cá đối – cối đá', 'mèo cái – mái kèo' là lối nói lái – một kiểu chơi chữ.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Chơi chữ", "Liệt kê", "Điệp ngữ", "Hoán dụ"], "answer": 0}, {"id": "R_UNIT_09", "unit": "UNIT_09", "sec": "SEC_03", "bp": "Điệp ngữ", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Đoàn kết, đoàn kết, đại đoàn kết.\nThành công, thành công, đại thành công. (Hồ Chí Minh)", "tip": "'Đoàn kết', 'thành công' lặp lại liền nhau – điệp ngữ nối tiếp, nhấn mạnh ý chí.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Điệp ngữ", "Liệt kê", "Đảo ngữ", "Câu hỏi tu từ"], "answer": 0}, {"id": "R_UNIT_10", "unit": "UNIT_10", "sec": "SEC_03", "bp": "Liệt kê", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Chèo cạn, bài thai, hò đưa linh, hò giã gạo, ru em, giã vôi, giã điệp... (Hà Ánh Minh)", "tip": "Hàng loạt làn điệu dân ca được kể nối tiếp, ngang hàng – liệt kê không tăng tiến.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Liệt kê", "Đảo ngữ", "Câu hỏi tu từ", "Nói quá"], "answer": 0}, {"id": "R_UNIT_11", "unit": "UNIT_11", "sec": "SEC_03", "bp": "Đảo ngữ", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Mọc giữa dòng sông xanh\nMột bông hoa tím biếc. (Thanh Hải)", "tip": "Trật tự thường là 'Một bông hoa tím biếc mọc giữa dòng sông xanh'. Đưa 'mọc' lên đầu câu là đảo ngữ.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Đảo ngữ", "Điệp ngữ", "Liệt kê", "Tương phản (Đối lập)"], "answer": 0}, {"id": "R_UNIT_12", "unit": "UNIT_12", "sec": "SEC_03", "bp": "Đối ngữ (Sóng đôi)", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Nhớ nước đau lòng, con quốc quốc,\nThương nhà mỏi miệng, cái gia gia. (Bà Huyện Thanh Quan)", "tip": "Hai câu cân xứng từng vế: nhớ nước – thương nhà, đau lòng – mỏi miệng, quốc quốc – gia gia (bình đối).", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Đối ngữ (Sóng đôi)", "Liệt kê", "Câu hỏi tu từ", "Nói giảm, nói tránh"], "answer": 0}, {"id": "R_UNIT_13", "unit": "UNIT_13", "sec": "SEC_03", "bp": "Tương phản (Đối lập)", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Ngẩng đầu nhìn trăng sáng,\nCúi đầu nhớ cố hương. (Lí Bạch)", "tip": "'Ngẩng' >< 'cúi' đặt cạnh nhau tạo đối lập, làm nổi bật nỗi nhớ quê.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Tương phản (Đối lập)", "Liệt kê", "Nói quá", "Câu hỏi tu từ"], "answer": 0}, {"id": "R_UNIT_14", "unit": "UNIT_14", "sec": "SEC_04", "bp": "Câu hỏi tu từ", "lesson": "Ôn tập", "level": "Nhận biết", "prompt": "Đoạn thơ/văn sau sử dụng biện pháp tu từ nào là chủ yếu?", "text": "Ai làm cho bể kia đầy,\nCho ao kia cạn, cho gầy cò con? (Ca dao)", "tip": "Câu hỏi không cần trả lời, dùng để than thở cho thân phận con cò – câu hỏi tu từ.", "xp": 10, "src": "Review_MCQ", "kind": "mcq", "options": ["Câu hỏi tu từ", "Liệt kê", "Đảo ngữ", "Nói quá"], "answer": 0}]};
+const SC={SEC_01:'#0f9e99',SEC_02:'#ef6448',SEC_03:'#4656d8',SEC_04:'#e09a12'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const rid=(n=10)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+const wkey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dkey(d)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ago=t=>{if(!t)return'chưa học';const d=Math.floor((Date.now()-t)/864e5);return d<=0?'hôm nay':d===1?'hôm qua':d+' ngày trước'};
+const fmtT=t=>{if(!t)return'';const d=new Date(t);return d.toLocaleDateString('vi-VN')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const mmss=s=>Math.floor(s/60)+':'+String(Math.max(0,s%60)).padStart(2,'0');
+let toastT;const toast=m=>{let e=document.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.append(e)}e.textContent=m;e.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.add('hide'),2600)};
+let ac;function tone(seq){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;for(const[f,d]of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.75}}catch(e){}}
+const sOk=()=>tone([[660,.12],[880,.2]]),sBad=()=>tone([[240,.18],[180,.25]]),sWin=()=>tone([[523,.12],[659,.12],[784,.12],[1046,.35]]),sTap=()=>tone([[520,.05]]);
+
+const units=D.units,QS=D.questions,QBY=Object.fromEntries(QS.map(q=>[q.id,q]));
+const secs=[...new Set(units.map(u=>u.sec))],uNum=u=>parseInt(u.unit.slice(5));
+const STEPS=[];for(const s of secs){for(const u of units.filter(u=>u.sec===s))STEPS.push('L_'+u.unit);STEPS.push('S_'+s)}
+const DAILY=30,REGEN=5*60e3;
+
+/* ---------- Lưu trữ: cùng một bộ hàm cho chế độ thử (localStorage) và Firebase ---------- */
+const EMAIL=u=>u.toLowerCase()+'@tutu7.app';
+const authErr=c=>Object.assign(new Error(c),{code:c});
+class LocalStore{
+  constructor(){this.k='tutu7_demo_v2';try{this.d=JSON.parse(localStorage.getItem(this.k))}catch(e){}if(!this.d){this.d={auth:{},col:{},sess:null,keys:['GV2026']};this.seeding=true}}
+  persist(){try{localStorage.setItem(this.k,JSON.stringify(this.d))}catch(e){}}
+  async init(){if(this.seeding){await seedDemo(this);this.seeding=false;this.d.sess=null;this.persist()}}
+  async signUp(u,p){u=u.toLowerCase();if(this.d.auth[u])throw authErr('auth/email-already-in-use');if(p.length<6)throw authErr('auth/weak-password');const uid='u_'+rid(8);this.d.auth[u]={uid,p};this.d.sess=uid;this.persist();return uid}
+  async signIn(u,p){const a=this.d.auth[u.toLowerCase()];if(!a||a.p!==p)throw authErr('auth/invalid-credential');this.d.sess=a.uid;this.persist();this.cb&&this.cb(a.uid);return a.uid}
+  async signOut(){this.d.sess=null;this.persist();this.cb&&this.cb(null)}
+  async deleteMe(){for(const[u,a]of Object.entries(this.d.auth))if(a.uid===this.d.sess)delete this.d.auth[u];this.d.sess=null;this.persist()}
+  onAuth(cb){this.cb=cb;setTimeout(()=>cb(this.d.sess),0)}
+  async checkTeacherKey(k){return this.d.keys.includes(k)}
+  async get(c,id){const v=this.d.col[c]?.[id];return v?clone({...v,id}):null}
+  async set(c,id,data,merge){const col=this.d.col[c]??={};col[id]=merge?{...col[id],...clone(data)}:clone(data);this.persist()}
+  async add(c,data){const id=rid(16);await this.set(c,id,data);return id}
+  async query(c,conds){return Object.entries(this.d.col[c]||{}).filter(([,v])=>conds.every(([f,,x])=>v[f]===x)).map(([id,v])=>clone({...v,id}))}
+  async del(c,id){if(this.d.col[c])delete this.d.col[c][id];this.persist()}
+}
+const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Không tải được '+src));document.head.append(s)});
+class FireStore{
+  async init(){const v='https://www.gstatic.com/firebasejs/10.12.2/';await loadJs(v+'firebase-app-compat.js');await loadJs(v+'firebase-auth-compat.js');await loadJs(v+'firebase-firestore-compat.js');
+    firebase.initializeApp(window.FIREBASE_CONFIG);this.a=firebase.auth();this.db=firebase.firestore()}
+  signUp(u,p){return this.a.createUserWithEmailAndPassword(EMAIL(u),p).then(r=>r.user.uid)}
+  signIn(u,p){return this.a.signInWithEmailAndPassword(EMAIL(u),p).then(r=>r.user.uid)}
+  signOut(){return this.a.signOut()}
+  deleteMe(){return this.a.currentUser?this.a.currentUser.delete():null}
+  onAuth(cb){this.a.onAuthStateChanged(u=>cb(u?u.uid:null))}
+  async checkTeacherKey(){return true} /* kiểm tra thật bằng Firestore rules (collection teacherKeys) */
+  async get(c,id){const s=await this.db.collection(c).doc(id).get();return s.exists?{...s.data(),id:s.id}:null}
+  set(c,id,d,merge){return this.db.collection(c).doc(id).set(clone(d),{merge:!!merge})}
+  async add(c,d){return(await this.db.collection(c).add(clone(d))).id}
+  async query(c,conds){let q=this.db.collection(c);for(const[f,op,v]of conds)q=q.where(f,op,v);return(await q.get()).docs.map(x=>({...x.data(),id:x.id}))}
+  del(c,id){return this.db.collection(c).doc(id).delete()}
+}
+const DEMO=!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey);
+const DB=DEMO?new LocalStore():new FireStore();
+const ERRV={'auth/email-already-in-use':'Tên đăng nhập này đã có người dùng.','auth/invalid-credential':'Sai tên đăng nhập hoặc mật khẩu.','auth/wrong-password':'Sai tên đăng nhập hoặc mật khẩu.','auth/user-not-found':'Sai tên đăng nhập hoặc mật khẩu.','auth/invalid-login-credentials':'Sai tên đăng nhập hoặc mật khẩu.','auth/weak-password':'Mật khẩu cần ít nhất 6 ký tự.','auth/invalid-email':'Tên đăng nhập chỉ gồm chữ không dấu, số, dấu chấm hoặc gạch dưới.','auth/too-many-requests':'Thử sai quá nhiều lần, đợi một lát rồi thử lại.','auth/network-request-failed':'Mất kết nối mạng.','permission-denied':'Không có quyền thực hiện (kiểm tra mã giáo viên hoặc cấu hình Firestore).'};
+const errMsg=e=>ERRV[e?.code]||ERRV[String(e?.code).replace('firestore/','')]||('Có lỗi: '+(e?.message||e));
+
+/* ---------- Tiến độ học sinh ---------- */
+const newProgress=(uid,u)=>({uid,name:u.name,username:u.username,classId:u.classId,xp:0,xpWeek:0,week:wkey(),hearts:5,hAt:Date.now(),done:{},days:[],maxStreak:0,day:{d:today(),xp:0},badges:{},guides:[],stats:{lessons:0,perfect:0,fast:0,answered:0,correct:0,early:0,tests:0,test10:0},qs:{},log:[],last:0,created:Date.now()});
+function streakOf(p){const set=new Set(p.days||[]);let n=0;const d=new Date();if(!set.has(dkey(d)))d.setDate(d.getDate()-1);while(set.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function regen(p){if(p.hearts>=5){p.hAt=Date.now();return}const n=Math.floor((Date.now()-p.hAt)/REGEN);if(n>0){p.hearts=Math.min(5,p.hearts+n);p.hAt+=n*REGEN}}
+const doneUnits=p=>units.filter(u=>p.done?.['L_'+u.unit]!=null).length;
+const accOf=p=>p.stats?.answered?Math.round(p.stats.correct/p.stats.answered*100):null;
+const BADGES=[
+ {id:'first',n:'Bước chân đầu tiên',d:'Hoàn thành bài học đầu tiên',c:'#0f9e99',g:'1',ok:p=>p.stats.lessons>=1},
+ {id:'reader',n:'Mọt sách',d:'Đọc lý thuyết 7 cửa',c:'#7a5af0',g:'7',ok:p=>(p.guides||[]).length>=7},
+ {id:'perfect1',n:'Không tì vết',d:'Đạt 100% một bài học',c:'#2fae5b',g:'100',ok:p=>p.stats.perfect>=1},
+ {id:'perfect5',n:'Bậc thầy chính xác',d:'5 bài học đạt 100%',c:'#1f8a46',g:'×5',ok:p=>p.stats.perfect>=5},
+ {id:'fast',n:'Tia chớp',d:'Đúng hết một bài trong dưới 90 giây',c:'#e0a400',g:'90s',ok:p=>p.stats.fast>=1},
+ {id:'early',n:'Chim sớm',d:'Học bài trước 7 giờ sáng',c:'#ef8a48',g:'6h',ok:p=>p.stats.early>=1},
+ {id:'streak3',n:'Lửa nhỏ',d:'Học 3 ngày liên tiếp',c:'#ff7a1f',g:'3',ok:p=>p.maxStreak>=3},
+ {id:'streak7',n:'Ngọn đuốc',d:'Học 7 ngày liên tiếp',c:'#e5484d',g:'7',ok:p=>p.maxStreak>=7},
+ {id:'xp100',n:'Trăm điểm sao',d:'Tích lũy 100 XP',c:'#4656d8',g:'100',ok:p=>p.xp>=100},
+ {id:'xp500',n:'Năm trăm điểm sao',d:'Tích lũy 500 XP',c:'#3340b0',g:'500',ok:p=>p.xp>=500},
+ {id:'sec1',n:'Phá đảo Chặng 1',d:'Vượt ôn tập Chặng 1',c:SC.SEC_01,g:'C1',ok:p=>p.done.S_SEC_01!=null},
+ {id:'sec2',n:'Phá đảo Chặng 2',d:'Vượt ôn tập Chặng 2',c:SC.SEC_02,g:'C2',ok:p=>p.done.S_SEC_02!=null},
+ {id:'sec3',n:'Phá đảo Chặng 3',d:'Vượt ôn tập Chặng 3',c:SC.SEC_03,g:'C3',ok:p=>p.done.S_SEC_03!=null},
+ {id:'sec4',n:'Phá đảo Chặng 4',d:'Vượt ôn tập Chặng 4',c:SC.SEC_04,g:'C4',ok:p=>p.done.S_SEC_04!=null},
+ {id:'all',n:'Nhà tu từ học',d:'Hoàn thành cả 14 cửa',c:'#b0408a',g:'14',ok:p=>doneUnits(p)>=14},
+ {id:'test1',n:'Thí sinh',d:'Nộp bài kiểm tra đầu tiên',c:'#5f6b80',g:'KT',ok:p=>p.stats.tests>=1},
+ {id:'test10',n:'Điểm 10',d:'Đạt điểm tuyệt đối bài kiểm tra',c:'#d4a106',g:'10',ok:p=>p.stats.test10>=1},
+];
+function checkBadges(p){const got=[];for(const b of BADGES)if(!p.badges[b.id]&&b.ok(p)){p.badges[b.id]=Date.now();got.push(b)}return got}
+const badgeHtml=(b,on=true)=>`<div class="bdg ${on?'':'off'}" style="--bc:${b.c}"><div class="m">${esc(b.g)}</div><b>${esc(b.n)}</b><small>${esc(b.d)}</small></div>`;
+/* Ghi kết quả một phiên học vào hồ sơ */
+function applyLesson(p,k,r){
+  if(p.week!==wkey()){p.week=wkey();p.xpWeek=0}
+  if(p.day?.d!==today())p.day={d:today(),xp:0};
+  const acc=r.acc,gain=r.xp+(acc===100?10:5);
+  p.done[k]=Math.max(p.done[k]??0,acc);p.xp+=gain;p.xpWeek+=gain;p.day.xp+=gain;
+  if(!p.days.includes(today()))p.days.push(today());p.days=p.days.slice(-120);
+  p.maxStreak=Math.max(p.maxStreak||0,streakOf(p));
+  p.stats.lessons++;if(acc===100)p.stats.perfect++;if(acc===100&&r.sec<90)p.stats.fast++;if(new Date().getHours()<7)p.stats.early++;
+  for(const[id,ok]of Object.entries(r.first)){const s=p.qs[id]||[0,0];s[ok?0:1]++;p.qs[id]=s;p.stats.answered++;if(ok)p.stats.correct++}
+  p.log.unshift({k,acc,xp:gain,sec:r.sec,at:Date.now()});p.log=p.log.slice(0,40);p.last=Date.now();
+  return{gain,badges:checkBadges(p)};
+}
+/* ---------- Bộ máy làm bài (học & kiểm tra) ---------- */
+let SS=null;
+const poem=t=>t?`<div class="poem">${esc(t)}</div>`:'';
+function answerText(q){
+  if(q.kind==='tap')return q.correct.map(i=>q.tokens[i]).join(', ');
+  if(q.kind==='fill')return q.answer;
+  if(q.kind==='sort')return q.baskets.map((b,bi)=>b+': '+q.items.filter((_,i)=>q.assign[i]===bi).join('; ')).join(' | ');
+  if(q.kind==='match')return q.left.map((l,i)=>l+' → '+q.right[q.pairs[i]]).join(' | ');
+  return q.options[q.answer];
+}
+/* o = {qs, mode:'learn'|'test', title, hearts:()=>n, onWrong(), seconds, onEnd(res)} */
+function runSession(o){
+  SS={...o,queue:o.qs.slice(),total:o.qs.length,fin:0,wrong:new Set(),retried:new Set(),xp:0,t0:Date.now(),first:{},ans:{}};
+  const test=o.mode==='test';
+  $('lHearts').classList.toggle('hide',test);$('lTimer').classList.toggle('hide',!test);
+  $('ov').classList.add('on');document.body.style.overflow='hidden';
+  clearInterval(SS.tick);
+  if(test&&o.seconds){const end=Date.now()+o.seconds*1000;const up=()=>{const s=Math.round((end-Date.now())/1000);$('lTimer').textContent=mmss(Math.max(0,s));$('lTimer').classList.toggle('low',s<=60);if(s<=0){clearInterval(SS.tick);toast('Hết giờ! Bài đã được nộp.');finishSession()}};up();SS.tick=setInterval(up,1000)}
+  nextQ();
+}
+function prog(){$('lp').style.width=(SS.fin/SS.total*100)+'%';if(SS.hearts)$('lh').textContent=SS.hearts()}
+function nextQ(){prog();if(SS.mode==='learn'&&SS.hearts()<=0)return noHeart();if(!SS.queue.length)return finishSession();SS.q=SS.queue.shift();renderQ(SS.q)}
+function renderQ(q){
+  $('ov').style.setProperty('--acc',SC[q.sec]);
+  const st=SS.st={sel:new Set(),choice:null,locked:false};
+  let h=`<div class="qwrap"><span class="tag">${SS.mode==='test'?'Câu '+(SS.fin+1)+'/'+SS.total:esc(q.bp)+' · '+esc(q.lesson)}</span><div class="qp">${esc(q.prompt)}</div>`;
+  if(q.kind==='tap')h+=poem(q.text)+`<div class="chips">${q.tokens.map((t,i)=>`<button class="chip" data-i="${i}">${esc(t)}</button>`).join('')}</div>`;
+  else if(['mcq','pair','chat'].includes(q.kind)){
+    st.order=shuffle(q.options.map((_,i)=>i));
+    if(q.kind==='pair')h+=`<div class="pairs">${q.pairs.map((p,i)=>`<div><b>Câu ${i+1}</b>${esc(p)}</div>`).join('')}</div>`;
+    else if(q.kind==='chat')h+=`<div class="chat"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#co"/></svg><div class="bub"><small>${esc(q.note)}</small>Em chọn câu nào?</div></div>`;
+    else h+=poem(q.text);
+    h+=`<div class="opts">${st.order.map((o,n)=>`<button class="chip" data-o="${o}"><b>${n+1}</b><span>${esc(q.options[o])}</span></button>`).join('')}</div>`}
+  else if(q.kind==='fill')h+=`<div class="sent">${esc(q.sentence).replace('[...]','<span class="blank" id="blank">&nbsp;</span>')}</div><div class="chips">${shuffle(q.choices).map(c=>`<button class="chip" data-w="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+  else if(q.kind==='sort'){st.place=q.items.map(()=>null);st.pick=null;
+    h+=`<p class="muted" style="margin:0 0 8px">Chạm một thẻ rồi chạm vào giỏ phù hợp.</p><div class="chips" id="pool"></div><div class="baskets">${q.baskets.map((b,i)=>`<div class="bk" role="button" tabindex="0" data-b="${i}"><span>${esc(b)}</span><div class="chips" id="bk${i}"></div></div>`).join('')}</div>`}
+  else if(q.kind==='match'){st.ro=shuffle(q.right.map((_,i)=>i));st.l=null;st.r=null;st.m=0;st.ok=new Set();
+    h+=poem(q.text)+`<div class="mgrid"><div class="chips">${q.left.map((t,i)=>`<button class="chip" data-ml="${i}">${esc(t)}</button>`).join('')}</div><div class="chips">${st.ro.map(i=>`<button class="chip" data-mr="${i}">${esc(q.right[i])}</button>`).join('')}</div></div>`}
+  $('lb').innerHTML=h+'</div>';$('lb').scrollTop=0;
+  if(q.kind==='sort')drawSort();
+  $('lf').className='lfoot';
+  $('lf').innerHTML=`<div class="fin">${SS.mode==='test'?'<button class="btn ghost" id="fskip">Bỏ qua</button>':''}<button class="btn" id="fbtn" disabled>${SS.mode==='test'?'Trả lời':'Kiểm tra'}</button></div>`;
+  $('fbtn').onclick=checkQ;if($('fskip'))$('fskip').onclick=()=>{SS.st.skip=true;checkQ()};
+}
+function drawSort(){const q=SS.q,st=SS.st,chip=i=>`<button class="chip ${st.pick===i?'sel':''}" data-s="${i}">${esc(q.items[i])}</button>`;
+  $('pool').innerHTML=q.items.map((_,i)=>st.place[i]==null?chip(i):'').join('')||'<span class="muted">Đã xếp hết thẻ.</span>';
+  q.baskets.forEach((_,b)=>$('bk'+b).innerHTML=q.items.map((_,i)=>st.place[i]===b?chip(i):'').join(''));
+  document.querySelectorAll('.bk').forEach(e=>e.classList.toggle('hot',st.pick!=null))}
+function ready(){const q=SS.q,st=SS.st;return q.kind==='tap'?st.sel.size>0:q.kind==='sort'?!st.place.includes(null):q.kind==='match'?st.ok.size===q.left.length:st.choice!=null}
+function onPick(e){
+  if(!SS?.st||SS.st.locked)return;const t=e.target.closest('[data-i],[data-o],[data-w],[data-s],[data-b],[data-ml],[data-mr]');if(!t)return;
+  const q=SS.q,st=SS.st,d=t.dataset;sTap();
+  if(d.i!=null){const i=+d.i;st.sel.has(i)?st.sel.delete(i):st.sel.add(i);t.classList.toggle('sel')}
+  else if(d.o!=null||d.w!=null){document.querySelectorAll('#lb .chip.sel').forEach(c=>c.classList.remove('sel'));t.classList.add('sel');st.choice=d.o!=null?+d.o:d.w;if(d.w!=null)$('blank').textContent=d.w}
+  else if(d.s!=null){const i=+d.s;if(st.place[i]!=null&&st.pick!=null&&st.pick!==i){st.place[st.pick]=st.place[i];st.pick=null}else if(st.place[i]!=null){st.place[i]=null;st.pick=null}else st.pick=st.pick===i?null:i;drawSort()}
+  else if(d.b!=null){if(st.pick!=null){st.place[st.pick]=+d.b;st.pick=null;drawSort()}}
+  else{const side=d.ml!=null?'l':'r',v=+(d.ml??d.mr);
+    document.querySelectorAll(`#lb [data-m${side}]`).forEach(c=>c.classList.remove('sel'));t.classList.add('sel');st[side]=v;
+    if(st.l!=null&&st.r!=null){const L1=document.querySelector(`[data-ml="${st.l}"]`),R1=document.querySelector(`[data-mr="${st.r}"]`);
+      if(q.pairs[st.l]===st.r){st.ok.add(st.l);[L1,R1].forEach(c=>{c.classList.remove('sel');c.classList.add('good');setTimeout(()=>c.classList.add('gone'),250)})}
+      else{st.m++;if(SS.mode==='learn')sBad();[L1,R1].forEach(c=>{c.classList.remove('sel');c.classList.add('wrong','shake');setTimeout(()=>c.classList.remove('wrong','shake'),500)})}
+      st.l=st.r=null}}
+  const b=$('fbtn');if(b)b.disabled=!ready();
+}
+function grade(q,st){
+  if(st.skip)return false;
+  if(q.kind==='tap')return st.sel.size===q.correct.length&&q.correct.every(i=>st.sel.has(i));
+  if(q.kind==='sort')return q.assign.every((b,i)=>st.place[i]===b);
+  if(q.kind==='match')return st.m<3;
+  return st.choice===q.answer;
+}
+function checkQ(){
+  const q=SS.q,st=SS.st;st.locked=true;const ok=grade(q,st);
+  if(!(q.id in SS.first))SS.first[q.id]=ok;
+  if(SS.mode==='test'){SS.ans[q.id]=ok;SS.fin++;return nextQ()}
+  const mark=(sel,good)=>{const c=document.querySelector(sel);c&&c.classList.add(good?'good':'wrong')};
+  if(q.kind==='tap')q.tokens.forEach((_,i)=>{if(st.sel.has(i)||q.correct.includes(i))mark(`[data-i="${i}"]`,q.correct.includes(i))});
+  else if(q.kind==='sort')q.items.forEach((_,i)=>mark(`[data-s="${i}"]`,st.place[i]===q.assign[i]));
+  else if(q.kind==='fill')mark(`[data-w="${CSS.escape(st.choice)}"]`,ok);
+  else if(q.kind!=='match'){mark(`[data-o="${st.choice}"]`,ok);if(!ok)mark(`[data-o="${q.answer}"]`,true)}
+  if(ok){SS.fin++;if(!SS.wrong.has(q.id))SS.xp+=q.xp;sOk()}
+  else{SS.wrong.add(q.id);SS.onWrong&&SS.onWrong();sBad();if(!SS.retried.has(q.id)){SS.retried.add(q.id);SS.queue.push(q)}else SS.fin++}
+  prog();
+  const praise=['Chính xác!','Tuyệt vời!','Giỏi lắm!','Quá chuẩn!'][Math.random()*4|0];
+  const note=q.kind==='match'&&!ok?`Em đã nối sai ${st.m} lần (tối đa 2). `:'';
+  $('lf').className='lfoot '+(ok?'ok':'bad');
+  $('lf').innerHTML=`<div class="fin"><div class="fb"><h3>${ok?praise:'Chưa đúng rồi'}</h3>${ok?'':`<p>${esc(note)}<b>Đáp án:</b> ${esc(answerText(q))}</p>`}<p>${esc(q.tip)}</p></div><button class="btn" id="fbtn">Tiếp tục</button></div>`;
+  $('fbtn').onclick=nextQ;$('fbtn').focus();
+}
+function finishSession(){
+  if(!SS||SS.ended)return;SS.ended=true;clearInterval(SS.tick);
+  const sec=Math.round((Date.now()-SS.t0)/1000);
+  if(SS.mode==='test'){for(const q of SS.qs)if(!(q.id in SS.ans))SS.ans[q.id]=false}
+  const acc=Math.round((SS.total-SS.wrong.size)/SS.total*100);
+  $('lp').style.width='100%';
+  SS.onEnd({acc,xp:SS.xp,sec,first:SS.first,ans:SS.ans});
+}
+function endScreen(title,sub,kpis,btn,extra=''){
+  $('lf').className='lfoot';$('lf').innerHTML=`<div class="fin"><button class="btn" id="fbtn">${esc(btn)}</button></div>`;
+  $('lb').innerHTML=`<div class="end"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#co"/></svg><h2>${esc(title)}</h2><p>${esc(sub)}</p>${kpis?`<div class="kpis">${kpis.map(([v,l])=>`<div><b>${esc(v)}</b>${esc(l)}</div>`).join('')}</div>`:''}${extra}</div>`;
+  $('fbtn').onclick=closeSession;$('fbtn').focus();
+}
+function noHeart(){$('ov').classList.add('on');endScreen('Hết tim rồi!','Cứ 5 phút sẽ hồi 1 tim. Em cũng có thể mở phần Lý thuyết của một cửa để ôn bài và hồi ngay 1 tim.',null,'Về bản đồ')}
+function closeSession(){if(SS)clearInterval(SS.tick);$('ov').classList.remove('on');document.body.style.overflow='';const after=SS&&SS.after;SS=null;after&&after()}
+let closeArm=0;
+$('lClose').onclick=()=>{if(!SS)return closeSession();
+  if(SS.mode==='test'&&!SS.ended){if(Date.now()-closeArm>3000){closeArm=Date.now();return toast('Bấm X lần nữa để nộp bài ngay')}return finishSession()}
+  closeSession()};
+$('lb').addEventListener('click',onPick);
+$('lb').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.b!=null)onPick(e)});
+document.addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))return;
+  if(e.key==='Enter'&&!e.target.closest('button,[data-b]')){const b=$('fbtn');if(b&&!b.disabled){e.preventDefault();b.click()}}
+  else if(/^[1-9]$/.test(e.key)){const c=document.querySelectorAll('#lb .opts .chip')[+e.key-1];if(c)c.click()}});
+/* ---------- HỌC SINH ---------- */
+let ME=null,P=null,CLS=null,VIEW='home',UNREAD=0;
+const saveP=()=>DB.set('progress',ME.uid,P).catch(e=>toast(errMsg(e)));
+const isOpen=k=>{const i=STEPS.indexOf(k);return i<=0||P.done[STEPS[i-1]]!=null};
+const SNAV=[['home','home','Học'],['tests','clip','Kiểm tra'],['badges','medal','Huy hiệu'],['rank','rank','Xếp hạng'],['inbox','mail','Hộp thư']];
+function shell(nav,cur,onNav){
+  $('side').innerHTML=`<div class="brand">Cò Tu Từ</div>`+nav.map(([v,ic,l])=>`<button class="nav ${v===cur?'on':''}" data-v="${v}"><svg class="i"><use href="#${ic}"/></svg>${esc(l)}${v==='inbox'&&UNREAD?`<span class="dot">${UNREAD}</span>`:''}</button>`).join('')+
+   `<div class="me"><b>${esc(ME.name)}</b><br><span class="muted">${esc(ME.role==='teacher'?'Giáo viên':'Lớp '+(CLS?.name||''))}</span><br><button class="btn ghost sm" id="logout" style="margin-top:8px"><svg class="i" style="width:16px"><use href="#out"/></svg> Đăng xuất</button></div>`;
+  $('side').onclick=e=>{const b=e.target.closest('[data-v]');if(b)onNav(b.dataset.v);if(e.target.closest('#logout'))DB.signOut()};
+}
+function sTop(title){regen(P);
+  $('topbar').innerHTML=`<div class="ttl">${esc(title)}</div><div class="stat" title="Chuỗi ngày học"><svg class="i"><use href="#flame"/></svg>${streakOf(P)}</div><div class="stat" title="XP"><svg class="i"><use href="#star"/></svg>${P.xp}</div><div class="stat" title="Tim"><svg class="i"><use href="#heart"/></svg>${P.hearts}</div>`+
+   `<button class="xb mob-out" id="logout2" title="Đăng xuất" aria-label="Đăng xuất"><svg class="i"><use href="#out"/></svg></button>`;
+  $('logout2').onclick=()=>DB.signOut();
+}
+async function studentBoot(){
+  P=await DB.get('progress',ME.uid);
+  if(!P){P=newProgress(ME.uid,ME);await saveP()}
+  CLS=ME.classId?await DB.get('classes',ME.classId):null;
+  await refreshUnread();sGo('home');
+}
+async function refreshUnread(){try{const cm=await DB.query('comments',[['studentUid','==',ME.uid]]);UNREAD=cm.filter(c=>!c.read).length;return cm}catch(e){return[]}}
+function sGo(v){VIEW=v;shell(SNAV,v,sGo);({home:sHome,tests:sTests,badges:sBadges,rank:sRank,inbox:sInbox})[v]();window.scrollTo(0,0)}
+
+function sHome(){
+  sTop('Học');if(P.day?.d!==today())P.day={d:today(),xp:0};
+  const nx=STEPS.find(k=>P.done[k]==null);let h='',z=0;
+  const cls=(k,op)=>`${op?'':'lock'} ${P.done[k]!=null?'done':''} ${k===nx&&op?'next':''}`;
+  for(const s of secs){const us=units.filter(u=>u.sec===s),[a,b]=us[0].secName.split(': ');
+    h+=`<div class="sec" style="--sc:${SC[s]}"><small>${esc(a)} · ${us.map(u=>esc(u.bp)).join(', ')}</small><h3>${esc(b)}</h3></div>`;
+    for(const u of us){const k='L_'+u.unit,op=isOpen(k),off=[0,56,0,-56][z++%4];
+      h+=`<div class="unit" style="--sc:${SC[s]};transform:translateX(${off}px)"><div class="ulab">Cửa ${uNum(u)} · ${esc(u.bp)}</div><div class="nodes">
+<button class="node g ${op?'':'lock'}" data-g="${u.unit}" aria-label="Lý thuyết: ${esc(u.bp)}" ${op?'':'disabled'}><svg><use href="#${op?'book':'lock'}"/></svg></button>
+<button class="node ${cls(k,op)}" data-p="${P.done[k]??''}%" data-l="${k}" aria-label="Luyện tập: ${esc(u.bp)}" ${op?'':'disabled'}><svg><use href="#${op?'go':'lock'}"/></svg></button></div></div>`}
+    const k='S_'+s,op=isOpen(k);
+    h+=`<div class="unit" style="--sc:${SC[s]}"><div class="ulab">Ôn tập ${esc(a)}</div><button class="node trophy ${cls(k,op)}" data-p="${P.done[k]??''}%" data-l="${k}" aria-label="Ôn tập ${esc(a)}" ${op?'':'disabled'}><svg><use href="#${op?'cup':'lock'}"/></svg></button></div>`}
+  const dx=Math.min(P.day.xp,DAILY);
+  $('view').innerHTML=`<div class="view"><div class="goal"><div><h2>Chào ${esc(ME.name.split(' ').pop())}!</h2><div>${dx>=DAILY?'Em đã đạt mục tiêu hôm nay. Tuyệt quá!':`Mục tiêu hôm nay: ${P.day.xp}/${DAILY} XP`}</div><div class="prog"><i style="width:${dx/DAILY*100}%"></i></div></div><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#co"/></svg></div>
+   ${UNREAD?`<div class="notice"><svg class="i"><use href="#mail"/></svg><div>Em có <b>${UNREAD}</b> lời nhắn mới từ giáo viên.</div><button class="btn sm" id="goInbox">Xem</button></div>`:''}
+   <div class="path" id="path">${h}</div></div>`;
+  if($('goInbox'))$('goInbox').onclick=()=>sGo('inbox');
+  $('path').onclick=e=>{const g=e.target.closest('[data-g]'),l=e.target.closest('[data-l]');if(g&&!g.disabled)openGuide(g.dataset.g);else if(l&&!l.disabled)startLesson(l.dataset.l)};
+}
+function openGuide(uid){
+  const u=units.find(x=>x.unit===uid);
+  $('drwP').innerHTML=`<div style="--acc:${SC[u.sec]}"><button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><span class="tag">Cửa ${uNum(u)} · Lý thuyết</span><h2 style="font-size:34px;margin:6px 0">${esc(u.bp)}</h2>`+
+   u.subs.map(x=>`<div class="card" style="margin:12px 0"><h3 style="font-size:20px;color:${SC[u.sec]}">${esc(x.subName)}</h3><p style="margin:6px 0"><b>Dấu hiệu:</b> ${esc(x.sign)}</p><p style="margin:6px 0"><b>Ví dụ:</b> <i>${esc(x.example)}</i></p><p style="margin:6px 0 0"><b>Tác dụng:</b> ${esc(x.effect)}</p></div>`).join('')+
+   `<button class="btn" id="gGo" style="width:100%;margin-top:8px;background:${SC[u.sec]}">Vào luyện tập</button></div>`;
+  $('drw').classList.add('on');
+  let ch=false;if(P.hearts<5){P.hearts++;ch=true;toast('Ôn lý thuyết: +1 tim')}
+  if(!P.guides.includes(uid)){P.guides.push(uid);ch=true}
+  const nb=checkBadges(P);if(nb.length){ch=true;toast('Huy hiệu mới: '+nb.map(b=>b.n).join(', '))}
+  if(ch){saveP();sTop('Học')}
+  $('gGo').onclick=()=>{$('drw').classList.remove('on');startLesson('L_'+uid)};
+}
+const ORD=q=>q.lesson==='Ôn tập'?0:parseInt(q.lesson.match(/\d/)[0]);
+function startLesson(k){
+  regen(P);if(P.hearts<=0){SS={after:()=>sGo('home')};return noHeart()}
+  const qs=k[0]==='L'?QS.filter(q=>q.unit===k.slice(2)).sort((a,b)=>ORD(a)-ORD(b)):shuffle(QS.filter(q=>q.sec===k.slice(2))).slice(0,8);
+  runSession({qs,mode:'learn',hearts:()=>P.hearts,
+    onWrong:()=>{if(P.hearts===5)P.hAt=Date.now();P.hearts=Math.max(0,P.hearts-1);saveP()},
+    onEnd:r=>{const{gain,badges}=applyLesson(P,k,r);saveP();sWin();
+      endScreen(r.acc===100?'Hoàn hảo!':'Hoàn thành bài học!',r.acc===100?'Không sai câu nào, thưởng thêm 10 XP.':'Những câu sai đã được ôn lại cuối bài.',[['+'+gain,'XP'],[r.acc+'%','Chính xác'],[mmss(r.sec),'Thời gian']],'Tiếp tục',
+       badges.length?`<h3 style="margin-top:8px">Huy hiệu mới!</h3><div class="newb">${badges.map(b=>badgeHtml(b)).join('')}</div>`:'')},
+    after:()=>sGo('home')});
+}
+function sBadges(){sTop('Huy hiệu');const n=Object.keys(P.badges).length;
+  $('view').innerHTML=`<div class="view"><h2>Bộ sưu tập huy hiệu</h2><p class="muted">Em đã có ${n}/${BADGES.length} huy hiệu. Học đều mỗi ngày để mở khóa thêm nhé!</p>
+  <div class="grid2"><div class="kpi"><b>${P.xp}</b><span>Tổng XP</span></div><div class="kpi"><b>${streakOf(P)}</b><span>Chuỗi ngày (kỷ lục ${P.maxStreak||0})</span></div><div class="kpi"><b>${doneUnits(P)}/14</b><span>Cửa đã vượt</span></div><div class="kpi"><b>${accOf(P)??'–'}${accOf(P)!=null?'%':''}</b><span>Trả lời đúng lần đầu</span></div></div>
+  <div class="bgrid">${BADGES.map(b=>badgeHtml(b,!!P.badges[b.id])).join('')}</div></div>`}
+async function sRank(mode='week'){sTop('Xếp hạng');
+  $('view').innerHTML=`<div class="view"><h2>Bảng xếp hạng lớp ${esc(CLS?.name||'')}</h2><div class="tabs"><button data-m="week" class="${mode==='week'?'on':''}">Tuần này</button><button data-m="all" class="${mode==='all'?'on':''}">Tổng XP</button></div><div class="lb" id="lbList"><p class="muted">Đang tải…</p></div></div>`;
+  document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-m]');if(b)sRank(b.dataset.m)};
+  if(!ME.classId){$('lbList').innerHTML='<p class="muted">Em chưa vào lớp nào.</p>';return}
+  const all=await DB.query('progress',[['classId','==',ME.classId]]),wk=wkey();
+  const val=p=>mode==='week'?(p.week===wk?p.xpWeek:0):p.xp;
+  all.sort((a,b)=>val(b)-val(a));
+  $('lbList').innerHTML=all.map((p,i)=>`<div class="lbr ${p.uid===ME.uid?'me':''}"><div class="r ${i<3?'g'+(i+1):''}">${i+1}</div><div><b>${esc(p.name)}</b><br><small class="muted">${Object.keys(p.badges||{}).length} huy hiệu · chuỗi ${streakOf(p)} ngày</small></div><b>${val(p)} XP</b></div>`).join('');
+}
+async function sInbox(){sTop('Hộp thư');$('view').innerHTML=`<div class="view"><h2>Lời nhắn từ giáo viên</h2><div class="list" id="ib"><p class="muted">Đang tải…</p></div></div>`;
+  const cm=(await refreshUnread()).sort((a,b)=>b.at-a.at);
+  $('ib').innerHTML=cm.length?cm.map(c=>`<div class="msg ${c.read?'':'unread'}"><small>${esc(c.teacherName)} · ${fmtT(c.at)} ${c.kind?`· <span class="pill ${c.kind==='Khen'?'ok':c.kind==='Nhắc nhở'?'warn':''}">${esc(c.kind)}</span>`:''}</small><div style="white-space:pre-line;margin-top:4px">${esc(c.text)}</div></div>`).join(''):`<div class="empty"><svg viewBox="0 0 120 140"><use href="#co"/></svg>Chưa có lời nhắn nào.</div>`;
+  const un=cm.filter(c=>!c.read);for(const c of un)DB.set('comments',c.id,{read:true},true);
+  if(un.length){UNREAD=0;shell(SNAV,'inbox',sGo)}
+}
+async function sTests(){sTop('Kiểm tra');$('view').innerHTML=`<div class="view"><h2>Bài kiểm tra</h2><p class="muted">Bài kiểm tra do giáo viên giao. Mỗi bài chỉ làm một lần, có giới hạn thời gian và không hiện đáp án cho tới khi nộp.</p><div class="list" id="tl"><p class="muted">Đang tải…</p></div></div>`;
+  if(!ME.classId){$('tl').innerHTML='<p class="muted">Em chưa vào lớp nào.</p>';return}
+  const [ts,subs]=await Promise.all([DB.query('tests',[['classId','==',ME.classId]]),DB.query('submissions',[['uid','==',ME.uid]])]);
+  const sb=Object.fromEntries(subs.map(s=>[s.testId,s]));
+  const list=ts.filter(t=>t.open||sb[t.id]?.submitted).sort((a,b)=>b.createdAt-a.createdAt);
+  $('tl').innerHTML=list.length?list.map(t=>{const s=sb[t.id];return`<div class="item"><div class="grow"><h3>${esc(t.title)}</h3><span class="muted">${t.qids.length} câu · ${t.minutes} phút · giao ${fmtT(t.createdAt)}</span></div>${s?.submitted?`<span class="pill ok">Đã nộp · ${s.score} điểm</span><button class="btn ghost sm" data-rv="${t.id}">Xem lại</button>`:`<button class="btn" data-t="${t.id}">${s?'Làm tiếp':'Bắt đầu'}</button>`}</div>`}).join(''):`<div class="empty"><svg viewBox="0 0 120 140"><use href="#co"/></svg>Hiện chưa có bài kiểm tra nào đang mở.</div>`;
+  $('tl').onclick=e=>{const b=e.target.closest('[data-t]'),r=e.target.closest('[data-rv]');if(b)startTest(ts.find(t=>t.id===b.dataset.t),sb[b.dataset.t]);if(r)reviewTest(ts.find(t=>t.id===r.dataset.rv),sb[r.dataset.rv])};
+}
+async function startTest(t,s){
+  const sid=t.id+'_'+ME.uid;
+  if(!s){s={testId:t.id,classId:t.classId,uid:ME.uid,name:ME.name,startedAt:Date.now(),submitted:false};await DB.set('submissions',sid,s)}
+  const left=Math.round(t.minutes*60-(Date.now()-s.startedAt)/1000);
+  if(left<=5){await submitTest(t,sid,{});return sTests()}
+  const qs=shuffle(t.qids.map(id=>QBY[id]).filter(Boolean));
+  runSession({qs,mode:'test',seconds:left,onEnd:async r=>{const res=await submitTest(t,sid,r.ans);
+    endScreen('Đã nộp bài!',`Em làm đúng ${res.correct}/${res.total} câu.`,[[res.score,'Điểm'],[res.correct+'/'+res.total,'Câu đúng'],[mmss(Math.round((res.submittedAt-s.startedAt)/1000)),'Thời gian']],'Xem lại bài',res.badges.length?`<h3>Huy hiệu mới!</h3><div class="newb">${res.badges.map(b=>badgeHtml(b)).join('')}</div>`:'');
+    SS.after=()=>reviewTest(t,res)},after:()=>sTests()});
+}
+async function submitTest(t,sid,ans){
+  const total=t.qids.length,correct=t.qids.filter(id=>ans[id]).length,score=Math.round(correct/total*100)/10;
+  const res={answers:Object.fromEntries(t.qids.map(id=>[id,!!ans[id]])),correct,total,score,submitted:true,submittedAt:Date.now()};
+  await DB.set('submissions',sid,res,true);
+  P.stats.tests++;if(score===10)P.stats.test10++;const badges=checkBadges(P);P.last=Date.now();await saveP();
+  return{...res,badges};
+}
+function reviewTest(t,s){
+  $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:30px">${esc(t.title)}</h2><p><span class="pill ok">${s.score} điểm</span> · đúng ${s.correct}/${s.total} câu</p>`+
+   t.qids.map((id,i)=>{const q=QBY[id];if(!q)return'';const ok=s.answers?.[id];return`<div class="msg" style="margin:10px 0;border-left-color:${ok?'var(--ok)':'var(--bad)'}"><small>Câu ${i+1} · ${esc(q.bp)} · ${ok?'Đúng':'Sai'}</small><div style="font-weight:600">${esc(q.prompt)}</div>${q.text?`<div class="muted" style="white-space:pre-line;font-style:italic;font-size:14px">${esc(q.text)}</div>`:''}<div style="margin-top:4px"><b>Đáp án:</b> ${esc(answerText(q))}</div><small>${esc(q.tip)}</small></div>`}).join('');
+  $('drw').classList.add('on');
+}
+$('drw').addEventListener('click',e=>{if(e.target.closest('[data-close]'))$('drw').classList.remove('on')});
+/* ---------- GIÁO VIÊN ---------- */
+let TC=[],CUR=null,ROWS=[],SORT={k:'name',d:1},TNAV=[['class','users','Lớp & tiến độ'],['tests','clip','Bài kiểm tra']];
+const lastC=()=>{try{return localStorage.getItem('tutu7_cls')}catch(e){return null}};
+async function teacherBoot(){TC=(await DB.query('classes',[['teacherUid','==',ME.uid]])).sort((a,b)=>a.createdAt-b.createdAt);CUR=TC.find(c=>c.id===lastC())||TC[0]||null;tGo('class')}
+function tTop(t){$('topbar').innerHTML=`<div class="ttl">${esc(t)}</div>${TC.length?`<select id="clsSel" style="width:auto;min-width:130px" aria-label="Chọn lớp">${TC.map(c=>`<option value="${c.id}" ${c.id===CUR?.id?'selected':''}>Lớp ${esc(c.name)}</option>`).join('')}</select>`:''}<button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất"><svg class="i"><use href="#out"/></svg></button>`;
+  $('logout2').onclick=()=>DB.signOut();
+  if($('clsSel'))$('clsSel').onchange=e=>{CUR=TC.find(c=>c.id===e.target.value);try{localStorage.setItem('tutu7_cls',CUR.id)}catch(x){}tGo(VIEW)}}
+function tGo(v){VIEW=v;shell(TNAV,v,tGo);(v==='class'?tClass:tTests)();window.scrollTo(0,0)}
+const status=p=>{const d=p.last?Math.floor((Date.now()-p.last)/864e5):99;return !p.last?['Chưa học','bad']:d>=3?['Cần nhắc','warn']:['Đều đặn','ok']};
+async function newClassForm(){
+  $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:30px">Tạo lớp mới</h2><form id="ncF"><label class="f" for="ncN">Tên lớp</label><input id="ncN" placeholder="vd: 7/1" required><p class="muted">Hệ thống sẽ tạo một mã lớp. Học sinh nhập mã này khi đăng ký tài khoản.</p><button class="btn">Tạo lớp</button></form>`;
+  $('drw').classList.add('on');$('ncN').focus();
+  $('ncF').onsubmit=async e=>{e.preventDefault();const name=$('ncN').value.trim();if(!name)return;
+    let code;do{code=rid(6).toUpperCase()}while(await DB.get('classes',code));
+    const c={name,code,teacherUid:ME.uid,teacherName:ME.name,createdAt:Date.now()};await DB.set('classes',code,c);
+    TC.push({...c,id:code});CUR=TC.at(-1);$('drw').classList.remove('on');tGo('class');toast('Đã tạo lớp '+name)}}
+async function tClass(){
+  tTop('Lớp & tiến độ');
+  if(!CUR){$('view').innerHTML=`<div class="view"><div class="empty"><svg viewBox="0 0 120 140"><use href="#co"/></svg><h2>Chưa có lớp nào</h2><p>Tạo lớp để lấy mã cho học sinh đăng ký.</p><button class="btn" id="nc">Tạo lớp đầu tiên</button></div></div>`;$('nc').onclick=newClassForm;return}
+  $('view').innerHTML=`<div class="view"><p class="muted">Đang tải…</p></div>`;
+  ROWS=await DB.query('progress',[['classId','==',CUR.id]]);
+  const n=ROWS.length,act=ROWS.filter(p=>p.days?.includes(today())).length,need=ROWS.filter(p=>status(p)[1]!=='ok'),avgXp=n?Math.round(ROWS.reduce((s,p)=>s+p.xp,0)/n):0;
+  const heat=units.map(u=>{const k='L_'+u.unit,dn=ROWS.filter(p=>p.done?.[k]!=null);const qids=QS.filter(q=>q.unit===u.unit).map(q=>q.id);let r=0,w=0;for(const p of ROWS)for(const id of qids){const s=p.qs?.[id];if(s){r+=s[0];w+=s[1]}}
+    return{u,pct:n?Math.round(dn.length/n*100):0,acc:r+w?Math.round(r/(r+w)*100):null}});
+  $('view').innerHTML=`<div class="view">
+   <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="margin-right:auto"><h2>Lớp ${esc(CUR.name)}</h2><span class="muted">Mã lớp để học sinh đăng ký:</span> <span class="code">${esc(CUR.code)}</span></div><button class="btn ghost sm" id="nc">+ Tạo lớp mới</button></div>
+   <div class="grid2"><div class="kpi"><b>${n}</b><span>Học sinh</span></div><div class="kpi"><b>${act}</b><span>Học hôm nay</span></div><div class="kpi"><b>${avgXp}</b><span>XP trung bình</span></div><div class="kpi"><b style="color:${need.length?'var(--bad)':'var(--ok)'}">${need.length}</b><span>Cần nhắc nhở</span></div></div>
+   ${need.length?`<div class="notice"><div>${need.length} học sinh chưa học hoặc đã nghỉ từ 3 ngày trở lên.</div><button class="btn sm" id="remindAll" style="background:var(--c2)">Gửi nhắc nhở cả nhóm</button></div>`:''}
+   <h3 style="font-size:22px;margin-top:26px">Mức độ hoàn thành theo cửa</h3><p class="muted" style="margin:2px 0">Thanh màu: % học sinh đã vượt cửa · số bên phải: tỉ lệ trả lời đúng lần đầu</p>
+   <div class="heat">${heat.map(x=>`<div class="hr"><span>${uNum(x.u)}. ${esc(x.u.bp)}</span><div class="bar"><i style="width:${x.pct}%;background:${SC[x.u.sec]}"></i></div><span class="n" style="color:${x.acc!=null&&x.acc<60?'var(--bad)':'inherit'}">${x.pct}% · ${x.acc??'–'}${x.acc!=null?'%':''}</span></div>`).join('')}</div>
+   <h3 style="font-size:22px;margin-top:26px">Danh sách học sinh</h3><p class="muted" style="margin:2px 0">Bấm vào tên để xem chi tiết và gửi nhận xét. Bấm tiêu đề cột để sắp xếp.</p>
+   <div class="scroll"><table class="t" id="stT"></table></div></div>`;
+  $('nc').onclick=newClassForm;if($('remindAll'))$('remindAll').onclick=()=>commentForm(need,'Nhắc nhở');
+  drawTable();
+}
+function drawTable(){
+  const cols=[['name','Học sinh'],['xp','XP'],['xpWeek','XP tuần'],['streak','Chuỗi'],['units','Cửa'],['acc','Đúng'],['last','Lần cuối'],['bd','Huy hiệu'],['st','Trạng thái']];
+  const v=p=>({name:p.name,xp:p.xp,xpWeek:p.week===wkey()?p.xpWeek:0,streak:streakOf(p),units:doneUnits(p),acc:accOf(p)??-1,last:p.last||0,bd:Object.keys(p.badges||{}).length,st:status(p)[0]});
+  const rows=ROWS.map(p=>({p,v:v(p)})).sort((a,b)=>{const x=a.v[SORT.k],y=b.v[SORT.k];return(typeof x==='string'?x.localeCompare(y,'vi'):x-y)*SORT.d});
+  $('stT').innerHTML=`<thead><tr>${cols.map(([k,l])=>`<th data-k="${k}" class="${k==='name'||k==='st'?'':'n'}">${l}${SORT.k===k?(SORT.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(({p,v})=>{const s=status(p);return`<tr class="row" data-u="${esc(p.uid)}"><td><b>${esc(p.name)}</b><br><small class="muted">${esc(p.username)}</small></td><td class="n">${v.xp}</td><td class="n">${v.xpWeek}</td><td class="n">${v.streak}</td><td class="n">${v.units}/14</td><td class="n">${v.acc<0?'–':v.acc+'%'}</td><td class="n">${ago(p.last)}</td><td class="n">${v.bd}</td><td><span class="pill ${s[1]}">${s[0]}</span></td></tr>`}).join(''):`<tr><td colspan="9" class="muted">Chưa có học sinh nào. Đưa mã lớp ${esc(CUR.code)} cho học sinh để đăng ký.</td></tr>`}</tbody>`;
+  $('stT').onclick=e=>{const th=e.target.closest('th'),tr=e.target.closest('tr.row');if(th){const k=th.dataset.k;SORT=SORT.k===k?{k,d:-SORT.d}:{k,d:k==='name'?1:-1};drawTable()}if(tr)studentDetail(ROWS.find(p=>p.uid===tr.dataset.u))};
+}
+const KN={L:'Luyện tập',S:'Ôn tập'};
+const stepName=k=>k[0]==='L'?KN.L+' · '+units.find(u=>'L_'+u.unit===k)?.bp:KN.S+' · Chặng '+parseInt(k.slice(-2));
+async function studentDetail(p){
+  const cm=(await DB.query('comments',[['studentUid','==',p.uid]])).sort((a,b)=>b.at-a.at);
+  const weak=Object.entries(p.qs||{}).filter(([,s])=>s[1]>0).sort((a,b)=>b[1][1]-a[1][1]).slice(0,5);
+  $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button>
+   <h2 style="font-size:32px">${esc(p.name)}</h2><span class="muted">${esc(p.username)} · lần học cuối: ${ago(p.last)}</span>
+   <div class="grid2"><div class="kpi"><b>${p.xp}</b><span>Tổng XP</span></div><div class="kpi"><b>${streakOf(p)}</b><span>Chuỗi ngày</span></div><div class="kpi"><b>${doneUnits(p)}/14</b><span>Cửa đã vượt</span></div><div class="kpi"><b>${accOf(p)??'–'}${accOf(p)!=null?'%':''}</b><span>Đúng lần đầu</span></div></div>
+   <h3 style="margin-top:20px">Tiến độ 14 cửa</h3><div class="ug">${units.map(u=>{const d=p.done?.['L_'+u.unit];return`<div class="${d==null?'':d>=80?'d':'w'}" title="${esc(u.bp)}">${uNum(u)}<br>${d==null?'–':d+'%'}</div>`}).join('')}</div>
+   <h3 style="margin-top:20px">Câu hay sai</h3>${weak.length?weak.map(([id,s])=>{const q=QBY[id];return q?`<div class="msg" style="margin:6px 0;border-left-color:var(--bad)"><small>${esc(q.bp)} · sai ${s[1]} lần, đúng ${s[0]} lần</small><div>${esc(q.prompt)}</div></div>`:''}).join(''):'<p class="muted">Chưa có.</p>'}
+   <h3 style="margin-top:20px">Hoạt động gần đây</h3>${(p.log||[]).slice(0,8).map(l=>`<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px"><span style="flex:1">${esc(stepName(l.k))}</span><span class="n">${l.acc}% · +${l.xp} XP</span><span class="muted">${fmtT(l.at)}</span></div>`).join('')||'<p class="muted">Chưa học bài nào.</p>'}
+   <h3 style="margin-top:20px">Huy hiệu (${Object.keys(p.badges||{}).length})</h3><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${BADGES.filter(b=>p.badges?.[b.id]).map(b=>`<span class="pill" style="background:${b.c};color:#fff">${esc(b.n)}</span>`).join('')||'<span class="muted">Chưa có.</span>'}</div>
+   <h3 style="margin-top:20px">Nhận xét & nhắc nhở</h3><div id="cmBox"></div>
+   <div class="list" style="margin-top:12px">${cm.map(c=>`<div class="msg"><small>${fmtT(c.at)} · ${esc(c.kind||'')} · ${c.read?'Đã xem':'Chưa xem'}</small><div style="white-space:pre-line">${esc(c.text)}</div></div>`).join('')||'<p class="muted">Chưa gửi lời nhắn nào.</p>'}</div>`;
+  $('drw').classList.add('on');commentBox([p],'Khen',$('cmBox'),()=>studentDetail(p));
+}
+const TPL={'Khen':n=>`Thầy/cô khen ${n} đã học rất chăm chỉ. Cố gắng giữ vững chuỗi ngày học nhé!`,'Nhắc nhở':n=>`${n} ơi, mấy hôm nay em chưa vào học. Em sắp xếp mỗi ngày 10 phút để học tiếp nhé!`,'Động viên':n=>`${n} đang tiến bộ. Em xem lại phần lý thuyết các cửa còn sai rồi luyện lại nhé!`};
+function commentBox(list,kind,box,done){
+  const first=n=>n.split(' ').pop(),single=list.length===1;
+  box.innerHTML=`<div class="tabs" id="kTabs">${Object.keys(TPL).map(k=>`<button data-k="${k}" class="${k===kind?'on':''}">${k}</button>`).join('')}</div><label class="f" for="cmT">Nội dung${single?'':` (gửi riêng cho ${list.length} học sinh; {ten} sẽ thay bằng tên từng em)`}</label><textarea id="cmT">${esc(TPL[kind](single?first(list[0].name):'{ten}'))}</textarea><button class="btn" id="cmS" style="margin-top:10px">Gửi</button>`;
+  $('kTabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b)commentBox(list,b.dataset.k,box,done)};
+  $('cmS').onclick=async()=>{const t=$('cmT').value.trim();if(!t)return;$('cmS').disabled=true;
+    try{for(const p of list)await DB.add('comments',{studentUid:p.uid,classId:p.classId,teacherUid:ME.uid,teacherName:ME.name,kind,text:t.replaceAll('{ten}',first(p.name)),at:Date.now(),read:false});toast('Đã gửi '+list.length+' lời nhắn');done&&done()}catch(e){toast(errMsg(e));$('cmS').disabled=false}};
+}
+function commentForm(list,kind){$('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:30px">Gửi lời nhắn</h2><p>${list.map(p=>esc(p.name)).join(', ')}</p><div id="cmBox"></div>`;$('drw').classList.add('on');commentBox(list,kind,$('cmBox'),()=>$('drw').classList.remove('on'))}
+
+async function tTests(){
+  tTop('Bài kiểm tra');
+  if(!CUR){$('view').innerHTML=`<div class="view"><p>Hãy tạo lớp trước.</p></div>`;return}
+  const ts=(await DB.query('tests',[['classId','==',CUR.id]])).sort((a,b)=>b.createdAt-a.createdAt);
+  const subs=await Promise.all(ts.map(t=>DB.query('submissions',[['testId','==',t.id]])));
+  $('view').innerHTML=`<div class="view"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h2 style="margin-right:auto">Bài kiểm tra · Lớp ${esc(CUR.name)}</h2><button class="btn" id="nt">+ Tạo bài kiểm tra</button></div>
+   <div class="list">${ts.map((t,i)=>{const s=subs[i].filter(x=>x.submitted),avg=s.length?(s.reduce((a,x)=>a+x.score,0)/s.length).toFixed(1):'–';return`<div class="item"><div class="grow"><h3>${esc(t.title)}</h3><span class="muted">${t.qids.length} câu · ${t.minutes} phút · ${fmtT(t.createdAt)}</span><br><span class="pill ${t.open?'ok':''}">${t.open?'Đang mở':'Đã đóng'}</span> <span class="pill">${s.length} bài nộp</span> <span class="pill">Điểm TB ${avg}</span></div><button class="btn ghost sm" data-tg="${t.id}">${t.open?'Đóng bài':'Mở lại'}</button><button class="btn sm" data-rs="${t.id}">Kết quả</button><button class="btn ghost sm" data-dl="${t.id}">Xóa</button></div>`}).join('')||`<div class="empty"><svg viewBox="0 0 120 140"><use href="#co"/></svg>Chưa có bài kiểm tra nào.</div>`}</div></div>`;
+  $('nt').onclick=newTestForm;
+  let arm=null;
+  $('view').querySelector('.list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.tg||b.dataset.rs||b.dataset.dl,t=ts.find(x=>x.id===id),si=ts.indexOf(t);
+    if(b.dataset.tg){await DB.set('tests',id,{open:!t.open},true);tTests()}
+    if(b.dataset.rs)testResults(t,subs[si]);
+    if(b.dataset.dl){if(arm!==id){arm=id;b.textContent='Bấm lần nữa để xóa';return}for(const s of subs[si])await DB.del('submissions',s.id);await DB.del('tests',id);toast('Đã xóa bài kiểm tra');tTests()}};
+}
+function newTestForm(){
+  $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:30px">Tạo bài kiểm tra</h2><form id="ntF">
+   <label class="f" for="ntT">Tên bài</label><input id="ntT" value="Kiểm tra 15 phút – Biện pháp tu từ" required>
+   <div class="row2"><div><label class="f" for="ntN">Số câu</label><input id="ntN" type="number" min="3" max="56" value="10"></div><div><label class="f" for="ntM">Thời gian (phút)</label><input id="ntM" type="number" min="1" max="120" value="15"></div></div>
+   <label class="f">Lấy câu hỏi từ các cửa <button type="button" class="btn ghost sm" id="ntAll" style="margin-left:6px">Chọn tất cả</button></label>
+   <div class="uchk">${units.map(u=>`<label><input type="checkbox" value="${u.unit}" ${u.sec==='SEC_01'?'checked':''}>${uNum(u)}. ${esc(u.bp)}</label>`).join('')}</div>
+   <p class="muted" id="ntInfo"></p><div class="err" id="ntErr"></div><button class="btn">Giao bài cho lớp ${esc(CUR.name)}</button></form>`;
+  $('drw').classList.add('on');
+  const sel=()=>[...document.querySelectorAll('.uchk input:checked')].map(i=>i.value),pool=()=>QS.filter(q=>sel().includes(q.unit));
+  const info=()=>$('ntInfo').textContent=`Ngân hàng có ${pool().length} câu thuộc các cửa đã chọn. Hệ thống chọn ngẫu nhiên, mỗi học sinh được đảo thứ tự câu.`;info();
+  document.querySelector('.uchk').onchange=info;$('ntAll').onclick=()=>{document.querySelectorAll('.uchk input').forEach(i=>i.checked=true);info()};
+  $('ntF').onsubmit=async e=>{e.preventDefault();const n=+$('ntN').value,m=+$('ntM').value,pl=pool();
+    if(!pl.length)return $('ntErr').textContent='Hãy chọn ít nhất một cửa.';if(n<3||n>pl.length)return $('ntErr').textContent=`Số câu phải từ 3 đến ${pl.length}.`;if(m<1)return $('ntErr').textContent='Thời gian chưa hợp lệ.';
+    const per={};for(const q of shuffle(pl))(per[q.unit]??=[]).push(q.id);const qids=[];while(qids.length<n)for(const u of Object.keys(per))if(per[u].length&&qids.length<n)qids.push(per[u].shift());
+    await DB.add('tests',{classId:CUR.id,teacherUid:ME.uid,title:$('ntT').value.trim()||'Bài kiểm tra',qids,minutes:m,open:true,createdAt:Date.now()});
+    $('drw').classList.remove('on');toast('Đã giao bài kiểm tra');tTests()};
+}
+async function testResults(t,subs){
+  const cls=await DB.query('progress',[['classId','==',t.classId]]),by=Object.fromEntries(subs.map(s=>[s.uid,s]));
+  const done=subs.filter(s=>s.submitted).sort((a,b)=>b.score-a.score),miss=cls.filter(p=>!by[p.uid]?.submitted);
+  const qr=t.qids.map(id=>{const c=done.filter(s=>s.answers?.[id]).length;return{q:QBY[id],pct:done.length?Math.round(c/done.length*100):0}});
+  const tbl=[['STT','Họ tên','Tên đăng nhập','Điểm','Số câu đúng','Thời gian làm (phút)','Nộp lúc']].concat(done.map((s,i)=>[i+1,s.name,cls.find(p=>p.uid===s.uid)?.username||'',s.score,s.correct+'/'+s.total,((s.submittedAt-s.startedAt)/60000).toFixed(1),fmtT(s.submittedAt)]));
+  const csv=tbl.map(r=>r.map(x=>`"${String(x).replaceAll('"','""')}"`).join(',')).join('\n'),tsv=tbl.map(r=>r.join('\t')).join('\n');
+  $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:30px">${esc(t.title)}</h2><p class="muted">${done.length}/${cls.length} học sinh đã nộp</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="csvD">Tải bảng điểm (.csv)</button><button class="btn ghost sm" id="csvC">Sao chép bảng điểm</button></div>
+   <div class="scroll" style="margin-top:12px"><table class="t"><thead><tr><th>Học sinh</th><th class="n">Điểm</th><th class="n">Đúng</th><th class="n">Thời gian</th><th>Nộp lúc</th></tr></thead><tbody>${done.map(s=>`<tr><td>${esc(s.name)}</td><td class="n"><b>${s.score}</b></td><td class="n">${s.correct}/${s.total}</td><td class="n">${mmss(Math.round((s.submittedAt-s.startedAt)/1000))}</td><td>${fmtT(s.submittedAt)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Chưa có bài nộp.</td></tr>'}</tbody></table></div>
+   ${miss.length?`<h3 style="margin-top:18px">Chưa nộp (${miss.length})</h3><p>${miss.map(p=>esc(p.name)+(by[p.uid]?' (đang làm)':'')).join(', ')}</p><button class="btn ghost sm" id="remMiss">Nhắc các em chưa nộp</button>`:''}
+   <h3 style="margin-top:18px">Tỉ lệ đúng từng câu</h3>${qr.map((x,i)=>`<div class="hr" style="grid-template-columns:40px minmax(0,1fr) 50px;margin:6px 0"><span>Câu ${i+1}</span><div><div style="font-size:13px">${esc(x.q?.prompt||'')}</div><div class="bar"><i style="width:${x.pct}%;background:${x.pct<50?'var(--bad)':'var(--ok)'}"></i></div></div><span class="n">${x.pct}%</span></div>`).join('')}`;
+  $('drw').classList.add('on');
+  $('csvD').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=t.title.replace(/[^\p{L}\p{N} _-]/gu,'')+'.csv';a.click()}catch(e){toast('Không tải được, hãy dùng nút Sao chép')}};
+  $('csvC').onclick=()=>navigator.clipboard.writeText(tsv).then(()=>toast('Đã sao chép, dán vào Excel được ngay'),()=>toast('Trình duyệt chặn sao chép'));
+  if($('remMiss'))$('remMiss').onclick=()=>{commentForm(miss,'Nhắc nhở');setTimeout(()=>{$('cmT').value=`{ten} ơi, em chưa nộp bài "${t.title}". Em vào mục Kiểm tra để làm bài nhé!`},0)};
+}
+/* ---------- ĐĂNG NHẬP / ĐĂNG KÝ ---------- */
+let REG=false,ROLE='student',BUSY=false;
+function authUI(){
+  $('aTitle').textContent=REG?'Tạo tài khoản':'Đăng nhập';$('aSub').textContent=REG?(ROLE==='student'?'Nhập mã lớp do giáo viên cung cấp.':'Cần mã giáo viên do quản trị cấp.'):'Chào mừng em quay lại!';
+  $('roleSeg').classList.toggle('hide',!REG);$('regOnly').classList.toggle('hide',!REG);
+  $('aCodeL').textContent=ROLE==='student'?'Mã lớp (giáo viên cung cấp)':'Mã giáo viên';
+  $('aGo').textContent=REG?'Đăng ký':'Đăng nhập';$('aSwap').textContent=REG?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký';$('aErr').textContent='';
+  $('aPass').autocomplete=REG?'new-password':'current-password';
+  document.querySelectorAll('#roleSeg button').forEach(b=>b.classList.toggle('on',b.dataset.r===ROLE));
+}
+$('aSwap').onclick=()=>{REG=!REG;authUI()};
+$('roleSeg').onclick=e=>{const b=e.target.closest('[data-r]');if(b){ROLE=b.dataset.r;authUI()}};
+$('authF').onsubmit=async e=>{
+  e.preventDefault();if(BUSY)return;const er=$('aErr');er.textContent='';
+  const user=$('aUser').value.trim().toLowerCase(),pass=$('aPass').value;
+  if(!/^[a-z0-9._]{2,30}$/.test(user))return er.textContent='Tên đăng nhập 2–30 ký tự, chỉ gồm chữ không dấu, số, dấu chấm hoặc gạch dưới.';
+  if(pass.length<6)return er.textContent='Mật khẩu cần ít nhất 6 ký tự.';
+  BUSY=true;$('aGo').disabled=true;
+  try{
+    if(!REG){await DB.signIn(user,pass)}
+    else{
+      const name=$('aName').value.trim().replace(/\s+/g,' '),code=$('aCode').value.trim().toUpperCase();
+      if(name.length<2)throw{message:'Hãy nhập họ và tên.'};
+      let cls=null;
+      if(ROLE==='student'){if(!code)throw{message:'Hãy nhập mã lớp.'};cls=await DB.get('classes',code);if(!cls)throw{message:'Không tìm thấy lớp có mã '+code+'.'}}
+      else{if(!code)throw{message:'Hãy nhập mã giáo viên.'};if(!await DB.checkTeacherKey(code))throw{message:'Mã giáo viên không đúng.'}}
+      REG_LOCK=true;const uid=await DB.signUp(user,pass);
+      const u={uid,role:ROLE,name,username:user,classId:cls?cls.id:null,createdAt:Date.now()};if(ROLE==='teacher')u.teacherKey=code;
+      try{await DB.set('users',uid,u);if(ROLE==='student')await DB.set('progress',uid,newProgress(uid,u))}
+      catch(x){await DB.deleteMe();REG_LOCK=false;throw ROLE==='teacher'?{message:'Mã giáo viên không đúng.'}:x}
+      REG_LOCK=false;await boot(uid);
+    }
+  }catch(x){er.textContent=x.code?errMsg(x):x.message||String(x)}
+  BUSY=false;$('aGo').disabled=false;
+};
+let REG_LOCK=false;
+async function boot(uid){
+  $('drw').classList.remove('on');if(SS)closeSession();
+  if(!uid){ME=null;$('appV').classList.add('hide');$('authV').classList.remove('hide');$('aPass').value='';REG=false;authUI();return}
+  const u=await DB.get('users',uid);
+  if(!u){$('aErr').textContent='Tài khoản chưa có hồ sơ. Hãy đăng ký lại hoặc báo giáo viên.';return DB.signOut()}
+  ME={...u,uid};$('authV').classList.add('hide');$('appV').classList.remove('hide');
+  document.title=(ME.role==='teacher'?'Giáo viên':ME.name)+' · Hành trình Tu từ 7';
+  try{ME.role==='teacher'?await teacherBoot():await studentBoot()}catch(e){toast(errMsg(e))}
+}
+
+/* ---------- Dữ liệu mẫu cho chế độ chạy thử ---------- */
+async function seedDemo(S){
+  const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return d},T=n=>day(n).getTime();
+  const mk=async(user,name,role,classId)=>{const uid=await S.signUp(user,'123456');const u={uid,role,name,username:user,classId,createdAt:T(20)};if(role==='teacher')u.teacherKey='GV2026';await S.set('users',uid,u);return u};
+  const gv=await mk('gv','GV Ngữ văn (demo)','teacher',null);
+  await S.set('classes','TUTU7A',{name:'7/1',code:'TUTU7A',teacherUid:gv.uid,teacherName:gv.name,createdAt:T(20)});
+  const kids=[['an','Nguyễn Văn An',9,[0,1,2,3,4,5,6,7]],['binh','Trần Thị Bình',6,[0,1,2,4]],['chi','Lê Minh Chi',4,[1,2,3]],['dung','Phạm Quốc Dũng',2,[5,6]],['em','Võ Ngọc Em',0,[]]];
+  for(const[user,name,nu,ds]of kids){
+    const u=await mk(user,name,'student','TUTU7A');const p=newProgress(u.uid,u);
+    const ks=STEPS.slice(0,nu+Math.floor(nu/5));
+    ks.forEach((k,i)=>{const acc=[100,75,100,80,67,100,90][(i+user.length)%7],qs=k[0]==='L'?QS.filter(q=>q.unit===k.slice(2)):[];
+      const ago=ds.length?ds[Math.min(ds.length-1,Math.floor((ks.length-1-i)/2))]:0;
+      p.done[k]=acc;const gain=50+(acc===100?10:5);p.xp+=gain;if(ago<7)p.xpWeek+=gain;p.stats.lessons++;if(acc===100)p.stats.perfect++;
+      qs.forEach((q,j)=>{const ok=acc===100||j!==(i%4);p.qs[q.id]=[ok?1:0,ok?0:1];p.stats.answered++;if(ok)p.stats.correct++});
+      p.log.unshift({k,acc,xp:gain,sec:120+i*9,at:T(ago)-i*6e5});p.last=Math.max(p.last,T(ago)-i*6e5)});
+    p.days=[...new Set(ds.map(n=>dkey(day(n))))].sort();p.maxStreak=Math.max(streakOf(p),ds.includes(2)&&ds.includes(1)?3:1);
+    p.day={d:today(),xp:p.log.filter(l=>dkey(new Date(l.at))===today()).reduce((a,l)=>a+l.xp,0)};p.week=wkey();
+    p.guides=units.slice(0,Math.min(nu,8)).map(u=>u.unit);if(!nu)p.maxStreak=0;
+    checkBadges(p);await S.set('progress',u.uid,p);
+    if(user==='dung')await S.add('comments',{studentUid:u.uid,classId:'TUTU7A',teacherUid:gv.uid,teacherName:gv.name,kind:'Nhắc nhở',text:'Dũng ơi, mấy hôm nay em chưa vào học. Em sắp xếp mỗi ngày 10 phút để học tiếp nhé!',at:T(1),read:false});
+    if(user==='an')await S.add('comments',{studentUid:u.uid,classId:'TUTU7A',teacherUid:gv.uid,teacherName:gv.name,kind:'Khen',text:'Thầy/cô khen An đã học rất chăm chỉ. Cố gắng giữ vững chuỗi ngày học nhé!',at:T(0),read:false});
+    kids.find(k=>k[0]===user).uid=u.uid;
+  }
+  const qids=shuffle(QS.filter(q=>q.sec==='SEC_01')).slice(0,10).map(q=>q.id);
+  const tid=await S.add('tests',{classId:'TUTU7A',teacherUid:gv.uid,title:'Kiểm tra 15 phút – Chặng 1',qids,minutes:15,open:true,createdAt:T(1)});
+  for(const[user,,,,uid]of kids.slice(0,2).map(k=>[...k.slice(0,4),k.uid])){const nOk=user==='an'?9:7,answers=Object.fromEntries(qids.map((id,i)=>[id,i<nOk]));
+    await S.set('submissions',tid+'_'+uid,{testId:tid,classId:'TUTU7A',uid,name:kids.find(k=>k[0]===user)[1],startedAt:T(1),submittedAt:T(1)+8*6e4,answers,correct:nOk,total:10,score:nOk,submitted:true});
+    const p=await S.get('progress',uid);p.stats.tests=1;checkBadges(p);await S.set('progress',uid,p)}
+}
+
+/* ---------- Khởi động ---------- */
+(async()=>{
+  try{await DB.init()}catch(e){document.body.innerHTML=`<div class="view"><h2>Không kết nối được Firebase</h2><p>${esc(e.message)}</p><p>Kiểm tra lại FIREBASE_CONFIG ở đầu tệp.</p></div>`;return}
+  if(DEMO){$('demoBox').classList.remove('hide');$('demoBtns').innerHTML=[['gv','Giáo viên'],['an','HS An'],['dung','HS Dũng'],['em','HS Em']].map(([u,l])=>`<button type="button" class="btn ghost sm" data-du="${u}">${l}</button>`).join('')+`<button type="button" class="btn ghost sm" id="demoReset">Xóa dữ liệu thử</button>`;
+    $('demoBtns').onclick=async e=>{const b=e.target.closest('[data-du]');if(b){$('aUser').value=b.dataset.du;$('aPass').value='123456';REG=false;authUI();$('authF').requestSubmit()}
+      if(e.target.id==='demoReset'){try{localStorage.removeItem('tutu7_demo_v2')}catch(x){}location.reload()}}}
+  authUI();
+  DB.onAuth(uid=>{if(!REG_LOCK)boot(uid)});
+})();
+})();
+
+</script>
+</body></html>
