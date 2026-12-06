@@ -1,6 +1,6 @@
-# Hướng dẫn cài đặt web "Hành trình Tu từ 7"
+# Hướng dẫn cài đặt web "Hành trình Tiếng Việt 7"
 
-Tệp `index.html` chạy được ngay ở **chế độ chạy thử**: mở bằng trình duyệt là dùng được, có sẵn tài khoản mẫu (mật khẩu `123456`): `gv` (giáo viên), `an`, `binh`, `chi`, `dung`, `em` (học sinh), lớp 7/1 mã `TUTU7A`, mã giáo viên `GV2026`.
+Tệp `index.html` chạy được ngay ở **chế độ chạy thử**: mở bằng trình duyệt là dùng được, có sẵn tài khoản mẫu (mật khẩu `123456`): `gv` (giáo viên), `an`, `binh`, `chi`, `dung`, `em` (học sinh), lớp 7/1 mã `TUTU7A`, mã giáo viên `GV2026`. Trang phụ huynh mẫu: thêm `#ph-AN7A2026` vào cuối địa chỉ web.
 Ở chế độ này dữ liệu chỉ nằm trên máy đang mở. Để cả lớp dùng chung, làm 5 bước dưới đây.
 
 ## 1. Tạo dự án Firebase
@@ -24,6 +24,17 @@ Tệp `index.html` chạy được ngay ở **chế độ chạy thử**: mở b
 - Tạo repository mới, tải `index.html` lên → **Settings → Pages** → chọn nhánh `main` → Save.
 - Firebase → **Authentication → Settings → Authorized domains** → thêm tên miền `xxx.github.io`.
 
+## Nội dung hiện có
+- Bản đồ 10 đảo theo 10 bài SGK Ngữ văn 7 (Kết nối tri thức) + Đảo Tu từ luyện thêm.
+- Đảo 1 (Bầu trời tuổi thơ) và Đảo 2 (Khúc nhạc tâm hồn): 6 chủ đề, 84 câu hỏi mới, mỗi chủ đề 5 ải + rương.
+- Đảo Tu từ: 56 câu từ ngân hàng câu hỏi biện pháp tu từ.
+- Các đảo 3–10 hiện "đang soạn".
+
+## Tính năng
+- Học sinh: bản đồ đảo, đường vượt ải 1–3 sao, rương thưởng, nút "Tại sao?", Linh thẻ + túi mù + nhân vật đồng hành, 5 trò chơi (Mở rương, Câu kho báu, Pha phép thuật, Chăm vườn chữ, Cây đa lớp em), radar năng lực, Điểm nổi bật, huy hiệu, xếp hạng lớp, bài kiểm tra, hộp thư.
+- Phụ huynh: mở đường dẫn có mã kết nối của con (Hồ sơ → Phụ huynh, có mã QR), không cần tài khoản.
+- Giáo viên: tạo lớp, bảng tiến độ, radar từng em, gửi nhận xét/nhắc nhở, báo cáo tuần chép sang Zalo, tạo bài kiểm tra và xem kết quả.
+
 ## Cách dùng
 - Giáo viên đăng ký (chọn "Giáo viên", nhập mã giáo viên) → **Tạo lớp** → đưa **mã lớp** cho học sinh.
 - Học sinh đăng ký (chọn "Học sinh", nhập mã lớp) → vào học.
@@ -31,5 +42,6 @@ Tệp `index.html` chạy được ngay ở **chế độ chạy thử**: mở b
 - Học sinh quên mật khẩu: giáo viên vào Firebase → Authentication → tìm `tendangnhap@tutu7.app` → xóa tài khoản; học sinh đăng ký lại (tiến độ cũ sẽ mất), hoặc đổi mật khẩu thủ công trong Console.
 
 ## Lưu ý
+- Ai có mã kết nối phụ huynh đều xem được báo cáo của em đó, nên chỉ gửi mã cho đúng phụ huynh.
 - Điểm bài học và bài kiểm tra được chấm ngay trên máy học sinh, đáp án nằm trong tệp web. Phù hợp để luyện tập và kiểm tra lấy điểm động viên, chưa nên dùng cho kiểm tra lấy điểm chính thức.
 - Gói Firebase miễn phí (Spark) đủ cho vài lớp học.
