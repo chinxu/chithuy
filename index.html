@@ -74,7 +74,7 @@ svg.i{width:22px;height:22px;flex:none}
 @media(max-width:760px){.auth{grid-template-columns:1fr}.auth .art{padding:28px 20px 20px}.auth .duo img{width:96px}.auth .art p{display:none}}
 </style>
 <section class="auth hide" id="authV">
-  <div class="art"><div class="duo"><img src="assets/chars/ngan_cheer1.svg" alt=""><img src="assets/chars/khoa_cheer0.svg" alt=""></div><h1>Hành trình Tiếng Việt 7</h1><p>Khám phá quần đảo Tiếng Việt theo SGK Ngữ văn 7: vượt ải nhận sao, sưu tập Linh thẻ, chơi 5 trò chơi và đua XP cùng cả lớp.</p></div>
+  <div class="art"><div class="duo"><img src="assets/chars/ngan_idle.png" alt=""><img src="assets/chars/khoa_idle.png" alt=""></div><h1>Hành trình Tiếng Việt 7</h1><p>Khám phá quần đảo Tiếng Việt theo SGK Ngữ văn 7: vượt ải nhận sao, sưu tập Linh thẻ, chơi 5 trò chơi và đua XP cùng cả lớp.</p></div>
   <div class="pane"><form id="authF" novalidate>
     <h2 id="aTitle">Đăng nhập</h2><div class="muted" id="aSub">Chào mừng em quay lại!</div>
     <div class="seg" id="roleSeg"><button type="button" data-r="student" class="on">Học sinh</button><button type="button" data-r="teacher">Giáo viên</button></div>
@@ -288,7 +288,7 @@ img{max-width:100%}
 .cbox .ico{width:82%;height:auto}.cbox.s1 .ico{filter:drop-shadow(0 0 10px #ffd23f) brightness(1.1)}
 .sea{height:250px;background:linear-gradient(#bfe9f5 0 26%,#5cc3dd 26%,#2f8fb8)}
 .boat{top:2%;width:auto;display:flex;flex-direction:column;align-items:center}.boat .gfish{width:58px;height:auto;margin-bottom:-26px;position:relative;z-index:1}.boat .bimg{width:40px;height:auto;transform:rotate(90deg)}
-.fishy{width:40px;height:auto;background:none;border-radius:0}.fishy::after{display:none}
+.fishy{width:54px;height:auto;background:none;border-radius:0}.fishy::after{display:none}
 .weed{position:absolute;bottom:14px;height:56px;width:auto}
 .sea .sand{position:absolute;left:0;right:0;bottom:0;height:22px;background:url(assets/game/sand.png) repeat-x;background-size:auto 64px}
 .pill.catch{display:inline-flex;align-items:center;gap:4px}.pill.catch .ico{width:24px;height:20px}
@@ -296,8 +296,8 @@ img{max-width:100%}
 .potw{position:relative;width:150px}.potw .pimg{width:100%;height:auto}.potw .bub{position:absolute;top:0;width:18px;animation:rise 1.6s ease-in infinite}
 @keyframes rise{from{transform:translateY(20px);opacity:0}30%{opacity:1}to{transform:translateY(-50px);opacity:0}}
 .ings{display:flex;justify-content:center;gap:14px;margin:10px 0}.ings span{width:58px;height:58px;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;filter:grayscale(1);opacity:.45}.ings span.on{filter:none;opacity:1;border-style:solid;border-color:#7a5af0}.ings .ico{width:40px;height:40px}
-.plot .pl{width:110px}.soil{height:96px;display:flex;align-items:flex-end;justify-content:center;background:url(assets/game/dirt.png) bottom/64px 22px repeat-x;padding-bottom:16px}
-.soil .pimg{width:auto;height:30px}.soil .s2{height:40px}.soil .s3{height:56px}.soil .s4{height:58px}.soil .s5{height:70px;animation:pop .5s both}
+.plot .pl{width:120px}.soil{height:110px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse 60px 14px at 50% calc(100% - 12px),#8a5a2b 0 98%,transparent 100%),radial-gradient(ellipse 52px 10px at 50% calc(100% - 16px),#a8743f 0 98%,transparent 100%);padding-bottom:16px}
+.soil .pimg{width:auto;height:36px;position:relative;z-index:1}.soil .s2{height:52px}.soil .s3{height:66px}.soil .s4{height:74px}.soil .s5{height:88px;animation:pop .5s both}
 .treebox{position:relative;height:280px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(transparent 80%,#a5d36b 80%);border-radius:14px}
 .treebox .timg{width:auto;position:relative;z-index:1}.treebox .bush{position:absolute;bottom:20px;height:50px}.treebox .bush.l{left:16%}.treebox .bush.r{right:16%}
 @media(max-width:600px){.guide{width:96px}.gpick{grid-template-columns:repeat(2,1fr)}.cauldron .gpot{width:70px}.potw{width:120px}}
@@ -311,7 +311,7 @@ img{max-width:100%}
 .goal .compa{border:0;cursor:pointer;position:relative;padding:6px 6px 26px;font:inherit}
 .goal .compa .gbig{width:100%;height:auto;animation:bob 3s ease-in-out infinite}
 .goal .compa .gname{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;font-weight:800;color:var(--c1)}
-.auth .duo img{border-radius:50%;background:rgb(255 255 255/.18)}
+.auth .duo img{border-radius:22%}
 </style>
 <style>@media(min-width:901px){.top #logout2{display:none}}</style><script>
 (()=>{
@@ -337,7 +337,7 @@ let ac;function tone(seq){try{ac=ac||new(window.AudioContext||window.webkitAudio
 const sOk=()=>snd('ok'),sBad=()=>snd('bad'),sWin=()=>snd('win',.5),sTap=()=>snd('tap',.4),sStar=()=>snd('star',.5),sOpen=()=>snd('open'),sCoin=()=>snd('coin'),sFail=()=>snd('fail',.5);
 /* nhân vật dẫn đường (Kenney Toon Characters, CC0) */
 const GUIDES={ngan:'Cô Ngân',khoa:'Thầy Khoa',mai:'Cô Mai',tung:'Thầy Tùng'};
-const guideSrc=(pose,g)=>`assets/chars/${g||(typeof P!=='undefined'&&P&&P.guide)||'ngan'}_${pose}.svg`;
+const guideSrc=(pose,g)=>`assets/chars/${g||(typeof P!=='undefined'&&P&&P.guide)||'ngan'}_${pose}.png`;
 const guideImg=(pose,cls='guide',g)=>`<img class="${cls}" src="${guideSrc(pose,g)}" alt="" aria-hidden="true">`;
 const ICO=(n,cls='ico')=>`<img class="${cls}" src="assets/${n}.png" alt="" aria-hidden="true">`;
 
@@ -617,13 +617,13 @@ let ME=null,P=null,CLS=null,VIEW='map',UNREAD=0,saveT;
 function saveP(now){clearTimeout(saveT);const go=()=>{DB.set('progress',ME.uid,P).catch(e=>toast(errMsg(e)));DB.set('reports',P.parentCode,buildReport(P,CLS)).catch(()=>{})};if(now)return go();saveT=setTimeout(go,400)}
 const SNAV=[['map','map','Bản đồ'],['play','game','Sân chơi'],['cards','cardi','Linh thẻ'],['tests','clip','Kiểm tra'],['me','user','Hồ sơ']];
 function shell(nav,cur,onNav){
-  $('side').innerHTML=`<div class="brand"><img src="assets/chars/${(ME.role==='teacher'?'tung':(P&&P.guide)||'ngan')}_idle.svg" alt="">Tiếng Việt 7</div>`+nav.map(([v,ic,l])=>`<button class="nav ${v===cur?'on':''}" data-v="${v}"><svg class="i"><use href="#${ic}"/></svg>${esc(l)}</button>`).join('')+
+  $('side').innerHTML=`<div class="brand"><img src="assets/chars/${(ME.role==='teacher'?'tung':(P&&P.guide)||'ngan')}_idle.png" alt="">Tiếng Việt 7</div>`+nav.map(([v,ic,l])=>`<button class="nav ${v===cur?'on':''}" data-v="${v}"><svg class="i"><use href="#${ic}"/></svg>${esc(l)}</button>`).join('')+
    `<div class="me"><b>${esc(ME.name)}</b><br><span class="muted">${esc(ME.role==='teacher'?'Giáo viên':'Lớp '+(CLS?.name||''))}</span><br><button class="btn ghost sm" id="logout" style="margin-top:8px"><svg class="i" style="width:16px"><use href="#out"/></svg> Đăng xuất</button></div>`;
   $('side').onclick=e=>{const b=e.target.closest('[data-v]');if(b)onNav(b.dataset.v);if(e.target.closest('#logout'))DB.signOut()};
 }
 function sTop(title){regen(P);
-  $('topbar').innerHTML=`<div class="ttl">${esc(title)}</div><div class="stat" title="Chuỗi ngày học">${ICO('ui/fire')}${streakOf(P)}</div><div class="stat" title="XP">${ICO('ui/star')}${P.xp}</div><div class="stat" title="Xu">${ICO('game/coin')}${P.coins}</div><div class="stat" title="Tim"><svg class="i"><use href="#heart"/></svg>${P.hearts}</div>`+
-   `<button class="xb" id="muteB" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh">${ICO('icons/'+(MUTE?'audioOff':'audioOn'),'ico dk')}</button><button class="xb" id="mailB" title="Hộp thư" aria-label="Hộp thư" style="position:relative"><svg class="i"><use href="#mail"/></svg>${UNREAD?`<span class="dot">${UNREAD}</span>`:''}</button><button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất"><svg class="i"><use href="#out"/></svg></button>`;
+  $('topbar').innerHTML=`<div class="ttl">${esc(title)}</div><div class="stat" title="Chuỗi ngày học">${ICO('ui/fire')}${streakOf(P)}</div><div class="stat" title="XP">${ICO('ui/star')}${P.xp}</div><div class="stat" title="Xu">${ICO('game/coin')}${P.coins}</div><div class="stat" title="Tim">${ICO('ui/heart')}${P.hearts}</div>`+
+   `<button class="xb" id="muteB" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh">${ICO('icons/'+(MUTE?'audioOff':'audioOn'),'ico dk')}</button><button class="xb" id="mailB" title="Hộp thư" aria-label="Hộp thư" style="position:relative">${ICO('ui/mail')}${UNREAD?`<span class="dot">${UNREAD}</span>`:''}</button><button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất"><svg class="i"><use href="#out"/></svg></button>`;
   $('logout2').onclick=()=>DB.signOut();$('muteB').onclick=()=>{toggleMute();sTop(title);if(!MUTE)sTap()};$('mailB').onclick=()=>sGo('inbox');
 }
 async function studentBoot(){
@@ -646,10 +646,10 @@ function sMap(){
   const comp=CBY[P.companion]||CBY.c_cotutu,tips=['Mỗi ngày một ải, chuỗi lửa sẽ không tắt!','Đạt 3 sao ở một ải để nhận túi mù Linh thẻ.','Bí câu nào thì bấm "Tại sao?" để hiểu bài.','Ghé Sân chơi để kiếm thêm xu nhé!','Đọc lý thuyết trước khi vượt ải sẽ dễ hơn đó.'];
   const route=ISL.filter(i=>!i.bonus).map((i,k)=>ISPOS[k]);
   let path='M'+route.map(p=>p.join(' ')).join(' L');
-  const isl=ISL.map((I,k)=>{const[x,y]=I.bonus?ISPOS[BPOS[I.id]??10]:ISPOS[k];const has=!!I.topics,pct=has?islPct(P,I.id):0,w=I.bonus?150:200,src=I.bonus?'isle_tt':'isle'+(k%3+1);
+  const isl=ISL.map((I,k)=>{const[x,y]=I.bonus?ISPOS[BPOS[I.id]??10]:ISPOS[k];const has=!!I.topics,pct=has?islPct(P,I.id):0,w=I.bonus?170:210,src='isle_'+I.id;
     return`<g class="isle ${has?'':'locked'}" data-isl="${I.id}" tabindex="${has?0:-1}" role="button" aria-label="${esc(I.bonus?I.name:'Đảo '+I.n+': '+I.name)}${has?', hoàn thành '+pct+'%':', đang soạn'}">
      <ellipse cx="${x}" cy="${y+w*.42}" rx="${w*.48}" ry="${w*.1}" fill="#000" opacity=".12"/><image href="assets/map/${src}.png" x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" ${has?'':'filter="url(#gray)"'}/>
-     ${has?'':`<image href="assets/icons/locked.png" x="${x-22}" y="${y-26}" width="44" height="44" opacity=".8"/>`}
+     ${has?'':`<image href="assets/icons/locked.png" x="${x-30}" y="${y-34}" width="60" height="60"/>`}
      <g transform="translate(${x-w*.5},${y-w*.45})"><circle r="21" fill="${has?I.c:'#8b93a1'}" stroke="#fff" stroke-width="3"/><text y="7" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${I.bonus?(I.short||'TT'):I.n}</text></g>
      <rect x="${x-160}" y="${y+w*.44}" width="320" height="${has?66:58}" rx="14" fill="var(--bg)" opacity=".95"/>
      <text x="${x}" y="${y+w*.44+29}" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">${esc(I.name)}</text>
@@ -845,7 +845,7 @@ window.__T={sGo:(v,a)=>sGo(v,a),get P(){return P}};
 const GAMES=[
  {id:'chest',n:'Mở rương',d:'Chọn rương, trả lời đúng để mở. 5 chìa khoá mỗi lượt.',c:'#e09a12',art:ICO('game/chest')},
  {id:'fish',n:'Câu kho báu',d:'90 giây thả câu: mỗi câu đúng kéo lên một con cá hoặc rương báu.',c:'#3a6fb0',art:ICO('game/fish_orange')+ICO('game/fish_blue')},
- {id:'potion',n:'Pha phép thuật',d:'Đúng 3 câu liền để pha bình thuốc hồi đầy tim.',c:'#7a5af0',art:ICO('game/flask_blue')+ICO('game/flask_green')},
+ {id:'potion',n:'Pha phép thuật',d:'Đúng 3 câu liền để pha bình thuốc hồi đầy tim.',c:'#7a5af0',art:ICO('game/testtube')+ICO('game/crystal')},
  {id:'garden',n:'Chăm vườn chữ',d:'Mỗi câu đúng tưới một luống. Mỗi luống tưới 1 lần/ngày, hoa nở thì thu hoạch lấy xu.',c:'#2f8f4e',art:ICO('game/g5')+ICO('game/g3')},
  {id:'tree',n:'Cây đa lớp em',d:'Cả lớp góp XP để cây đa lớn lên. Trả lời đúng để góp sức.',c:'#5d8c2e',art:ICO('game/tree')},
 ];
