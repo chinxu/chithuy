@@ -143,7 +143,7 @@ svg.i{width:22px;height:22px;flex:none}
 .timer{font-weight:800;font-family:"Baloo 2";font-size:20px;min-width:64px;text-align:right}.timer.low{color:var(--bad)}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.shake{animation:shake .25s 2}
 </style>
-<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="lhead"><button class="xb" id="lClose" aria-label="Thoát"><svg class="i"><use href="#x"/></svg></button><div class="prog"><i id="lp" style="width:0"></i></div><div class="stat" id="lHearts"><img class="ico" src="assets/ui/heart.png" alt=""><span id="lh">5</span></div><div class="timer hide" id="lTimer"></div><button class="autosay" id="lAuto" type="button" title="Tự đọc câu hỏi" aria-pressed="false"><img src="assets/icons/speaking.png" alt=""><span>Tự đọc</span></button></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="lhead"><button class="xb" id="lClose" aria-label="Thoát"><svg class="i"><use href="#x"/></svg></button><div class="prog"><i id="lp" style="width:0"></i></div><div class="stat" id="lHearts"><img class="ico" src="assets/ui/heart.png" alt=""><span id="lh">5</span></div><div class="timer hide" id="lTimer"></div><button class="autosay" id="lAuto" type="button" title="Tự đọc câu hỏi" aria-pressed="false"><img src="assets/icons/speaking.png" alt=""><span>Tự đọc</span></button><button class="xb bgmB" id="lBgm" type="button" title="Bật/tắt nhạc nền" aria-label="Nhạc nền"><img class="ico" src="assets/icons/music.png" alt=""></button></div>
 <div class="lbody" id="lb"></div><div class="lfoot" id="lf"></div></div>
 
 <style>
@@ -331,6 +331,11 @@ img{max-width:100%}
 .otext:focus{outline:none;border-color:var(--acc,#0f9e99)}
 .model{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#2fae5b 10%,var(--card));border:2px solid #2fae5b}.model p{margin:6px 0 0;white-space:pre-line}
 @media(max-width:600px){.autosay span{display:none}.say span{display:none}.say{padding:5px}}
+.bgmB.off img{filter:grayscale(1);opacity:.45}.bgmB{position:relative}.bgmB.off::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:3px;border-radius:2px;background:var(--bad);transform:rotate(-35deg)}
+#lBgm{margin-left:6px}
+.bgmpop{position:fixed;z-index:80;width:260px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.bgmpop input[type=range]{width:100%;accent-color:#0f9e99}
+.sw{position:relative;display:inline-block;width:46px;height:26px}.sw input{opacity:0;width:0;height:0}.sw i{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s;cursor:pointer}.sw i::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+i{background:#0f9e99}.sw input:checked+i::before{transform:translateX(20px)}
 </style>
 <style>@media(min-width:901px){.top #logout2{display:none}}</style><script>
 (()=>{
@@ -352,6 +357,57 @@ let toastT;const toast=m=>{let e=document.querySelector('.toast');if(!e){e=docum
 const SND={};let MUTE=(()=>{try{return localStorage.getItem('tv7mute')==='1'}catch(e){return false}})();
 function snd(k,v=.6){if(MUTE)return;try{let a=SND[k];if(!a){a=SND[k]=new Audio('assets/sfx/'+k+'.mp3');a.preload='auto'}const b=a.paused?a:a.cloneNode();b.volume=v;b.currentTime=0;b.play().catch(()=>{})}catch(e){}}
 function toggleMute(){MUTE=!MUTE;try{localStorage.setItem('tv7mute',MUTE?'1':'0')}catch(e){}return MUTE}
+/* ---------- Nhạc nền: Web Audio, lặp liền mạch; tự hạ nhỏ khi giọng đọc đang nói ---------- */
+const BGM=(()=>{
+  const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+  const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const LIST={map:['tiggo','sweet','happy'],learn:['wisdom','winter'],game:['tigrun','happy','just']};
+  const NAME={tiggo:'Menu Loop · qubodup',sweet:'Swinging Sweet · hernandack',happy:'Happy Clappy · OwlishMedia',wisdom:'A Brand New Wisdom · hernandack',winter:'Winter Dust · hernandack',tigrun:'Level Loop · qubodup',just:'Just Saying Tho · hernandack'};
+  const DUCK=.15, ROTATE=150; // khi đọc: còn 15% âm lượng; đổi bài sau ~2,5 phút
+  const S={on:ls('tv7bgm','1')==='1',vol:+ls('tv7bgmv','0.4'),scene:null,track:null,idx:{},ducked:false,lastSpeak:0,unlocked:false};
+  let ctx=null,master=null,cur=null,rot=null;const buf={};
+  const ext=(()=>{try{const a=document.createElement('audio');return a.canPlayType('audio/ogg; codecs="vorbis"')?'ogg':'mp3'}catch(e){return'mp3'}})();
+  function ac(){if(ctx)return ctx;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    ctx=new C();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);return ctx}
+  function load(k){if(!buf[k])buf[k]=fetch(`assets/music/${k}.${ext}`).then(r=>r.arrayBuffer()).then(ab=>new Promise((res,rej)=>ctx.decodeAudioData(ab,res,rej))).catch(e=>{delete buf[k];throw e});return buf[k]}
+  function target(){return S.on&&S.scene&&!document.hidden?S.vol*S.vol*(S.ducked?DUCK:1):0}
+  function apply(fast){if(!ctx)return;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.setTargetAtTime(target(),t,fast?.06:.5)}
+  function stopCur(fade=1.2){if(!cur)return;const c=cur;cur=null;const t=ctx.currentTime;c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(0,t+fade);try{c.src.stop(t+fade+.05)}catch(e){}}
+  async function start(k){S.track=k;let b;try{b=await load(k)}catch(e){return}
+    if(S.track!==k||!S.scene)return;stopCur();
+    const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;src.loop=true;g.gain.value=0;src.connect(g);g.connect(master);
+    const t=ctx.currentTime;src.start(t);g.gain.linearRampToValueAtTime(1,t+1.5);cur={src,g,k};apply();ui();
+    clearTimeout(rot);if(LIST[S.scene].length>1)rot=setTimeout(()=>next(true),Math.max(ROTATE,b.duration*3)*1000)}
+  function pick(sc){const l=LIST[sc];const i=S.idx[sc]=(S.idx[sc]??Math.floor(Math.random()*l.length))%l.length;return l[i]}
+  function next(auto){if(!S.scene||!ctx)return;S.idx[S.scene]=(S.idx[S.scene]||0)+1;start(pick(S.scene));if(!auto)ui()}
+  function run(){if(!S.on||!S.unlocked||!ac())return;if(!S.scene){clearTimeout(rot);stopCur(.8);S.track=null;return}
+    if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+    if(!cur||!LIST[S.scene].includes(cur.k))start(pick(S.scene));else apply()}
+  function scene(sc){if(sc===S.scene)return;S.scene=sc||null;run();ui()}
+  function setOn(v){S.on=!!v;put('tv7bgm',S.on?'1':'0');if(S.on){S.unlocked=true;run()}else{clearTimeout(rot);if(ctx){apply();stopCur(.6)}S.track=null}ui()}
+  function setVol(v){S.vol=Math.max(0,Math.min(1,+v));put('tv7bgmv',String(S.vol));apply()}
+  function duck(){S.lastSpeak=Date.now();if(!S.ducked){S.ducked=true;apply(true)}}
+  /* theo dõi giọng đọc: đang nói thì hạ nhạc, nói xong 0,6 giây mới nâng lại từ từ */
+  setInterval(()=>{const sp='speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending);if(sp)S.lastSpeak=Date.now();
+    const d=Date.now()-S.lastSpeak<600;if(d!==S.ducked){S.ducked=d;apply(d)}},120);
+  const unlock=()=>{if(!S.unlocked){S.unlocked=true;run()}else if(ctx&&ctx.state==='suspended'&&S.on&&!document.hidden)ctx.resume().catch(()=>{})};
+  ['pointerdown','keydown','touchend'].forEach(e=>document.addEventListener(e,unlock,true));
+  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend().catch(()=>{});else if(S.on){ctx.resume().catch(()=>{});apply()}});
+  function ui(){document.querySelectorAll('.bgmB').forEach(b=>{b.classList.toggle('off',!S.on);b.setAttribute('aria-pressed',S.on)});const n=document.getElementById('bgmName');if(n)n.textContent=S.on&&S.track?NAME[S.track]:'Đang tắt'}
+  return{scene,setOn,setVol,duck,next,ui,get on(){return S.on},get vol(){return S.vol},get track(){return S.track},get scn(){return S.scene},get gain(){return master?+master.gain.value.toFixed(4):null},get ducked(){return S.ducked},NAME,LIST}
+})();
+/* bảng chỉnh nhạc nền (mở từ nút nốt nhạc) */
+function bgmPanel(btn){let p=$('bgmPop');if(p){p.remove();return}
+  p=document.createElement('div');p.id='bgmPop';p.className='bgmpop';
+  p.innerHTML=`<div class="qtop"><b>Nhạc nền</b><label class="sw"><input type="checkbox" id="bgmOn" ${BGM.on?'checked':''}><i></i></label></div>
+   <label class="f" for="bgmV" style="margin-top:6px">Âm lượng</label><input type="range" id="bgmV" min="0" max="1" step="0.05" value="${BGM.vol}">
+   <p class="muted" style="margin:6px 0 8px;font-size:13px">Khi thầy cô đọc câu hỏi, nhạc tự nhỏ lại.</p>
+   <div class="qtop"><span class="muted" id="bgmName" style="font-size:13px"></span><button class="btn ghost sm" id="bgmNx" type="button">Đổi bài</button></div>`;
+  document.body.appendChild(p);const r=btn.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.right-p.offsetWidth))+'px';
+  $('bgmOn').onchange=e=>BGM.setOn(e.target.checked);$('bgmV').oninput=e=>{BGM.setVol(e.target.value);if(!BGM.on&&+e.target.value>0){BGM.setOn(true);$('bgmOn').checked=true}};
+  $('bgmNx').onclick=()=>{if(!BGM.on){BGM.setOn(true);$('bgmOn').checked=true}else BGM.next()};BGM.ui();
+  setTimeout(()=>document.addEventListener('pointerdown',function h(e){if(!p.contains(e.target)&&!e.target.closest('.bgmB')){p.remove();document.removeEventListener('pointerdown',h,true)}},true))}
+function bgmBtn(id){return`<button class="xb bgmB${BGM.on?'':' off'}" id="${id}" type="button" title="Nhạc nền" aria-label="Nhạc nền" aria-pressed="${BGM.on}">${ICO('icons/music','ico')}</button>`}
 let ac;function tone(seq){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;for(const[f,d]of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.75}}catch(e){}}
 const sOk=()=>snd('ok'),sBad=()=>snd('bad'),sWin=()=>snd('win',.5),sTap=()=>snd('tap',.4),sStar=()=>snd('star',.5),sOpen=()=>snd('open'),sCoin=()=>snd('coin'),sFail=()=>snd('fail',.5);
 /* nhân vật dẫn đường (Kenney Toon Characters, CC0) */
@@ -516,7 +572,7 @@ function ttsPick(){if(!TTS.ok)return null;const vs=speechSynthesis.getVoices().f
 if(TTS.ok){speechSynthesis.onvoiceschanged=()=>{TTS.v=ttsPick()};TTS.v=ttsPick()}
 function ttsStop(){if(TTS.ok)speechSynthesis.cancel();document.querySelectorAll('.say.on').forEach(b=>b.classList.remove('on'))}
 function say(text,btn){if(!TTS.ok){toast('Trình duyệt này chưa hỗ trợ đọc to.');return}
-  ttsStop();TTS.v=TTS.v||ttsPick();
+  ttsStop();BGM.duck();TTS.v=TTS.v||ttsPick();
   if(!TTS.v&&!TTS.warned){TTS.warned=true;toast('Máy chưa có giọng tiếng Việt. Nên dùng Edge hoặc Chrome, hoặc cài giọng Tiếng Việt trong Cài đặt của máy.')}
   const parts=String(text).replace(/\[\.\.\.\]|…+|\.{3}/g,' chỗ trống ').split(/(?<=[.!?:;])\s+|\n+/).map(s=>s.trim()).filter(Boolean);
   if(btn)btn.classList.add('on');
@@ -554,7 +610,7 @@ function runSession(o){
   SS={...o,queue:o.qs.slice(),total:o.qs.length,fin:0,wrong:new Set(),retried:new Set(),xp:0,t0:Date.now(),first:{},ans:{}};
   const test=o.mode==='test';
   $('lHearts').classList.toggle('hide',test);$('lTimer').classList.toggle('hide',!test);
-  $('ov').classList.add('on');document.body.style.overflow='hidden';
+  $('ov').classList.add('on');document.body.style.overflow='hidden';BGM.scene('learn');
   clearInterval(SS.tick);
   if(test&&o.seconds){const end=Date.now()+o.seconds*1000;const up=()=>{const s=Math.round((end-Date.now())/1000);$('lTimer').textContent=mmss(Math.max(0,s));$('lTimer').classList.toggle('low',s<=60);if(s<=0){clearInterval(SS.tick);toast('Hết giờ! Bài đã được nộp.');finishSession()}};up();SS.tick=setInterval(up,1000)}
   nextQ();
@@ -670,13 +726,14 @@ function endScreen(title,sub,kpis,btn,extra=''){
   $('fbtn').onclick=closeSession;$('fbtn').focus();
 }
 function noHeart(){$('ov').classList.add('on');endScreen('Hết tim rồi!','Cứ 5 phút sẽ hồi 1 tim. Em cũng có thể mở phần Lý thuyết của một cửa để ôn bài và hồi ngay 1 tim.',null,'Về bản đồ')}
-function closeSession(){ttsStop();if(SS)clearInterval(SS.tick);$('ov').classList.remove('on');document.body.style.overflow='';const after=SS&&SS.after;SS=null;after&&after()}
+function closeSession(){ttsStop();BGM.scene(ME&&ME.role==='teacher'?null:VIEW==='play'?'game':'map');if(SS)clearInterval(SS.tick);$('ov').classList.remove('on');document.body.style.overflow='';const after=SS&&SS.after;SS=null;after&&after()}
 let closeArm=0;
 $('lClose').onclick=()=>{if(!SS)return closeSession();
   if(SS.mode==='test'&&!SS.ended){if(Date.now()-closeArm>3000){closeArm=Date.now();return toast('Bấm X lần nữa để nộp bài ngay')}return finishSession()}
   closeSession()};
 $('lb').addEventListener('click',onPick);
 const autoUI=()=>{$('lAuto').classList.toggle('on',TTS.auto);$('lAuto').setAttribute('aria-pressed',TTS.auto)};autoUI();
+$('lBgm').onclick=()=>{BGM.setOn(!BGM.on);toast(BGM.on?'Đã bật nhạc nền':'Đã tắt nhạc nền')};
 $('lAuto').onclick=()=>{TTS.auto=!TTS.auto;try{localStorage.setItem('tv7auto',TTS.auto?'1':'0')}catch(e){}autoUI();if(TTS.auto&&SS&&SS.q&&!SS.st.locked)say(qSpeech(SS.q,SS.st),$('qsay'));else ttsStop();toast(TTS.auto?'Đã bật tự đọc câu hỏi':'Đã tắt tự đọc')};
 $('lb').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.b!=null)onPick(e)});
 document.addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))return;
@@ -692,10 +749,10 @@ function shell(nav,cur,onNav){
    `<div class="me"><b>${esc(ME.name)}</b><br><span class="muted">${esc(ME.role==='teacher'?'Giáo viên':'Lớp '+(CLS?.name||''))}</span><br><button class="btn ghost sm" id="logout" style="margin-top:8px"><img class="i" style="width:20px;height:20px" src="assets/nav/out.png" alt=""> Đăng xuất</button></div>`;
   $('side').onclick=e=>{const b=e.target.closest('[data-v]');if(b)onNav(b.dataset.v);if(e.target.closest('#logout'))DB.signOut()};
 }
-function sTop(title){regen(P);
+function sTop(title){regen(P);if(!$('ov').classList.contains('on'))BGM.scene(VIEW==='play'?'game':'map');
   $('topbar').innerHTML=`<div class="ttl">${esc(title)}</div><div class="stat" title="Chuỗi ngày học">${ICO('ui/fire')}${streakOf(P)}</div><div class="stat" title="XP">${ICO('ui/star')}${P.xp}</div><div class="stat" title="Xu">${ICO('game/coin')}${P.coins}</div><div class="stat" title="Tim">${ICO('ui/heart')}${P.hearts}</div>`+
-   `<button class="xb" id="muteB" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh">${ICO('icons/'+(MUTE?'audioOff':'audioOn'),'ico dk')}</button><button class="xb" id="mailB" title="Hộp thư" aria-label="Hộp thư" style="position:relative">${ICO('ui/mail')}${UNREAD?`<span class="dot">${UNREAD}</span>`:''}</button><button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất">${ICO('nav/out')}</button>`;
-  $('logout2').onclick=()=>DB.signOut();$('muteB').onclick=()=>{toggleMute();sTop(title);if(!MUTE)sTap()};$('mailB').onclick=()=>sGo('inbox');
+   bgmBtn('bgmB')+`<button class="xb" id="muteB" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh">${ICO('icons/'+(MUTE?'audioOff':'audioOn'),'ico dk')}</button><button class="xb" id="mailB" title="Hộp thư" aria-label="Hộp thư" style="position:relative">${ICO('ui/mail')}${UNREAD?`<span class="dot">${UNREAD}</span>`:''}</button><button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất">${ICO('nav/out')}</button>`;
+  $('bgmB').onclick=e=>bgmPanel(e.currentTarget);$('logout2').onclick=()=>DB.signOut();$('muteB').onclick=()=>{toggleMute();sTop(title);if(!MUTE)sTap()};$('mailB').onclick=()=>sGo('inbox');
 }
 async function studentBoot(){
   P=await DB.get('progress',ME.uid);
@@ -914,7 +971,7 @@ function pickGuide(){
     $('mdlP').querySelectorAll('[data-gk]').forEach(x=>x.classList.toggle('on',x===b));b.querySelector('img').src=guideSrc('cheer0',b.dataset.gk)}}
 
 /* móc kiểm thử tự động */
-window.__T={sGo:(v,a)=>sGo(v,a),get P(){return P}};
+window.__T={sGo:(v,a)=>sGo(v,a),get P(){return P},get BGM(){return BGM},get SC(){return typeof SS}};
 /* ---------- SÂN CHƠI: 5 trò chơi dùng chung ngân hàng câu hỏi ---------- */
 const GAMES=[
  {id:'chest',n:'Mở rương',d:'Chọn rương, trả lời đúng để mở. 5 chìa khoá mỗi lượt.',c:'#e09a12',art:ICO('game/chest')},
@@ -1018,7 +1075,7 @@ async function teacherBoot(){TC=(await DB.query('classes',[['teacherUid','==',ME
 function tTop(t){$('topbar').innerHTML=`<div class="ttl">${esc(t)}</div>${TC.length?`<select id="clsSel" style="width:auto;min-width:130px" aria-label="Chọn lớp">${TC.map(c=>`<option value="${c.id}" ${c.id===CUR?.id?'selected':''}>Lớp ${esc(c.name)}</option>`).join('')}</select>`:''}<button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất"><svg class="i"><use href="#out"/></svg></button>`;
   $('logout2').onclick=()=>DB.signOut();
   if($('clsSel'))$('clsSel').onchange=e=>{CUR=TC.find(c=>c.id===e.target.value);try{localStorage.setItem('tutu7_cls',CUR.id)}catch(x){}tGo(VIEW)}}
-function tGo(v){VIEW=v;shell(TNAV,v,tGo);(v==='class'?tClass:tTests)();window.scrollTo(0,0)}
+function tGo(v){VIEW=v;BGM.scene(null);shell(TNAV,v,tGo);(v==='class'?tClass:tTests)();window.scrollTo(0,0)}
 const status=p=>{const d=p.last?Math.floor((Date.now()-p.last)/864e5):99;return !p.last?['Chưa học','bad']:d>=3?['Cần nhắc','warn']:['Đều đặn','ok']};
 async function newClassForm(){
   $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:30px">Tạo lớp mới</h2><form id="ncF"><label class="f" for="ncN">Tên lớp</label><input id="ncN" placeholder="vd: 7/1" required><p class="muted">Hệ thống sẽ tạo một mã lớp. Học sinh nhập mã này khi đăng ký tài khoản.</p><button class="btn">Tạo lớp</button></form>`;
@@ -1175,7 +1232,7 @@ $('authF').onsubmit=async e=>{
 let REG_LOCK=false;
 async function boot(uid){
   $('drw').classList.remove('on');$('phV').classList.add('hide');if(SS)closeSession();
-  if(!uid){ME=null;$('appV').classList.add('hide');$('authV').classList.remove('hide');$('aPass').value='';REG=false;authUI();return}
+  if(!uid){ME=null;BGM.scene(null);$('appV').classList.add('hide');$('authV').classList.remove('hide');$('aPass').value='';REG=false;authUI();return}
   const u=await DB.get('users',uid);
   if(!u){$('aErr').textContent='Tài khoản chưa có hồ sơ. Hãy đăng ký lại hoặc báo giáo viên.';return DB.signOut()}
   ME={...u,uid};P=null;$('authV').classList.add('hide');$('appV').classList.remove('hide');

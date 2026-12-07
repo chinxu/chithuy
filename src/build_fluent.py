@@ -73,7 +73,7 @@ for c, n in CARD.items():
 # ---------- biểu tượng: nút ải, menu, huy hiệu, giọng đọc
 for n, o in [('speaking_head', 'icons/speaking'), ('open_book', 'road/book'), ('pencil', 'road/pencil'), ('trophy', 'road/trophy'),
              ('locked', 'road/lock'), ('light_bulb', 'ui/bulb'), ('world_map', 'nav/map'), ('video_game', 'nav/game'),
-             ('joker', 'nav/cardi'), ('memo', 'nav/clip'), ('student_light', 'nav/user'), ('school', 'nav/users'), ('door', 'nav/out')]:
+             ('joker', 'nav/cardi'), ('memo', 'nav/clip'), ('student_light', 'nav/user'), ('school', 'nav/users'), ('door', 'nav/out'), ('musical_note', 'icons/music')]:
     save(load(n), A + o + '.png', 128)
 BAD = {'first': 'footprints', 'reader': 'books', 'perfect1': 'hundred_points', 'stars30': 'glowing_star', 'fast': 'high_voltage',
        'streak3': 'fire', 'streak7': 'crown', 'xp100': 'star', 'xp500': 'shooting_star', 'isl1': 'kite', 'isl2': 'musical_notes',

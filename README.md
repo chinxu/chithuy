@@ -55,3 +55,10 @@ Thư mục `assets/` chứa nhân vật, Linh thẻ, đảo, đồ vật trò ch
 - "Running cartoon tiger sprint" của hylz trên OpenGameArt, CC-BY 4.0 (cần ghi công).
 
 Chi tiết ở `assets/CREDITS.txt`. Khi chép web sang nơi khác, phải chép cả thư mục `assets/` cùng `index.html`.
+
+## Nhạc nền
+- Nút nốt nhạc trên thanh trên cùng: bật/tắt nhạc, chỉnh âm lượng, đổi bài. Trong màn làm bài có nút nốt nhạc cạnh nút "Tự đọc".
+- Mỗi khu có nhạc riêng: bản đồ (vui nhẹ), làm bài (êm, chậm), sân chơi (nhanh hơn). Khoảng 2,5 phút tự đổi bài.
+- Khi giọng đọc đang nói, nhạc tự hạ còn khoảng 15% rồi nâng lại từ từ sau khi đọc xong.
+- Trang giáo viên không phát nhạc. Nhạc chỉ bắt đầu sau lần chạm/bấm đầu tiên (quy định của trình duyệt).
+- Nguồn nhạc: OpenGameArt, giấy phép CC0 (xem `assets/CREDITS.txt`).

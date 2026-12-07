@@ -3,3 +3,8 @@ Tài nguyên dùng trong web Hành trình Tiếng Việt 7
 - Kenney (kenney.nl), giấy phép CC0: Toon Characters, Animal Pack Remastered, Generic Items, Pirate Pack, Fish Pack, Foliage Pack, Game Icons, UI Pack, Interface Sounds, Music Jingles.
 - "Treasure Chest" – Tiny Speck (Glitch), qua OpenGameArt.org, giấy phép CC0.
 - "Running cartoon tiger sprint" – hylz, OpenGameArt.org (https://opengameart.org/content/running-cartoon-tiger-sprint), giấy phép CC-BY 4.0 (đã cắt một khung hình).
+
+NHẠC NỀN (assets/music/) — đã chỉnh âm lượng cho đều nhau, không sửa giai điệu
+- tiggo, tigrun: "Two Simple Game Music Loops" — qubodup, CC0. https://opengameart.org/content/two-simple-game-music-loops
+- wisdom, sweet, winter, just: "Short Loops Background Music Pack" (A Brand New Wisdom, Swinging Sweet, Winter Dust, Just Saying Tho) — hernandack, CC0. https://opengameart.org/content/short-loops-background-music-pack
+- happy: "Happy Clappy Loop" — OwlishMedia, CC0. https://opengameart.org/content/happy-clappy-loop
