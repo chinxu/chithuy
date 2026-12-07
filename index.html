@@ -637,31 +637,34 @@ function sGo(v,arg){VIEW=v;shell(SNAV,v.split(':')[0],sGo);
   const f={map:sMap,isl:sIsland,topic:sTopic,play:sPlay,cards:sCards,tests:sTests,me:sMe,inbox:sInbox}[v];f(arg);window.scrollTo(0,0)}
 
 /* ===== Bản đồ đảo ===== */
-const ISPOS=[[210,420],[570,590],[230,770],[570,950],[230,1130],[570,1310],[230,1490],[570,1670],[230,1850],[570,2030],[590,130],[210,130]];
-const BPOS={TT:10,LD:11};
+/* thứ tự trên đường đi: Đảo Tu từ là trạm ôn sau Đảo 2 (biện pháp tu từ), Đảo Luyện đề là trạm ôn thi giữa kì I sau Đảo 4 */
+const ORDER=['D1','D2','TT','D3','D4','LD','D5','D6','D7','D8','D9','D10'];
+const MAPH=260+ORDER.length*185+60;
+const POS=Object.fromEntries(ORDER.map((id,i)=>[id,[i%2?585:215,240+i*185]]));
+const STOP={TT:'Trạm ôn: biện pháp tu từ',LD:'Trạm ôn thi giữa kì I'};
 function blob(cx,cy,r,seed){let d='';const n=9;for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,k=1+.16*Math.sin(seed*7+i*2.3)+.08*Math.cos(seed*3+i*4.1),x=cx+Math.cos(a)*r*1.3*k,y=cy+Math.sin(a)*r*.8*k;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d+'Z'}
 function smooth(d){return d}
 function sMap(){
   sTop('Bản đồ');if(P.day?.d!==today())P.day={d:today(),xp:0};
   const comp=CBY[P.companion]||CBY.c_cotutu,tips=['Mỗi ngày một ải, chuỗi lửa sẽ không tắt!','Đạt 3 sao ở một ải để nhận túi mù Linh thẻ.','Bí câu nào thì bấm "Tại sao?" để hiểu bài.','Ghé Sân chơi để kiếm thêm xu nhé!','Đọc lý thuyết trước khi vượt ải sẽ dễ hơn đó.'];
-  const route=ISL.filter(i=>!i.bonus).map((i,k)=>ISPOS[k]);
-  let path='M'+route.map(p=>p.join(' ')).join(' L');
-  const isl=ISL.map((I,k)=>{const[x,y]=I.bonus?ISPOS[BPOS[I.id]??10]:ISPOS[k];const has=!!I.topics,pct=has?islPct(P,I.id):0,w=I.bonus?170:210,src='isle_'+I.id;
+  const route=ORDER.map(id=>POS[id]);
+  let path='M'+route[0].join(' ');for(let i=1;i<route.length;i++){const[a,b]=route[i-1],[c,e]=route[i],my=(b+e)/2;path+=` C${a} ${my} ${c} ${my} ${c} ${e}`}
+  const isl=ISL.map((I,k)=>{const[x,y]=POS[I.id]||[400,100];const has=!!I.topics,pct=has?islPct(P,I.id):0,w=I.bonus?170:210,src='isle_'+I.id;
     return`<g class="isle ${has?'':'locked'}" data-isl="${I.id}" tabindex="${has?0:-1}" role="button" aria-label="${esc(I.bonus?I.name:'Đảo '+I.n+': '+I.name)}${has?', hoàn thành '+pct+'%':', đang soạn'}">
      <ellipse cx="${x}" cy="${y+w*.42}" rx="${w*.48}" ry="${w*.1}" fill="#000" opacity=".12"/><image href="assets/map/${src}.png" x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" ${has?'':'filter="url(#gray)"'}/>
      ${has?'':`<image href="assets/icons/locked.png" x="${x-30}" y="${y-34}" width="60" height="60"/>`}
      <g transform="translate(${x-w*.5},${y-w*.45})"><circle r="21" fill="${has?I.c:'#8b93a1'}" stroke="#fff" stroke-width="3"/><text y="7" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${I.bonus?(I.short||'TT'):I.n}</text></g>
-     <rect x="${x-160}" y="${y+w*.44}" width="320" height="${has?66:58}" rx="14" fill="var(--bg)" opacity=".95"/>
+     ${STOP[I.id]?`<rect x="${x-120}" y="${y-w*.5-34}" width="240" height="30" rx="15" fill="${I.c}"/><text x="${x}" y="${y-w*.5-13}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${STOP[I.id]}</text>`:''}<rect x="${x-160}" y="${y+w*.44}" width="320" height="${has?66:58}" rx="14" fill="var(--bg)" opacity=".95"/>
      <text x="${x}" y="${y+w*.44+29}" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">${esc(I.name)}</text>
      ${has?`<rect x="${x-110}" y="${y+w*.44+42}" width="190" height="13" rx="6.5" fill="var(--line)"/><rect x="${x-110}" y="${y+w*.44+42}" width="${1.9*pct}" height="13" rx="6.5" fill="#2fae5b"/><text x="${x+90}" y="${y+w*.44+55}" font-size="19" font-weight="800" fill="var(--ink)">${pct}%</text>`:`<text x="${x}" y="${y+w*.44+51}" text-anchor="middle" font-size="18" fill="var(--mute)">đang soạn</text>`}</g>`}).join('');
-  const me=ISL.filter(i=>!i.bonus&&i.topics).map(i=>i.id),cur=ISL.findIndex(i=>i.id===(me.find(id=>islPct(P,id)<100)||me[me.length-1])),[bx,by]=ISPOS[Math.max(0,cur)];
+  const me=ISL.filter(i=>!i.bonus&&i.topics).map(i=>i.id),cur=ISL.findIndex(i=>i.id===(me.find(id=>islPct(P,id)<100)||me[me.length-1])),[bx,by]=POS[ISL[Math.max(0,cur)].id];
   $('view').innerHTML=`<div class="view">
    <div class="goal"><div><h2>Chào ${esc(ME.name.split(' ').pop())}!</h2><div>${P.day.xp>=DAILY?'Em đã đạt mục tiêu hôm nay. Tuyệt quá!':`Mục tiêu hôm nay: ${P.day.xp}/${DAILY} XP`}</div><div class="prog"><i style="width:${Math.min(P.day.xp,DAILY)/DAILY*100}%"></i></div>
    <div class="bub2">${esc(GUIDES[P.guide]||GUIDES.ngan)}: “${esc(tips[new Date().getDate()%tips.length])}”</div></div><button class="compa" id="pickG" title="Đổi thầy cô dẫn đường">${guideImg(P.day.xp>=DAILY?'cheer0':'idle','gbig')}<span class="gname">${esc(GUIDES[P.guide]||GUIDES.ngan)} · đổi</span></button></div>
    ${UNREAD?`<div class="notice"><svg class="i"><use href="#mail"/></svg><div>Em có <b>${UNREAD}</b> lời nhắn mới từ giáo viên.</div><button class="btn sm" id="goInbox">Xem</button></div>`:''}
-   <div class="map"><svg viewBox="0 0 800 2180" id="mapSvg"><defs><filter id="gray"><feColorMatrix type="saturate" values=".1"/></filter><pattern id="wv" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20q20-10 40 0t40 0" stroke="#fff" stroke-opacity=".25" fill="none" stroke-width="2"/></pattern></defs>
-   <rect width="800" height="2180" fill="#5cc3dd"/><rect width="800" height="2180" fill="url(#wv)"/>
-   <path d="${path}" stroke="#fff" stroke-width="6" stroke-dasharray="14 12" fill="none" opacity=".85"/><image href="assets/map/ship2.png" x="14" y="935" width="50" height="81" class="drift"/><image href="assets/map/ship1.png" x="738" y="1475" width="50" height="81" class="drift d2"/><image href="assets/map/boat.png" x="385" y="150" width="26" height="52" class="drift"/>${isl}<image href="${guideSrc('idle')}" x="${bx+30}" y="${by-105}" width="96" height="96" class="drift"/></svg></div></div>`;
+   <div class="map"><svg viewBox="0 0 800 ${MAPH}" id="mapSvg"><defs><filter id="gray"><feColorMatrix type="saturate" values=".1"/></filter><pattern id="wv" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20q20-10 40 0t40 0" stroke="#fff" stroke-opacity=".25" fill="none" stroke-width="2"/></pattern></defs>
+   <rect width="800" height="${MAPH}" fill="#5cc3dd"/><rect width="800" height="${MAPH}" fill="url(#wv)"/>
+   <path d="${path}" stroke="#fff" stroke-width="6" stroke-dasharray="14 12" fill="none" opacity=".85"/><image href="assets/map/ship2.png" x="20" y="${POS.D3[1]-40}" width="80" height="80" class="drift"/><image href="assets/map/ship1.png" x="700" y="${POS.D7[1]-40}" width="80" height="80" class="drift d2"/><image href="assets/map/boat.png" x="30" y="${POS.D9[1]-20}" width="64" height="64" class="drift"/>${isl}<image href="${guideSrc('idle')}" x="${bx+30}" y="${by-105}" width="96" height="96" class="drift"/></svg></div></div>`;
   if($('goInbox'))$('goInbox').onclick=()=>sGo('inbox');
   $('pickG').onclick=pickGuide;
   const go=e=>{const g=e.target.closest('[data-isl]');if(g&&!g.classList.contains('locked'))sGo('isl',g.dataset.isl);else if(g)toast('Đảo này đang được soạn nội dung')};
