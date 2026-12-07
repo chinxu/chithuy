@@ -45,3 +45,13 @@ Tệp `index.html` chạy được ngay ở **chế độ chạy thử**: mở b
 - Ai có mã kết nối phụ huynh đều xem được báo cáo của em đó, nên chỉ gửi mã cho đúng phụ huynh.
 - Điểm bài học và bài kiểm tra được chấm ngay trên máy học sinh, đáp án nằm trong tệp web. Phù hợp để luyện tập và kiểm tra lấy điểm động viên, chưa nên dùng cho kiểm tra lấy điểm chính thức.
 - Gói Firebase miễn phí (Spark) đủ cho vài lớp học.
+
+## Hình ảnh và âm thanh
+
+Thư mục `assets/` chứa nhân vật, Linh thẻ, đảo, đồ vật trò chơi và âm thanh, lấy từ nguồn miễn phí:
+
+- Kenney (kenney.nl), giấy phép CC0.
+- "Treasure Chest" của Tiny Speck (Glitch) trên OpenGameArt, CC0.
+- "Running cartoon tiger sprint" của hylz trên OpenGameArt, CC-BY 4.0 (cần ghi công).
+
+Chi tiết ở `assets/CREDITS.txt`. Khi chép web sang nơi khác, phải chép cả thư mục `assets/` cùng `index.html`.
