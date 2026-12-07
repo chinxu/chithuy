@@ -4,18 +4,18 @@ Câu hỏi do Claude soạn theo kiến thức SGK; ngữ liệu chủ yếu là
 import json, re
 
 ISLANDS = [
- dict(id='D1', n=1, name='Bầu trời tuổi thơ', c='#0f9e99', topics=['k1','v1a','v1b','v1c','tn','tl','tc']),
- dict(id='D2', n=2, name='Khúc nhạc tâm hồn', c='#ef6448', topics=['k2','v2a','v2b','v2c','ngt','bt','ng']),
- dict(id='D3', n=3, name='Cội nguồn yêu thương', c='#4656d8', topics=['k3','v3a','v3b','v3c','st','pt']),
- dict(id='D4', n=4, name='Giai điệu đất nước', c='#e09a12', topics=['k4','v4a','v4b','v4c','nc','dn','bt4']),
- dict(id='D5', n=5, name='Màu sắc trăm miền', c='#b0408a', soon=['Dấu gạch ngang','Từ ngữ địa phương']),
- dict(id='D6', n=6, name='Bài học cuộc sống', c='#2f8f4e', soon=['Thành ngữ','Nói quá']),
- dict(id='D7', n=7, name='Thế giới viễn tưởng', c='#3a6fb0', soon=['Mạch lạc và liên kết','Dấu chấm lửng']),
- dict(id='D8', n=8, name='Trải nghiệm để trưởng thành', c='#c4572e', soon=['Phép liên kết','Thuật ngữ']),
- dict(id='D9', n=9, name='Hoà điệu với tự nhiên', c='#5d8c2e', soon=['Chờ SGK đầy đủ']),
+ dict(id='D1', n=1, name='Bầu trời tuổi thơ', c='#0f9e99', topics=['k1','v1a','v1b','v1c','tn','tl','tc','b01']),
+ dict(id='D2', n=2, name='Khúc nhạc tâm hồn', c='#ef6448', topics=['k2','v2a','v2b','v2c','ngt','bt','ng','b02']),
+ dict(id='D3', n=3, name='Cội nguồn yêu thương', c='#4656d8', topics=['k3','v3a','v3b','v3c','st','pt','b03','b04']),
+ dict(id='D4', n=4, name='Giai điệu đất nước', c='#e09a12', topics=['k4','v4a','v4b','v4c','nc','dn','bt4','b05','b06']),
+ dict(id='D5', n=5, name='Màu sắc trăm miền', c='#b0408a', topics=['b07']),
+ dict(id='D6', n=6, name='Bài học cuộc sống', c='#2f8f4e', topics=['b08','b09']),
+ dict(id='D7', n=7, name='Thế giới viễn tưởng', c='#3a6fb0', topics=['b10','b11']),
+ dict(id='D8', n=8, name='Trải nghiệm để trưởng thành', c='#c4572e', topics=['b12']),
+ dict(id='D9', n=9, name='Hoà điệu với tự nhiên', c='#5d8c2e', topics=['b13']),
  dict(id='D10', n=10, name='Trang sách và cuộc sống', c='#7a5af0', soon=['Chờ SGK đầy đủ']),
  dict(id='TT', n=0, name='Đảo Tu từ (luyện thêm)', c='#d4a106', topics=['tt1','tt2','tt3','tt4'], bonus=True),
- dict(id='LD', n=0, name='Đảo Luyện đề', c='#c2410c', topics=['de1','de2','de3'], bonus=True, short='LĐ'),
+ dict(id='LD', n=0, name='Đảo Luyện đề', c='#c2410c', topics=['de1','de2','de3','b14','b15'], bonus=True, short='LĐ'),
 ]
 
 # mảng năng lực cho biểu đồ radar
@@ -267,7 +267,7 @@ chat(T,'Em gái hỏi: "Sao người ta nói đồng hồ \'chạy\'? Đồng h�
 
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
-for _f in ['more_d1.py','more_d2.py','more_d3.py','more_d4.py','more_de.py']: exec(open(os.path.join(HERE,_f),encoding='utf-8').read())
+for _f in ['more_d1.py','more_d2.py','more_d3.py','more_d4.py','more_de.py','more_bank.py']: exec(open(os.path.join(HERE,_f),encoding='utf-8').read())
 
 # ================= ĐẢO TU TỪ (ngân hàng cũ) =================
 old = json.load(open('/home/claude/build/data.json'))['questions']

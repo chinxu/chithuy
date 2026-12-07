@@ -70,6 +70,19 @@ CARD = {'c_hoai': 'boy_light', 'c_bongchanh': 'bird', 'c_an': 'boy_medium', 'c_c
 for c, n in CARD.items():
     save(load(n), f'{A}cards/{c}.png', 200)
 
+# ---------- biểu tượng: nút ải, menu, huy hiệu, giọng đọc
+for n, o in [('speaking_head', 'icons/speaking'), ('open_book', 'road/book'), ('pencil', 'road/pencil'), ('trophy', 'road/trophy'),
+             ('locked', 'road/lock'), ('light_bulb', 'ui/bulb'), ('world_map', 'nav/map'), ('video_game', 'nav/game'),
+             ('joker', 'nav/cardi'), ('memo', 'nav/clip'), ('student_light', 'nav/user'), ('school', 'nav/users'), ('door', 'nav/out')]:
+    save(load(n), A + o + '.png', 128)
+BAD = {'first': 'footprints', 'reader': 'books', 'perfect1': 'hundred_points', 'stars30': 'glowing_star', 'fast': 'high_voltage',
+       'streak3': 'fire', 'streak7': 'crown', 'xp100': 'star', 'xp500': 'shooting_star', 'isl1': 'kite', 'isl2': 'musical_notes',
+       'tutu': 'magic_wand', 'cards10': 'joker', 'legend': 'crown', 'garden': 'sunflower', 'games5': 'compass', 'test1': 'memo',
+       'test10': 'trophy', 'isl3': 'two_hearts', 'isl4': 'sheaf_of_rice', 'luyende': 'graduation_cap', 'writer': 'writing_hand_light',
+       'listener': 'speaking_head'}
+for b, n in BAD.items():
+    save(load(n), f'{A}badges/{b}.png', 128)
+
 # ---------- ghi công
 cr = open(A + 'CREDITS.txt', encoding='utf-8').read()
 if 'Fluent Emoji' not in cr:
