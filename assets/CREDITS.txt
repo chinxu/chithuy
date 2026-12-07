@@ -1,4 +1,5 @@
 Tài nguyên dùng trong web Hành trình Tiếng Việt 7
+- Ảnh đại diện thầy cô: phong cách "Avataaars" của Pablo Stanley (avataaars.com), dùng tự do cho mục đích cá nhân và thương mại; tạo bằng thư viện DiceBear.
 - Kenney (kenney.nl), giấy phép CC0: Toon Characters, Animal Pack Remastered, Generic Items, Pirate Pack, Fish Pack, Foliage Pack, Game Icons, UI Pack, Interface Sounds, Music Jingles.
 - "Treasure Chest" – Tiny Speck (Glitch), qua OpenGameArt.org, giấy phép CC0.
 - "Running cartoon tiger sprint" – hylz, OpenGameArt.org (https://opengameart.org/content/running-cartoon-tiger-sprint), giấy phép CC-BY 4.0 (đã cắt một khung hình).
