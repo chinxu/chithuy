@@ -170,3 +170,7 @@ if 'EklipStudio' not in cr:
     cr += '- Thầy cô dẫn đường và ảnh đại diện: "Classroom Teacher", "Student Life", "Women Professions" của EklipStudio và "Kids Avatars" của soni-sokell trên Envato Elements, cùng giấy phép nói trên.\n'
     open(A + 'CREDITS.txt', 'w', encoding='utf-8').write(cr)
 print('ava ok', len(ids['s']), len(ids['t']))
+
+# Menu "Số liệu sáng kiến": ưu tiên gói Analytics 3D (spacepixelcreative); tạm dùng hình A/B của gói Quality Control
+_an = '/home/claude/env4/chart.png'
+save(Image.open(_an).convert('RGBA') if os.path.exists(_an) else env2('quality_control_ab_testing'), A + 'nav/chart.png', 96)

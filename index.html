@@ -421,6 +421,37 @@ div.f{font-weight:600;font-size:14px;margin:12px 0 5px}
 .tava{padding:0}.tava img{width:36px;height:36px;border:2px solid var(--line)}
 .nav .shl{display:none}
 @media(max-width:900px){.nav .lgl{display:none}.nav .shl{display:inline}}
+
+/* v8: số liệu sáng kiến + phiếu khảo sát */
+.dview{max-width:980px}
+.dtop{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:8px}.dtop>div{margin-right:auto}
+.dcsel{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--mute);gap:4px}.dcsel select{width:auto;min-width:140px}
+.dsteps{list-style:none;padding:0;margin:14px 0 22px;display:grid;gap:10px}
+.dsteps li{display:flex;gap:14px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--bg)}
+.dsteps h4{margin:0;font-size:17px}.dsteps p{margin:2px 0 6px;font-size:13px}
+.dno{width:34px;height:34px;border-radius:50%;background:var(--c1);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.dact{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dsec{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px;background:var(--bg)}
+.dsec h3{margin:0 0 10px;font-size:18px}.dhd{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.dhd h3{margin:0}
+.dt{margin-top:10px;font-size:14px}.dt td,.dt th{white-space:nowrap}.dt td:not(.n){white-space:normal;min-width:120px}.dt td:first-child{min-width:44px}
+.dnote{font-size:14px;color:var(--mute);margin:10px 0 0;line-height:1.5}
+.dchart{color:var(--ink);width:100%;max-width:620px;height:auto;display:block}
+.dleg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:4px}.dleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dq{margin:12px 0 4px;font-size:15px}.dop{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
+.note2{background:light-dark(#eef9ff,#13283a);border:2px solid light-dark(#bfe7ff,#24496a);border-radius:12px;padding:10px 12px;font-size:14px;margin:12px 0}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0}.chk input{width:auto}
+.pill.kd{background:light-dark(#fff4d6,#3a2c08);color:light-dark(#9a6700,#f5c451);font-size:12px;vertical-align:3px}
+.svq{border:2px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin:0 0 10px}
+.svq legend{font-weight:700;font-size:15px;padding:0 4px;line-height:1.4}
+.svq.miss{border-color:var(--bad);background:var(--badbg)}
+.lik{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.lik label{cursor:pointer}.lik input{position:absolute;opacity:0;width:1px;height:1px}
+.lik span{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center;height:100%}
+.lik b{font-size:18px}.lik small{font-size:11px;line-height:1.2;color:var(--mute)}
+.lik input:checked+span{border-color:#1cb0f6;background:light-dark(#ddf4ff,#123a52)}.lik input:checked+span small{color:light-dark(#0a6ea3,#9bdcff)}
+.lik input:focus-visible+span{outline:3px solid #1cb0f6;outline-offset:2px}
+.svo{margin-top:12px}
+@media(max-width:600px){.dsteps li{flex-wrap:wrap}.dact{width:100%;justify-content:flex-start}.lik small{font-size:10px}}
 </style>
 <style>@media(min-width:901px){.top #logout2{display:none}}</style><script>
 (()=>{
@@ -432,6 +463,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const rid=(n=10)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dkey(new Date());
+const wkOf=t=>{const d=new Date(t);d.setDate(d.getDate()-((d.getDay()+6)%7));return dkey(d)};
 const wkey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dkey(d)};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const ago=t=>{if(!t)return'chưa học';const d=Math.floor((Date.now()-t)/864e5);return d<=0?'hôm nay':d===1?'hôm qua':d+' ngày trước'};
@@ -509,6 +541,37 @@ const avaGrid=(r,cur)=>AVG[r].map(([n,ks])=>`<h4 class="avah">${n}</h4><div clas
 const avaImg=(o,role,cls='ava')=>`<img class="${cls}" src="assets/ava/${avaOf(o,role)}.png" alt="" loading="lazy">`;
 const guideSrc=(pose,g)=>`assets/chars/${g||(typeof P!=='undefined'&&P&&P.guide)||'ngan'}_${pose}.png`;
 const guideImg=(pose,cls='guide',g)=>`<img class="${cls}" src="${guideSrc(pose,g)}" alt="" aria-hidden="true">`;
+/* Phiếu khảo sát học sinh (thang 5 mức). post:1 = chỉ hỏi ở lần 2 (sau tác động) */
+const SV_SCALE=['Hoàn toàn không đồng ý','Không đồng ý','Phân vân','Đồng ý','Hoàn toàn đồng ý'];
+const SURVEY=[
+ {id:'s1',t:'Em thích học phần Tiếng Việt trong môn Ngữ văn.'},
+ {id:'s2',t:'Giờ học Tiếng Việt với em là thú vị.'},
+ {id:'s3',t:'Em nhận biết được các biện pháp tu từ đã học.'},
+ {id:'s4',t:'Em tự tin khi làm bài tập Tiếng Việt.'},
+ {id:'s5',t:'Em tự ôn Tiếng Việt ở nhà mà không cần ai nhắc.'},
+ {id:'s6',t:'Mỗi tuần em tự ôn Tiếng Việt ít nhất 3 buổi.'},
+ {id:'s7',t:'Khi làm sai, em muốn tìm hiểu vì sao mình sai.'},
+ {id:'s8',t:'Em vận dụng được kiến thức Tiếng Việt khi viết đoạn văn.'},
+ {id:'s9',t:'Học trên web giúp em hiểu bài hơn.',post:1},
+ {id:'s10',t:'Em muốn tiếp tục học Tiếng Việt bằng web này.',post:1},
+ {id:'o1',t:'Em thích nhất điều gì khi học trên web?',open:1,post:1},
+ {id:'o2',t:'Em muốn web có thêm điều gì?',open:1,post:1}];
+const svItems=round=>SURVEY.filter(x=>round===2||!x.post);
+/* Thống kê: trung bình, độ lệch chuẩn, T-test (p hai phía), SMD */
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN;
+const sdev=a=>{if(a.length<2)return NaN;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))};
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return-t+Math.log(2.5066282746310005*s/x)}
+function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;
+  for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+const tP=(t,df)=>df>0&&isFinite(t)?ibeta(df/2,.5,df/(df+t*t)):NaN;
+function tPaired(x,y){const d=x.map((v,i)=>y[i]-v),n=d.length,sd=sdev(d);if(n<2)return NaN;if(!sd)return mean(d)===0?1:0;return tP(mean(d)/(sd/Math.sqrt(n)),n-1)}
+function tWelch(x,y){const n1=x.length,n2=y.length;if(n1<2||n2<2)return NaN;const v1=sdev(x)**2/n1,v2=sdev(y)**2/n2;if(!(v1+v2))return mean(x)===mean(y)?1:0;const t=(mean(x)-mean(y))/Math.sqrt(v1+v2),df=(v1+v2)**2/(v1*v1/(n1-1)+v2*v2/(n2-1));return tP(t,df)}
+const smdLabel=v=>!isFinite(v)?'':v>1?'rất lớn':v>=.8?'lớn':v>=.5?'trung bình':v>=.2?'nhỏ':'rất nhỏ';
+const xepLoai=s=>s>=8?0:s>=6.5?1:s>=5?2:3;
+const GRADES=['Giỏi (8–10)','Khá (6,5–7,9)','Trung bình (5–6,4)','Yếu (dưới 5)'];
+
 /* Linh vật thông báo: thầy cô nhảy lên ở góc màn hình kèm bong bóng nói, vài giây rồi lặn xuống */
 const MASC={t:0,q:0};
 function mascot(msg,o={}){
@@ -584,7 +647,7 @@ const errMsg=e=>ERRV[e?.code]||ERRV[String(e?.code).replace('firestore/','')]||(
 const newProgress=(uid,u)=>({uid,name:u.name,username:u.username,classId:u.classId,xp:0,xpWeek:0,week:wkey(),hearts:5,hAt:Date.now(),days:[],maxStreak:0,day:{d:today(),xp:0},
   badges:{},guides:[],stats:{lessons:0,perfect:0,fast:0,answered:0,correct:0,early:0,tests:0,test10:0},qs:{},log:[],last:0,created:Date.now(),
   stars:{},chests:{},coins:20,packs:1,cards:{c_cotutu:1},companion:'c_cotutu',guide:'ngan',garden:{plots:[0,0,0,0],wd:['','','',''],harvest:0},games:{},gday:{d:'',n:{}},parentCode:rid(8).toUpperCase()});
-function fixP(p){if(GALIAS[p.guide])p.guide=GALIAS[p.guide];const d=newProgress(p.uid,p);for(const k in d)if(p[k]==null)p[k]=d[k];for(const k in d.stats)if(p.stats[k]==null)p.stats[k]=0;return p}
+function fixP(p){wkSeed(p);if(GALIAS[p.guide])p.guide=GALIAS[p.guide];const d=newProgress(p.uid,p);for(const k in d)if(p[k]==null)p[k]=d[k];for(const k in d.stats)if(p.stats[k]==null)p.stats[k]=0;return p}
 function streakOf(p){const set=new Set(p.days||[]);let n=0;const d=new Date();if(!set.has(dkey(d)))d.setDate(d.getDate()-1);while(set.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
 function regen(p){if(p.hearts>=5){p.hAt=Date.now();return}const n=Math.floor((Date.now()-p.hAt)/REGEN);if(n>0){p.hearts=Math.min(5,p.hearts+n);p.hAt+=n*REGEN}}
 const accOf=p=>p.stats?.answered?Math.round(p.stats.correct/p.stats.answered*100):null;
@@ -651,10 +714,15 @@ function applyLesson(p,key,r){
   if(!p.days.includes(today()))p.days.push(today());p.days=p.days.slice(-120);
   p.maxStreak=Math.max(p.maxStreak||0,streakOf(p));
   p.stats.lessons++;if(acc===100)p.stats.perfect++;if(acc===100&&r.sec<90)p.stats.fast++;if(new Date().getHours()<7)p.stats.early++;
-  recordAns(p,r.first);
+  recordAns(p,r.first);wkAdd(p,{n:1,sec:r.sec||0,xp:gain,acs:acc,...Object.values(r.first||{}).reduce((o,ok)=>(o.a++,ok&&o.c++,o),{a:0,c:0})});
   p.log.unshift({k:key,acc,xp:gain,sec:r.sec,at:Date.now()});p.log=p.log.slice(0,60);p.last=Date.now();
   return{gain,stars,prev,coins,packs,badges:checkBadges(p)};
 }
+/* Số liệu theo tuần (giữ 60 tuần), dùng cho trang Số liệu sáng kiến. Khóa tuần = ngày thứ Hai. */
+function wkAdd(p,o){p.wk??={};const k=wkey(),w=p.wk[k]??={n:0,sec:0,xp:0,acs:0,a:0,c:0,g:0};for(const x in o)w[x]=(w[x]||0)+o[x];
+  const ks=Object.keys(p.wk).sort();while(ks.length>60)delete p.wk[ks.shift()]}
+/* Tài khoản cũ chưa có p.wk: dựng lại từ nhật ký (tối đa 60 lượt gần nhất) */
+function wkSeed(p){if(p.wk)return;p.wk={};for(const l of p.log||[]){const w=p.wk[wkOf(l.at)]??={n:0,sec:0,xp:0,acs:0,a:0,c:0,g:0};w.n++;w.sec+=l.sec||0;w.xp+=l.xp||0;w.acs+=l.acc||0}}
 function recordAns(p,first){for(const[id,ok]of Object.entries(first||{})){const s=p.qs[id]||[0,0];s[ok?0:1]++;p.qs[id]=s;p.stats.answered++;if(ok)p.stats.correct++}}
 /* Báo cáo cho phụ huynh (đọc được bằng mã kết nối, không cần tài khoản) */
 function buildReport(p,cls){
@@ -1069,8 +1137,30 @@ async function sTests(){sTop('Kiểm tra');$('view').innerHTML=`<div class="view
   const [ts,subs]=await Promise.all([DB.query('tests',[['classId','==',ME.classId]]),DB.query('submissions',[['uid','==',ME.uid]])]);
   const sb=Object.fromEntries(subs.map(s=>[s.testId,s]));
   const list=ts.filter(t=>t.open||sb[t.id]?.submitted).sort((a,b)=>b.createdAt-a.createdAt);
-  $('tl').innerHTML=list.length?list.map(t=>{const s=sb[t.id];return`<div class="item"><div class="grow"><h3>${esc(t.title)}</h3><span class="muted">${t.qids.length} câu · ${t.minutes} phút · giao ${fmtT(t.createdAt)}</span></div>${s?.submitted?`<span class="pill ok">Đã nộp · ${s.score} điểm</span><button class="btn ghost sm" data-rv="${t.id}">Xem lại</button>`:`<button class="btn" data-t="${t.id}">${s?'Làm tiếp':'Bắt đầu'}</button>`}</div>`}).join(''):`<div class="empty">${guideImg('think','guide',ME&&ME.role==='teacher'?'tung':undefined)}Hiện chưa có bài kiểm tra nào đang mở.</div>`;
-  $('tl').onclick=e=>{const b=e.target.closest('[data-t]'),r=e.target.closest('[data-rv]');if(b)startTest(ts.find(t=>t.id===b.dataset.t),sb[b.dataset.t]);if(r)reviewTest(ts.find(t=>t.id===r.dataset.rv),sb[r.dataset.rv])};
+  $('tl').innerHTML=list.length?list.map(t=>{const s=sb[t.id];
+    if(t.kind==='survey')return`<div class="item svitem"><div class="grow"><h3>${esc(t.title)}</h3><span class="muted">${svItems(t.round).length} câu · khoảng 3 phút · không tính điểm</span></div>${s?.submitted?`<span class="pill ok">Đã gửi phiếu</span>`:`<button class="btn" data-sv="${t.id}">Làm phiếu</button>`}</div>`;
+    return`<div class="item"><div class="grow"><h3>${esc(t.title)}</h3><span class="muted">${t.qids.length} câu · ${t.minutes} phút · giao ${fmtT(t.createdAt)}</span></div>${s?.submitted?`<span class="pill ok">Đã nộp · ${s.score} điểm</span><button class="btn ghost sm" data-rv="${t.id}">Xem lại</button>`:`<button class="btn" data-t="${t.id}">${s?'Làm tiếp':'Bắt đầu'}</button>`}</div>`}).join(''):`<div class="empty">${guideImg('think','guide',ME&&ME.role==='teacher'?'tung':undefined)}Hiện chưa có bài kiểm tra nào đang mở.</div>`;
+  $('tl').onclick=e=>{const b=e.target.closest('[data-t]'),r=e.target.closest('[data-rv]'),v=e.target.closest('[data-sv]');if(v)return surveyForm(ts.find(t=>t.id===v.dataset.sv));if(b)startTest(ts.find(t=>t.id===b.dataset.t),sb[b.dataset.t]);if(r)reviewTest(ts.find(t=>t.id===r.dataset.rv),sb[r.dataset.rv])};
+}
+/* Phiếu khảo sát: thang 5 mức, gửi một lần */
+function surveyForm(t){
+  const its=svItems(t.round);let no=0;
+  $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:28px">${esc(t.title)}</h2>
+   <p class="muted">Em chọn mức đúng với mình nhất. Không có đúng sai, không tính điểm. Thầy cô chỉ xem kết quả chung của cả lớp.</p>
+   <form id="svF">${its.map(x=>x.open?`<label class="f svo" for="sv_${x.id}">${esc(x.t)} <small class="muted">(không bắt buộc)</small></label><textarea id="sv_${x.id}" name="${x.id}" maxlength="300" rows="2"></textarea>`:
+     `<fieldset class="svq" data-q="${x.id}"><legend>${++no}. ${esc(x.t)}</legend><div class="lik">${SV_SCALE.map((l,v)=>`<label><input type="radio" name="${x.id}" value="${v+1}"><span><b>${v+1}</b><small>${l}</small></span></label>`).join('')}</div></fieldset>`).join('')}
+   <div class="err" id="svErr"></div><button class="btn" style="width:100%;margin-top:8px">Gửi phiếu</button></form>`;
+  $('drw').classList.add('on');
+  $('svF').onchange=e=>e.target.closest('.svq')?.classList.remove('miss');
+  $('svF').onsubmit=async e=>{e.preventDefault();const f=e.target,ans={},miss=[];
+    its.forEach((x,i)=>{if(x.open){const v=f.elements[x.id].value.trim();if(v)ans[x.id]=v.slice(0,300)}else{const c=f.querySelector(`input[name="${x.id}"]:checked`);if(c)ans[x.id]=+c.value;else miss.push(x)}});
+    f.querySelectorAll('.svq').forEach(q=>q.classList.toggle('miss',miss.some(m=>m.id===q.dataset.q)));
+    if(miss.length){$('svErr').textContent=`Em còn ${miss.length} câu chưa chọn (tô đỏ ở trên).`;f.querySelector('.svq.miss').scrollIntoView({behavior:'smooth',block:'center'});return}
+    const b=f.querySelector('button.btn');b.disabled=true;b.textContent='Đang gửi…';
+    try{const sid=t.id+'_'+ME.uid;await DB.set('submissions',sid,{testId:t.id,classId:t.classId,uid:ME.uid,name:ME.name,startedAt:Date.now(),submitted:false});
+      await DB.set('submissions',sid,{answers:ans,submitted:true,submittedAt:Date.now()},true);
+      $('drw').classList.remove('on');mascot('Cảm ơn em đã gửi phiếu. Ý kiến của em giúp thầy cô dạy tốt hơn!',{pose:'cheer0'});sTests()}
+    catch(er){b.disabled=false;b.textContent='Gửi phiếu';$('svErr').textContent='Chưa gửi được, em kiểm tra mạng rồi thử lại nhé.'}};
 }
 async function startTest(t,s){
   const sid=t.id+'_'+ME.uid;
@@ -1105,7 +1195,7 @@ function pickGuide(){
     $('mdlP').querySelectorAll('[data-gk]').forEach(x=>x.classList.toggle('on',x===b));b.querySelector('img').src=guideSrc('cheer0',b.dataset.gk);mascot('Từ giờ mình sẽ nhắc bài cho em nhé!',{g:b.dataset.gk,pose:'cheer1',ms:2600})}}
 
 /* móc kiểm thử tự động */
-window.__T={sGo:(v,a)=>sGo(v,a),get P(){return P},get BGM(){return BGM},get SC(){return typeof SS}};
+window.__T={hideM:()=>hideMascot(),sGo:(v,a)=>sGo(v,a),get P(){return P},get BGM(){return BGM},get SC(){return typeof SS}};
 /* ---------- SÂN CHƠI: 5 trò chơi dùng chung ngân hàng câu hỏi ---------- */
 const GAMES=[
  {id:'chest',n:'Mở rương',d:'Chọn rương, trả lời đúng để mở. 5 chìa khoá mỗi lượt.',c:'#e09a12',art:ICO('game/chest')},
@@ -1131,7 +1221,7 @@ function quickQ(cb,title=''){
       $('qqGo').onclick=()=>{$('qq').classList.remove('on');cb(ok)};$('qqGo').focus()}};
 }
 function gameReward(id){if(P.gday.d!==today())P.gday={d:today(),n:{}};return(P.gday.n[id]||0)<3}
-function gameDone(id){if(P.gday.d!==today())P.gday={d:today(),n:{}};P.gday.n[id]=(P.gday.n[id]||0)+1;P.games[id]=(P.games[id]||0)+1;const nb=checkBadges(P);saveP(true);return nb}
+function gameDone(id){if(P.gday.d!==today())P.gday={d:today(),n:{}};P.gday.n[id]=(P.gday.n[id]||0)+1;P.games[id]=(P.games[id]||0)+1;wkAdd(P,{g:1});const nb=checkBadges(P);saveP(true);return nb}
 function sPlay(){
   sTop('Sân chơi');
   $('view').innerHTML=`<div class="view"><h2>Sân chơi</h2><p class="muted">Luyện lại kiến thức đã học qua 5 trò chơi. Mỗi trò có 3 lượt nhận thưởng mỗi ngày.</p>
@@ -1203,13 +1293,14 @@ async function gTree(){
     if(rw){if(P.week!==wkey()){P.week=wkey();P.xpWeek=0}P.xp+=ok*2;P.xpWeek+=ok*2}gEnd('tree',`Em trả lời đúng ${ok}/5 câu, góp ${ok*2} XP cho cây đa của lớp.`)},'Cây đa lớp em');ask()};
 }
 /* ---------- GIÁO VIÊN ---------- */
-let TC=[],CUR=null,ROWS=[],SORT={k:'name',d:1},TNAV=[['class','users','Lớp & tiến độ'],['tests','clip','Bài kiểm tra']];
+const KIND={pre:'Đầu vào',post:'Cuối kỳ'};
+let TC=[],CUR=null,ROWS=[],SORT={k:'name',d:1},TNAV=[['class','users','Lớp & tiến độ'],['tests','clip','Bài kiểm tra'],['data','chart','Số liệu sáng kiến','Số liệu']];
 const lastC=()=>{try{return localStorage.getItem('tutu7_cls')}catch(e){return null}};
 async function teacherBoot(){TC=(await DB.query('classes',[['teacherUid','==',ME.uid]])).sort((a,b)=>a.createdAt-b.createdAt);CUR=TC.find(c=>c.id===lastC())||TC[0]||null;tGo('class')}
 function tTop(t){$('topbar').innerHTML=`<div class="ttl">${esc(t)}</div>${TC.length?`<select id="clsSel" style="width:auto;min-width:130px" aria-label="Chọn lớp">${TC.map(c=>`<option value="${c.id}" ${c.id===CUR?.id?'selected':''}>Lớp ${esc(c.name)}</option>`).join('')}</select>`:''}<button class="xb tava" id="tAva" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện">${myAva('ava myava')}</button><button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất"><svg class="i"><use href="#out"/></svg></button>`;
   $('logout2').onclick=()=>DB.signOut();$('tAva').onclick=pickAva;
   if($('clsSel'))$('clsSel').onchange=e=>{CUR=TC.find(c=>c.id===e.target.value);try{localStorage.setItem('tutu7_cls',CUR.id)}catch(x){}tGo(VIEW)}}
-function tGo(v){VIEW=v;BGM.scene(null);shell(TNAV,v,tGo);(v==='class'?tClass:tTests)();window.scrollTo(0,0)}
+function tGo(v){VIEW=v;BGM.scene(null);shell(TNAV,v,tGo);({class:tClass,tests:tTests,data:tData}[v]||tClass)();window.scrollTo(0,0)}
 const status=p=>{const d=p.last?Math.floor((Date.now()-p.last)/864e5):99;return !p.last?['Chưa học','bad']:d>=3?['Cần nhắc','warn']:['Đều đặn','ok']};
 async function newClassForm(){
   $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:30px">Tạo lớp mới</h2><form id="ncF"><label class="f" for="ncN">Tên lớp</label><input id="ncN" placeholder="vd: 7/1" required><p class="muted">Hệ thống sẽ tạo một mã lớp. Học sinh nhập mã này khi đăng ký tài khoản.</p><button class="btn">Tạo lớp</button></form>`;
@@ -1275,30 +1366,50 @@ async function tTests(){
   const ts=(await DB.query('tests',[['classId','==',CUR.id]])).sort((a,b)=>b.createdAt-a.createdAt);
   const subs=await Promise.all(ts.map(t=>DB.query('submissions',[['testId','==',t.id]])));
   $('view').innerHTML=`<div class="view"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h2 style="margin-right:auto">Bài kiểm tra · Lớp ${esc(CUR.name)}</h2><button class="btn" id="nt">+ Tạo bài kiểm tra</button></div>
-   <div class="list">${ts.map((t,i)=>{const s=subs[i].filter(x=>x.submitted),avg=s.length?(s.reduce((a,x)=>a+x.score,0)/s.length).toFixed(1):'–';return`<div class="item"><div class="grow"><h3>${esc(t.title)}</h3><span class="muted">${t.qids.length} câu · ${t.minutes} phút · ${fmtT(t.createdAt)}</span><br><span class="pill ${t.open?'ok':''}">${t.open?'Đang mở':'Đã đóng'}</span> <span class="pill">${s.length} bài nộp</span> <span class="pill">Điểm TB ${avg}</span></div><button class="btn ghost sm" data-tg="${t.id}">${t.open?'Đóng bài':'Mở lại'}</button><button class="btn sm" data-rs="${t.id}">Kết quả</button><button class="btn ghost sm" data-dl="${t.id}">Xóa</button></div>`}).join('')||`<div class="empty">${guideImg('think','guide',ME&&ME.role==='teacher'?'tung':undefined)}Chưa có bài kiểm tra nào.</div>`}</div></div>`;
+   <div class="list">${ts.map((t,i)=>{const s=subs[i].filter(x=>x.submitted),avg=s.length?(s.reduce((a,x)=>a+x.score,0)/s.length).toFixed(1):'–';
+     if(t.kind==='survey')return`<div class="item"><div class="grow"><h3>${esc(t.title)}</h3><span class="muted">Phiếu khảo sát · ${svItems(t.round).length} câu · ${fmtT(t.createdAt)}</span><br><span class="pill ${t.open?'ok':''}">${t.open?'Đang mở':'Đã đóng'}</span> <span class="pill">${s.length} phiếu đã gửi</span></div><button class="btn ghost sm" data-tg="${t.id}">${t.open?'Đóng phiếu':'Mở lại'}</button><button class="btn sm" data-go="data">Xem số liệu</button><button class="btn ghost sm" data-dl="${t.id}">Xóa</button></div>`;
+     return`<div class="item"><div class="grow"><h3>${esc(t.title)}${KIND[t.kind]?` <span class="pill kd">${KIND[t.kind]}</span>`:''}</h3><span class="muted">${t.qids.length} câu · ${t.minutes} phút · ${fmtT(t.createdAt)}</span><br><span class="pill ${t.open?'ok':''}">${t.open?'Đang mở':'Đã đóng'}</span> <span class="pill">${s.length} bài nộp</span> <span class="pill">Điểm TB ${avg}</span></div><button class="btn ghost sm" data-tg="${t.id}">${t.open?'Đóng bài':'Mở lại'}</button><button class="btn sm" data-rs="${t.id}">Kết quả</button><button class="btn ghost sm" data-dl="${t.id}">Xóa</button></div>`}).join('')||`<div class="empty">${guideImg('think','guide',ME&&ME.role==='teacher'?'tung':undefined)}Chưa có bài kiểm tra nào.</div>`}</div></div>`;
   $('nt').onclick=newTestForm;
   let arm=null;
-  $('view').querySelector('.list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.tg||b.dataset.rs||b.dataset.dl,t=ts.find(x=>x.id===id),si=ts.indexOf(t);
+  $('view').querySelector('.list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)return tGo('data');const id=b.dataset.tg||b.dataset.rs||b.dataset.dl,t=ts.find(x=>x.id===id),si=ts.indexOf(t);
     if(b.dataset.tg){await DB.set('tests',id,{open:!t.open},true);tTests()}
     if(b.dataset.rs)testResults(t,subs[si]);
     if(b.dataset.dl){if(arm!==id){arm=id;b.textContent='Bấm lần nữa để xóa';return}for(const s of subs[si])await DB.del('submissions',s.id);await DB.del('tests',id);toast('Đã xóa bài kiểm tra');tTests()}};
 }
-function newTestForm(){
-  $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:30px">Tạo bài kiểm tra</h2><form id="ntF">
-   <label class="f" for="ntT">Tên bài</label><input id="ntT" value="Kiểm tra 15 phút – Biện pháp tu từ" required>
-   <div class="row2"><div><label class="f" for="ntN">Số câu</label><input id="ntN" type="number" min="3" max="56" value="10"></div><div><label class="f" for="ntM">Thời gian (phút)</label><input id="ntM" type="number" min="1" max="120" value="15"></div></div>
+/* Đề tương đương: mỗi câu đổi sang câu khác cùng chủ đề, cùng dạng */
+function parallelQ(qids){const used=new Set(qids),out=[];let rep=0;
+  for(const id of qids){const q=QBY[id];const pool=k=>shuffle(QS.filter(x=>x.topic===q?.topic&&x.kind!=='open'&&(!k||x.kind===q.kind)&&!used.has(x.id)));
+    const c=q&&(pool(1)[0]||pool(0)[0]);if(c){used.add(c.id);out.push(c.id);rep++}else out.push(id)}
+  return{qids:out,rep}}
+function newTestForm(o={}){
+  const kind=o.kind||'',from=o.from,par=from?parallelQ(from.qids):null;
+  const dTitle=kind==='pre'?'Bài khảo sát đầu vào':kind==='post'?'Bài khảo sát cuối kỳ':'Kiểm tra 15 phút – Biện pháp tu từ';
+  const clsBox=TC.length>1?`<label class="f">Giao cho lớp ${kind?'<small class="muted">(chọn thêm lớp đối chứng nếu có)</small>':''}</label><div class="uchk ucls">${TC.map(c=>`<label><input type="checkbox" value="${c.id}" ${c.id===CUR.id?'checked':''}>Lớp ${esc(c.name)}</label>`).join('')}</div>`:'';
+  $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:30px">${kind==='pre'?'Tạo đề đầu vào':kind==='post'?'Tạo đề cuối kỳ':'Tạo bài kiểm tra'}</h2>
+   ${kind==='pre'?'<p class="muted">Cho học sinh làm trước khi dùng web thường xuyên. Cuối kỳ hệ thống tạo đề tương đương để so sánh.</p>':''}<form id="ntF">
+   <label class="f" for="ntT">Tên bài</label><input id="ntT" value="${dTitle}" required>
+   ${from?`<div class="note2">Đề tương đương với “${esc(from.title)}”: ${from.qids.length} câu, cùng chủ đề và cùng dạng câu. Đã đổi được ${par.rep}/${from.qids.length} câu sang câu khác.</div>
+     <label class="chk"><input type="checkbox" id="ntSame"> Dùng lại nguyên câu hỏi của đề đầu vào</label>
+     <div class="row2"><div><label class="f" for="ntM">Thời gian (phút)</label><input id="ntM" type="number" min="1" max="120" value="${from.minutes}"></div><div></div></div>${clsBox}`:`
+   <div class="row2"><div><label class="f" for="ntN">Số câu</label><input id="ntN" type="number" min="3" max="80" value="${kind?20:10}"></div><div><label class="f" for="ntM">Thời gian (phút)</label><input id="ntM" type="number" min="1" max="120" value="${kind?30:15}"></div></div>${clsBox}
    <label class="f">Lấy câu hỏi từ các chủ đề <button type="button" class="btn ghost sm" id="ntAll" style="margin-left:6px">Chọn tất cả</button></label>
-   <div class="uchk">${Object.keys(TOP).filter(t=>AI[t]).map(t=>`<label><input type="checkbox" value="${t}" ${TOP[t].isl==='D1'?'checked':''}>${esc((IBY[TOP[t].isl].bonus?(IBY[TOP[t].isl].short||'TT'):'Đ'+IBY[TOP[t].isl].n)+' · '+TOP[t].name)}</label>`).join('')}</div>
-   <p class="muted" id="ntInfo"></p><div class="err" id="ntErr"></div><button class="btn">Giao bài cho lớp ${esc(CUR.name)}</button></form>`;
+   <div class="uchk utop">${Object.keys(TOP).filter(t=>AI[t]).map(t=>`<label><input type="checkbox" value="${t}" ${kind||TOP[t].isl==='D1'?'checked':''}>${esc((IBY[TOP[t].isl].bonus?(IBY[TOP[t].isl].short||'TT'):'Đ'+IBY[TOP[t].isl].n)+' · '+TOP[t].name)}</label>`).join('')}</div>
+</div>`}
+   <p class="muted" id="ntInfo"></p><div class="err" id="ntErr"></div><button class="btn">Giao bài</button></form>`;
   $('drw').classList.add('on');
-  const sel=()=>[...document.querySelectorAll('.uchk input:checked')].map(i=>i.value),pool=()=>QS.filter(q=>q.kind!=='open'&&sel().includes(q.topic));
-  const info=()=>$('ntInfo').textContent=`Ngân hàng có ${pool().length} câu thuộc các chủ đề đã chọn. Hệ thống chọn ngẫu nhiên, mỗi học sinh được đảo thứ tự câu.`;info();
-  document.querySelector('.uchk').onchange=info;$('ntAll').onclick=()=>{document.querySelectorAll('.uchk input').forEach(i=>i.checked=true);info()};
-  $('ntF').onsubmit=async e=>{e.preventDefault();const n=+$('ntN').value,m=+$('ntM').value,pl=pool();
-    if(!pl.length)return $('ntErr').textContent='Hãy chọn ít nhất một chủ đề.';if(n<3||n>pl.length)return $('ntErr').textContent=`Số câu phải từ 3 đến ${pl.length}.`;if(m<1)return $('ntErr').textContent='Thời gian chưa hợp lệ.';
-    const per={};for(const q of shuffle(pl))(per[q.topic]??=[]).push(q.id);const qids=[];while(qids.length<n)for(const u of Object.keys(per))if(per[u].length&&qids.length<n)qids.push(per[u].shift());
-    await DB.add('tests',{classId:CUR.id,teacherUid:ME.uid,title:$('ntT').value.trim()||'Bài kiểm tra',qids,minutes:m,open:true,createdAt:Date.now()});
-    $('drw').classList.remove('on');toast('Đã giao bài kiểm tra');tTests()};
+  const cls=()=>TC.length>1?[...document.querySelectorAll('.ucls input:checked')].map(i=>i.value):[CUR.id];
+  const sel=()=>[...document.querySelectorAll('.utop input:checked')].map(i=>i.value),pool=()=>QS.filter(q=>q.kind!=='open'&&sel().includes(q.topic));
+  if(!from){const info=()=>$('ntInfo').textContent=`Ngân hàng có ${pool().length} câu thuộc các chủ đề đã chọn. Hệ thống chia đều theo chủ đề, mỗi học sinh được đảo thứ tự câu.`;info();
+    document.querySelector('.utop').onchange=info;$('ntAll').onclick=()=>{document.querySelectorAll('.utop input').forEach(i=>i.checked=true);info()}}
+  $('ntF').onsubmit=async e=>{e.preventDefault();const m=+$('ntM').value,cl=cls();let qids;
+    if(!cl.length)return $('ntErr').textContent='Hãy chọn ít nhất một lớp.';if(m<1)return $('ntErr').textContent='Thời gian chưa hợp lệ.';
+    if(from)qids=$('ntSame').checked?from.qids.slice():par.qids;
+    else{const n=+$('ntN').value,pl=pool();
+      if(!pl.length)return $('ntErr').textContent='Hãy chọn ít nhất một chủ đề.';if(n<3||n>pl.length)return $('ntErr').textContent=`Số câu phải từ 3 đến ${pl.length}.`;
+      const per={};for(const q of shuffle(pl))(per[q.topic]??=[]).push(q.id);qids=[];while(qids.length<n)for(const u of Object.keys(per))if(per[u].length&&qids.length<n)qids.push(per[u].shift())}
+    const grp=rid(8),doc={teacherUid:ME.uid,title:$('ntT').value.trim()||'Bài kiểm tra',qids,minutes:m,open:true,createdAt:Date.now(),grp};if(kind)doc.kind=kind;if(from)doc.from=from.grp||from.id;
+    for(const c of cl)await DB.add('tests',{...doc,classId:c});
+    $('drw').classList.remove('on');toast(cl.length>1?`Đã giao bài cho ${cl.length} lớp`:'Đã giao bài kiểm tra');(o.back||tTests)()};
 }
 async function testResults(t,subs){
   const cls=await DB.query('progress',[['classId','==',t.classId]]),by=Object.fromEntries(subs.map(s=>[s.uid,s]));
@@ -1327,6 +1438,136 @@ function weekReport(){
   const txt=lines.join('\n');
   $('drwP').innerHTML=`<button class="xb" data-close aria-label="Đóng"><svg class="i"><use href="#x"/></svg></button><h2 style="font-size:30px">Báo cáo tuần</h2><p class="muted">Sao chép rồi dán vào nhóm Zalo phụ huynh lớp.</p><textarea id="wkT" style="min-height:320px;font-size:14px">${esc(txt)}</textarea><button class="btn" id="wkC" style="margin-top:10px">Sao chép</button>`;
   $('drw').classList.add('on');$('wkC').onclick=()=>navigator.clipboard.writeText($('wkT').value).then(()=>toast('Đã sao chép, dán vào Zalo được ngay'),()=>{$('wkT').select();toast('Trình duyệt chặn sao chép, hãy bấm Ctrl+C')});
+}
+
+/* ===== Số liệu sáng kiến: trước – sau tác động, lớp đối chứng, khảo sát, hoạt động theo tuần ===== */
+const fx=(v,d=2)=>isFinite(v)?v.toFixed(d).replace('.',','):'–';
+const fp=p=>!isFinite(p)?'–':p<.001?'< 0,001':fx(p,3);
+const pc=(a,b)=>b?fx(a/b*100,1)+'%':'–';
+const wkLbl=k=>{const d=new Date(k+'T00:00:00'),e=new Date(d);e.setDate(e.getDate()+6);const f=x=>String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0');return f(d)+'–'+f(e)};
+let TBLS={};
+function dtbl(id,title,head,rows,note='',left=1){TBLS[id]={title,head,rows};
+  return`<section class="dsec"><div class="dhd"><h3>${esc(title)}</h3><button class="btn ghost sm" data-cp="${id}">Sao chép bảng</button></div>
+   <div class="scroll"><table class="t dt"><thead><tr>${head.map((h,i)=>`<th${i>=left?' class="n"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i>=left?' class="n"':''}>${esc(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${note?`<p class="dnote">${note}</p>`:''}</section>`}
+function copyTbl(id){const t=TBLS[id];if(!t)return;
+  const html=`<table border="1" style="border-collapse:collapse"><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(String(c))}</td>`).join('')}</tr>`).join('')}</table>`,
+    tsv=[t.head,...t.rows].map(r=>r.join('\t')).join('\n');
+  const ok=()=>toast('Đã sao chép, dán vào Word hoặc Excel thành bảng'),bad=()=>toast('Trình duyệt chặn sao chép');
+  try{navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([tsv],{type:'text/plain'})})]).then(ok,()=>navigator.clipboard.writeText(tsv).then(ok,bad))}
+  catch(e){navigator.clipboard.writeText(tsv).then(ok,bad)}}
+function gradeDist(sc){const g=[0,0,0,0];sc.forEach(x=>g[xepLoai(x)]++);return g}
+/* biểu đồ cột nhóm: xếp loại (%) */
+function gradeChart(series){const W=560,H=210,L=36,B=34,gw=(W-L)/4,bw=Math.min(34,(gw-20)/series.length);
+  const col=['#1cb0f6','#58cc02','#ff9600','#ce82ff'];
+  let svg=`<svg viewBox="0 0 ${W} ${H}" class="dchart" role="img" aria-label="Biểu đồ xếp loại">`;
+  for(let y=0;y<=100;y+=25){const yy=H-B-(H-B-14)*y/100;svg+=`<line x1="${L}" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".65">${y}%</text>`}
+  GRADES.forEach((g,i)=>{const x0=L+gw*i+(gw-bw*series.length)/2;series.forEach((s,j)=>{const v=s.n?s.g[i]/s.n*100:0,h=(H-B-14)*v/100;
+    svg+=`<rect x="${x0+j*bw}" y="${H-B-h}" width="${bw-3}" height="${h}" rx="3" fill="${col[j]}"><title>${esc(s.name)}: ${fx(v,1)}%</title></rect>`+(v?`<text x="${x0+j*bw+(bw-3)/2}" y="${H-B-h-4}" text-anchor="middle" font-size="10" fill="currentColor">${Math.round(v)}</text>`:'')});
+    svg+=`<text x="${L+gw*i+gw/2}" y="${H-B+16}" text-anchor="middle" font-size="12" fill="currentColor">${g.split(' (')[0]}</text>`});
+  return svg+`</svg><div class="dleg">${series.map((s,j)=>`<span><i style="background:${col[j]}"></i>${esc(s.name)}</span>`).join('')}</div>`}
+/* biểu đồ theo tuần: cột = lượt bài, đường = tỉ lệ đúng */
+function weekChart(ws){if(!ws.length)return'';const W=560,H=200,L=34,R=40,B=30,mx=Math.max(1,...ws.map(w=>w.n)),bw=(W-L-R)/ws.length;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" class="dchart" role="img" aria-label="Biểu đồ hoạt động theo tuần">`,pts=[];
+  ws.forEach((w,i)=>{const h=(H-B-14)*w.n/mx,x=L+i*bw;svg+=`<rect x="${x+bw*.15}" y="${H-B-h}" width="${bw*.7}" height="${h}" rx="3" fill="#9be7ff"><title>${wkLbl(w.k)}: ${w.n} lượt</title></rect>`;
+    if(isFinite(w.acc))pts.push([x+bw/2,H-B-(H-B-14)*w.acc/100]);if(ws.length<=12||i%2===0)svg+=`<text x="${x+bw/2}" y="${H-B+14}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".65">${wkLbl(w.k).split('–')[0]}</text>`});
+  if(pts.length)svg+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#58a700" stroke-width="2.5"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#58a700"/>`).join('');
+  svg+=`<text x="${L-6}" y="18" text-anchor="end" font-size="11" fill="currentColor" opacity=".65">${mx}</text><text x="${W-R+6}" y="18" font-size="11" fill="#58a700">100%</text><text x="${W-R+6}" y="${H-B}" font-size="11" fill="#58a700">0%</text>`;
+  return svg+`</svg><div class="dleg"><span><i style="background:#9be7ff"></i>Lượt bài học</span><span><i style="background:#58a700"></i>Tỉ lệ đúng lần đầu</span></div>`}
+
+async function tData(){
+  tTop('Số liệu sáng kiến');TBLS={};
+  if(!CUR){$('view').innerHTML=`<div class="view"><p>Hãy tạo lớp trước.</p></div>`;return}
+  $('view').innerHTML=`<div class="view"><p class="muted">Đang tổng hợp số liệu…</p></div>`;
+  const dcKey='tv7dc_'+CUR.id;let dcId='';try{dcId=localStorage.getItem(dcKey)||''}catch(e){}
+  const dc=TC.find(c=>c.id===dcId&&c.id!==CUR.id);
+  const latest=(ts,f)=>ts.filter(f).sort((a,b)=>b.createdAt-a.createdAt)[0];
+  const subsOf=async t=>t?(await DB.query('submissions',[['testId','==',t.id]])).filter(s=>s.submitted):[];
+  const [ts,rows,dts]=await Promise.all([DB.query('tests',[['classId','==',CUR.id]]),DB.query('progress',[['classId','==',CUR.id]]),dc?DB.query('tests',[['classId','==',dc.id]]):[]]);
+  const pre=latest(ts,t=>t.kind==='pre'),post=latest(ts,t=>t.kind==='post'),sv1=latest(ts,t=>t.kind==='survey'&&t.round===1),sv2=latest(ts,t=>t.kind==='survey'&&t.round===2);
+  const dPre=latest(dts,t=>t.kind==='pre'),dPost=latest(dts,t=>t.kind==='post');
+  const [sPre,sPost,sS1,sS2,dsPre,dsPost]=await Promise.all([pre,post,sv1,sv2,dPre,dPost].map(subsOf));
+  rows.forEach(wkSeed);const N=rows.length;
+
+  /* --- các bước --- */
+  const st=(t,subs,unit)=>t?`<span class="pill ${t.open?'ok':''}">${t.open?'Đang mở':'Đã đóng'}</span> <span class="pill">${subs.length}/${N} ${unit}</span>`:'<span class="pill">Chưa giao</span>';
+  const tgl=t=>t?`<button class="btn ghost sm" data-tg="${t.id}">${t.open?'Đóng':'Mở lại'}</button>`:'';
+  const wks=new Set();rows.forEach(p=>Object.keys(p.wk||{}).forEach(k=>wks.add(k)));
+  const steps=[
+    ['Đề đầu vào',st(pre,sPre,'em đã làm'),pre?tgl(pre):`<button class="btn sm" data-act="pre">Tạo đề đầu vào</button>`,'Làm trước khi học trên web.'],
+    ['Phiếu khảo sát lần 1',st(sv1,sS1,'phiếu'),sv1?tgl(sv1):`<button class="btn sm" data-act="sv1">Giao phiếu lần 1</button>`,'Hứng thú, thói quen tự học trước tác động.'],
+    ['Học trên web',`<span class="pill ${wks.size?'ok':''}">${wks.size} tuần có số liệu</span>`,'','Hệ thống tự ghi lượt học, thời gian, tỉ lệ đúng mỗi tuần.'],
+    ['Đề cuối kỳ',st(post,sPost,'em đã làm'),post?tgl(post):pre?`<button class="btn sm" data-act="post">Tạo đề tương đương</button>`:'<span class="muted" style="font-size:13px">Cần đề đầu vào trước</span>','Cùng chủ đề, cùng dạng câu với đề đầu vào.'],
+    ['Phiếu khảo sát lần 2',st(sv2,sS2,'phiếu'),sv2?tgl(sv2):`<button class="btn sm" data-act="sv2">Giao phiếu lần 2</button>`,'Hỏi lại như lần 1, thêm câu về web.']];
+  let h=`<div class="view dview"><div class="dtop"><div><h2>Số liệu sáng kiến · Lớp ${esc(CUR.name)}</h2><p class="muted">Lớp thực nghiệm: ${esc(CUR.name)} (${N} học sinh). Bảng nào cũng sao chép được để dán vào Word hoặc Excel.</p></div>
+    ${TC.length>1?`<label class="dcsel">Lớp đối chứng <select id="dcSel"><option value="">Không có</option>${TC.filter(c=>c.id!==CUR.id).map(c=>`<option value="${c.id}" ${dc&&dc.id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`:''}
+    <button class="btn ghost sm" id="dCsv">Tải tất cả (.csv)</button></div>
+   <ol class="dsteps">${steps.map((x,i)=>`<li><b class="dno">${i+1}</b><div class="grow"><h4>${x[0]}</h4><p class="muted">${x[3]}</p><div>${x[1]}</div></div><div class="dact">${x[2]}</div></li>`).join('')}</ol>`;
+
+  /* --- Bảng 1–3: đầu vào / cuối kỳ --- */
+  const byU=a=>Object.fromEntries(a.map(s=>[s.uid,s]));
+  if(sPre.length||sPost.length){
+    const mPre=byU(sPre),mPost=byU(sPost),both=rows.filter(p=>mPre[p.uid]&&mPost[p.uid]);
+    const useBoth=both.length>=2,x=useBoth?both.map(p=>mPre[p.uid].score):sPre.map(s=>s.score),y=useBoth?both.map(p=>mPost[p.uid].score):sPost.map(s=>s.score);
+    const gx=gradeDist(x),gy=gradeDist(y);
+    const r1=[['Số học sinh',x.length,y.length],['Điểm trung bình',fx(mean(x)),fx(mean(y))],['Độ lệch chuẩn',fx(sdev(x)),fx(sdev(y))],
+      ...GRADES.map((g,i)=>[g,`${gx[i]} (${pc(gx[i],x.length)})`,`${gy[i]} (${pc(gy[i],y.length)})`])];
+    let note='';
+    if(useBoth&&sPost.length){const p=tPaired(x,y),smd=(mean(y)-mean(x))/sdev(x);
+      r1.push(['Chênh lệch điểm TB','',(mean(y)-mean(x)>=0?'+':'')+fx(mean(y)-mean(x))],['p (T-test phụ thuộc)','',fp(p)],['SMD (mức độ ảnh hưởng)','',fx(smd)+(isFinite(smd)?' – '+smdLabel(smd):'')]);
+      note=`Tính trên ${both.length} học sinh làm cả hai bài. ${isFinite(p)?(p<.05?`p = ${fp(p)} < 0,05: chênh lệch điểm trước và sau tác động có ý nghĩa, không phải do ngẫu nhiên.`:`p = ${fp(p)} ≥ 0,05: chênh lệch chưa có ý nghĩa thống kê.`):''} ${isFinite(smd)?`SMD = ${fx(smd)}: mức độ ảnh hưởng ${smdLabel(smd)} (thang Cohen: 0,2 nhỏ · 0,5 trung bình · 0,8 lớn · trên 1,0 rất lớn).`:''}`}
+    else note=sPost.length?'Chưa đủ học sinh làm cả hai bài để so sánh từng cặp.':'Chưa có kết quả đề cuối kỳ. Bảng sẽ tự cập nhật khi học sinh nộp bài.';
+    h+=dtbl('b1',`Bảng 1. Kết quả trước và sau tác động – lớp ${CUR.name}`,['Chỉ số','Đầu vào','Cuối kỳ'],r1,note);
+    h+=`<section class="dsec"><h3>Biểu đồ 1. Xếp loại trước và sau tác động (%)</h3>${gradeChart([{name:'Đầu vào',g:gx,n:x.length},...(y.length?[{name:'Cuối kỳ',g:gy,n:y.length}]:[])])}</section>`;
+    /* lớp đối chứng */
+    if(dc&&(dsPre.length||dsPost.length)){
+      const a1=sPre.map(s=>s.score),b1=dsPre.map(s=>s.score),a2=sPost.map(s=>s.score),b2=dsPost.map(s=>s.score),pP=tWelch(a1,b1),pQ=tWelch(a2,b2),smd2=(mean(a2)-mean(b2))/sdev(b2);
+      const r=[['Số học sinh',a1.length,b1.length,a2.length,b2.length],['Điểm trung bình',fx(mean(a1)),fx(mean(b1)),fx(mean(a2)),fx(mean(b2))],['Độ lệch chuẩn',fx(sdev(a1)),fx(sdev(b1)),fx(sdev(a2)),fx(sdev(b2))],
+        ...GRADES.map((g,i)=>{const d=[a1,b1,a2,b2].map(gradeDist);return[g,...d.map((dd,j)=>`${dd[i]} (${pc(dd[i],[a1,b1,a2,b2][j].length)})`)]}),
+        ['p (T-test độc lập)',fp(pP),'',fp(pQ),''],['SMD','','',fx(smd2)+(isFinite(smd2)?' – '+smdLabel(smd2):''),'']];
+      h+=dtbl('b1b',`Bảng 2. So sánh lớp thực nghiệm (${CUR.name}) và lớp đối chứng (${dc.name})`,['Chỉ số','TN đầu vào','ĐC đầu vào','TN cuối kỳ','ĐC cuối kỳ'],r,
+        `${isFinite(pP)?(pP>.05?`Đầu vào: p = ${fp(pP)} > 0,05, hai lớp tương đương trước tác động.`:`Đầu vào: p = ${fp(pP)} ≤ 0,05, hai lớp chưa tương đương trước tác động; nên nêu rõ khi phân tích.`):''} ${isFinite(pQ)?(pQ<.05?`Cuối kỳ: p = ${fp(pQ)} < 0,05, chênh lệch giữa hai lớp có ý nghĩa.`:`Cuối kỳ: p = ${fp(pQ)} ≥ 0,05, chênh lệch giữa hai lớp chưa có ý nghĩa thống kê.`):''}`);
+      h+=`<section class="dsec"><h3>Biểu đồ 2. Xếp loại cuối kỳ: thực nghiệm và đối chứng (%)</h3>${gradeChart([{name:'TN cuối kỳ',g:gradeDist(a2),n:a2.length},{name:'ĐC cuối kỳ',g:gradeDist(b2),n:b2.length}])}</section>`}
+    else if(dc)h+=`<p class="dnote">Lớp đối chứng ${esc(dc.name)} chưa có bài đầu vào hoặc cuối kỳ. Khi tạo đề, đánh dấu thêm lớp ${esc(dc.name)} để giao cùng đề.</p>`;
+    /* điểm từng em */
+    const rs=rows.filter(p=>mPre[p.uid]||mPost[p.uid]).sort((a,b)=>a.name.localeCompare(b.name,'vi')).map((p,i)=>{const a=mPre[p.uid]?.score,b=mPost[p.uid]?.score;return[i+1,p.name,a??'–',b??'–',a!=null&&b!=null?(b-a>=0?'+':'')+fx(b-a,1):'–']});
+    h+=dtbl('b2',`Bảng ${dc?3:2}. Điểm từng học sinh – lớp ${CUR.name}`,['STT','Họ và tên','Đầu vào','Cuối kỳ','Tăng/giảm'],rs,'',2);
+    /* tỉ lệ đúng theo chủ đề */
+    const tp={};const add=(subs,t,j)=>{if(!t)return;for(const s of subs)for(const id of t.qids){const q=QBY[id];if(!q)continue;const o=tp[q.topic]??=[0,0,0,0];o[j*2]++;if(s.answers?.[id])o[j*2+1]++}};
+    add(sPre,pre,0);add(sPost,post,1);
+    const rt=Object.keys(tp).filter(k=>TOP[k]).map(k=>{const o=tp[k];return[TOP[k].name,pc(o[1],o[0]),pc(o[3],o[2]),o[0]&&o[2]?((o[3]/o[2]-o[1]/o[0])*100>=0?'+':'')+fx((o[3]/o[2]-o[1]/o[0])*100,1):'–']});
+    if(rt.length)h+=dtbl('b3',`Bảng ${dc?4:3}. Tỉ lệ trả lời đúng theo chủ đề`,['Chủ đề','Đầu vào','Cuối kỳ','Thay đổi (điểm %)'],rt,'Tính trên tất cả câu trả lời của các bài đã nộp.')}
+  else h+=`<div class="empty">${guideImg('think','guide','tung')}Chưa có kết quả đầu vào. Bấm “Tạo đề đầu vào” ở bước 1 để bắt đầu.</div>`;
+
+  /* --- khảo sát --- */
+  if(sS1.length||sS2.length){
+    const agg=(subs,id)=>{const v=subs.map(s=>s.answers?.[id]).filter(x=>typeof x==='number');return[v.length?fx(mean(v)):'–',v.length?pc(v.filter(x=>x>=4).length,v.length):'–']};
+    const rk=SURVEY.filter(x=>!x.open).map((x,i)=>[`${i+1}. ${x.t}`,...(x.post?['–','–']:agg(sS1,x.id)),...agg(sS2,x.id)]);
+    h+=dtbl('b4','Bảng khảo sát học sinh (thang 5 mức)',['Nội dung','Lần 1: TB','Lần 1: % đồng ý','Lần 2: TB','Lần 2: % đồng ý'],rk,`Lần 1: ${sS1.length} phiếu. Lần 2: ${sS2.length} phiếu. “% đồng ý” là tỉ lệ chọn mức 4 hoặc 5. Phiếu không ghi tên khi tổng hợp.`);
+    const op=SURVEY.filter(x=>x.open).map(x=>[x.t,sS2.map(s=>s.answers?.[x.id]).filter(Boolean)]).filter(x=>x[1].length);
+    if(op.length)h+=`<section class="dsec"><h3>Ý kiến của học sinh (lần 2)</h3>${op.map(([q,a])=>`<h4 class="dq">${esc(q)}</h4><ul class="dop">${a.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`).join('')}</section>`}
+
+  /* --- theo tuần --- */
+  const W={};for(const p of rows)for(const[k,w]of Object.entries(p.wk||{})){const o=W[k]??={k,hs:0,n:0,g:0,sec:0,a:0,c:0,acs:0,nl:0};if(w.n||w.g)o.hs++;o.n+=w.n||0;o.g+=w.g||0;o.sec+=w.sec||0;o.a+=w.a||0;o.c+=w.c||0;if(!w.a){o.acs+=w.acs||0;o.nl+=w.n||0}}
+  const ws=Object.values(W).sort((a,b)=>a.k<b.k?-1:1).slice(-26);ws.forEach(w=>w.acc=w.a?(w.c/w.a*100):w.nl?w.acs/w.nl:NaN);
+  if(ws.length){h+=`<section class="dsec"><h3>Biểu đồ. Hoạt động học trên web theo tuần</h3>${weekChart(ws)}</section>`;
+    h+=dtbl('b5','Bảng hoạt động học trên web theo tuần',['Tuần','Số HS học','Lượt bài học','Lượt trò chơi','Tổng phút','Phút TB / HS học','Tỉ lệ đúng lần đầu'],
+      ws.map(w=>[wkLbl(w.k),`${w.hs}/${N}`,w.n,w.g,Math.round(w.sec/60),w.hs?fx(w.sec/60/w.hs,1):'–',isFinite(w.acc)?fx(w.acc,1)+'%':'–']),'Tuần tính từ thứ Hai. Số liệu trước khi cập nhật tính năng này được dựng lại từ 60 lượt học gần nhất của mỗi em, nên các tuần đầu có thể thiếu.')}
+  $('view').innerHTML=h+'</div>';
+
+  /* --- thao tác --- */
+  const v=$('view');
+  if($('dcSel'))$('dcSel').onchange=e=>{try{localStorage.setItem(dcKey,e.target.value)}catch(er){}tData()};
+  $('dCsv').onclick=()=>{const all=Object.values(TBLS).map(t=>[[t.title],t.head,...t.rows,[]]).flat(),csv=all.map(r=>r.map(x=>`"${String(x).replaceAll('"','""')}"`).join(',')).join('\n');
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=`So lieu sang kien - Lop ${CUR.name.replace(/[^\p{L}\p{N} _-]/gu,'')}.csv`;a.click()}catch(e){toast('Không tải được, hãy dùng nút Sao chép bảng')}};
+  v.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.cp)return copyTbl(b.dataset.cp);
+    if(b.dataset.tg){const t=[pre,post,sv1,sv2].find(x=>x&&x.id===b.dataset.tg);await DB.set('tests',t.id,{open:!t.open},true);return tData()}
+    const a=b.dataset.act;if(!a)return;
+    if(a==='pre')return newTestForm({kind:'pre',back:tData});
+    if(a==='post')return newTestForm({kind:'post',from:pre,back:tData});
+    if(a==='sv1'||a==='sv2'){const round=a==='sv1'?1:2;b.disabled=true;
+      await DB.add('tests',{classId:CUR.id,teacherUid:ME.uid,title:`Phiếu khảo sát lần ${round}`,kind:'survey',round,qids:[],minutes:0,open:true,createdAt:Date.now()});
+      toast(`Đã giao phiếu khảo sát lần ${round}`);tData()}};
 }
 /* ---------- ĐĂNG NHẬP / ĐĂNG KÝ ---------- */
 let REG=false,ROLE='student',BUSY=false,REG_AVA=null;
