@@ -79,7 +79,8 @@ svg.i{width:22px;height:22px;flex:none}
     <h2 id="aTitle">Đăng nhập</h2><div class="muted" id="aSub">Chào mừng em quay lại!</div>
     <div class="seg" id="roleSeg"><button type="button" data-r="student" class="on">Học sinh</button><button type="button" data-r="teacher">Giáo viên</button></div>
     <div id="regOnly" class="hide"><label class="f" for="aName">Họ và tên</label><input id="aName" autocomplete="name">
-      <label class="f" for="aCode" id="aCodeL">Mã lớp (giáo viên cung cấp)</label><input id="aCode" autocomplete="off" style="text-transform:uppercase"></div>
+      <label class="f" for="aCode" id="aCodeL">Mã lớp (giáo viên cung cấp)</label><input id="aCode" autocomplete="off" style="text-transform:uppercase">
+      <div class="f" id="aAvaL">Chọn ảnh đại diện <small class="muted">(đổi lại được trong Hồ sơ)</small></div><div class="regava" id="aAva"></div></div>
     <label class="f" for="aUser">Tên đăng nhập</label><input id="aUser" autocomplete="username" autocapitalize="none" placeholder="vd: an.nguyen">
     <label class="f" for="aPass">Mật khẩu</label><input id="aPass" type="password" autocomplete="current-password" placeholder="Ít nhất 6 ký tự">
     <div class="err" id="aErr" role="alert"></div>
@@ -143,7 +144,7 @@ svg.i{width:22px;height:22px;flex:none}
 .timer{font-weight:800;font-family:"Baloo 2";font-size:20px;min-width:64px;text-align:right}.timer.low{color:var(--bad)}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.shake{animation:shake .25s 2}
 </style>
-<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="lhead"><button class="xb" id="lClose" aria-label="Thoát"><svg class="i"><use href="#x"/></svg></button><div class="prog"><i id="lp" style="width:0"></i></div><div class="stat" id="lHearts"><img class="ico" src="assets/ui/heart.png" alt=""><span id="lh">5</span></div><div class="timer hide" id="lTimer"></div><button class="autosay" id="lAuto" type="button" title="Tự đọc câu hỏi" aria-pressed="false"><img src="assets/icons/speaking.png" alt=""><span>Tự đọc</span></button><button class="xb bgmB" id="lBgm" type="button" title="Bật/tắt nhạc nền" aria-label="Nhạc nền"><img class="ico" src="assets/icons/music.png" alt=""></button></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="lhead"><button class="xb" id="lClose" aria-label="Thoát"><svg class="i"><use href="#x"/></svg></button><span id="lAva" class="lava"></span><div class="prog"><i id="lp" style="width:0"></i></div><div class="stat" id="lHearts"><img class="ico" src="assets/ui/heart.png" alt=""><span id="lh">5</span></div><div class="timer hide" id="lTimer"></div><button class="autosay" id="lAuto" type="button" title="Tự đọc câu hỏi" aria-pressed="false"><img src="assets/icons/speaking.png" alt=""><span>Tự đọc</span></button><button class="xb bgmB" id="lBgm" type="button" title="Bật/tắt nhạc nền" aria-label="Nhạc nền"><img class="ico" src="assets/icons/music.png" alt=""></button></div>
 <div class="lbody" id="lb"></div><div class="lfoot" id="lf"></div></div>
 
 <style>
@@ -385,6 +386,41 @@ img{max-width:100%}
 .avag button{border:3px solid transparent;border-radius:50%;padding:0;background:none;cursor:pointer;aspect-ratio:1}
 .avag button img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 8%;background:radial-gradient(circle at 50% 35%,#fff,#d9eef3)}
 .avag button.on{border-color:var(--acc,#0f9e99);box-shadow:0 0 0 3px rgb(15 158 153/.25)}
+
+/* v7: linh vật bật lên + ảnh học sinh */
+#masc{position:fixed;left:max(14px,2vw);bottom:16px;z-index:70;display:flex;align-items:flex-end;gap:4px;pointer-events:none;opacity:0;transform:translateY(130%)}
+#masc.on{pointer-events:auto;cursor:pointer;animation:mUp .6s cubic-bezier(.3,1.5,.5,1) forwards}
+#masc.out{animation:mDown .35s ease-in forwards}
+#masc img{width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 6px 10px rgb(0 0 0/.2));animation:mWig 1.6s .6s ease-in-out infinite;transform-origin:50% 100%}
+#masc .mbub{position:relative;max-width:min(270px,60vw);background:#fff;color:#1f2937;border:3px solid #ffc800;border-radius:18px;padding:9px 14px 10px;font-weight:700;font-size:15px;line-height:1.4;margin:0 0 78px -6px;box-shadow:0 8px 20px rgb(0 0 0/.16);animation:mPop .4s .25s both}
+#masc .mbub b{display:block;font-family:"Baloo 2";font-size:13px;color:#e08a00;line-height:1.1;margin-bottom:2px}
+#masc .mbub::before{content:"";position:absolute;left:-13px;bottom:18px;border:11px solid transparent;border-right-color:#ffc800;border-left:0}
+#masc .mbub::after{content:"";position:absolute;left:-8px;bottom:20px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+@keyframes mUp{0%{opacity:0;transform:translateY(130%)}100%{opacity:1;transform:none}}
+@keyframes mDown{to{opacity:0;transform:translateY(130%)}}
+@keyframes mPop{0%{opacity:0;transform:scale(.6) translateX(-12px)}100%{opacity:1;transform:none}}
+@keyframes mWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@media(max-width:900px){#masc:not(.inl){bottom:78px}}@media(min-width:901px){#masc:not(.inl){left:256px}}
+@media(max-width:600px){#masc img{width:92px;height:92px}#masc .mbub{font-size:14px;margin-bottom:54px}}
+@media (prefers-reduced-motion:reduce){#masc.on{animation:none;opacity:1;transform:none}#masc img,#masc .mbub{animation:none}}
+.lava img{width:38px;height:38px;border:2px solid var(--line)}
+.chat img.qava{width:84px;height:84px;border:3px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.15);flex:none}
+.end img.endava{width:150px;height:150px;border:5px solid #fff;box-shadow:0 6px 18px rgb(0 0 0/.16);margin:0 auto 10px;animation:pop .5s both}
+.end img.endava.hop{animation:pop .5s both,bob 2.4s .5s ease-in-out infinite}
+.compa.meava3{border-radius:50%;padding:6px;background:rgb(255 255 255/.92)}
+.compa.meava3 .gbig{width:100%;height:auto;aspect-ratio:1;animation:bob 3s ease-in-out infinite}
+.compa.meava3 .gname{bottom:-22px;color:#fff}
+.boat .gfish{width:54px;height:54px;border:3px solid #fff;margin-bottom:-14px}
+.cauldron .gpot{width:84px;height:84px;border:4px solid #fff;box-shadow:0 3px 10px rgb(0 0 0/.15)}
+.gsel{display:inline-flex;align-items:center;gap:6px;margin-top:8px}.gsel .gmini{width:28px;height:28px;object-fit:contain}
+.avah{margin:12px 4px 2px;font-size:15px;color:var(--mute)}
+.avapick .avag{max-height:none;overflow:visible;margin:4px 0 6px}
+.regava{max-height:250px;overflow:auto;border:2px solid var(--line);border-radius:14px;padding:0 8px 6px;margin-bottom:4px}
+.regava .avag{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin:4px 0}
+div.f{font-weight:600;font-size:14px;margin:12px 0 5px}
+.tava{padding:0}.tava img{width:36px;height:36px;border:2px solid var(--line)}
+.nav .shl{display:none}
+@media(max-width:900px){.nav .lgl{display:none}.nav .shl{display:inline}}
 </style>
 <style>@media(min-width:901px){.top #logout2{display:none}}</style><script>
 (()=>{
@@ -462,11 +498,36 @@ const sOk=()=>snd('ok'),sBad=()=>snd('bad'),sWin=()=>snd('win',.5),sTap=()=>snd(
 /* nhân vật dẫn đường (Kenney Toon Characters, CC0) */
 const GUIDES={ngan:'Cô Ngân',khoa:'Thầy Khoa'};const GALIAS={mai:'ngan',tung:'khoa'};
 /* ảnh đại diện 3D: s01–s36 học sinh, t01–t26 thầy cô */
-const AVA={s:Array.from({length:36},(_,i)=>'s'+String(i+1).padStart(2,'0')),t:Array.from({length:26},(_,i)=>'t'+String(i+1).padStart(2,'0'))};
-function avaOf(o,role){const r=(role||o?.role)==='teacher'?'t':'s';if(o?.ava&&AVA[r].includes(o.ava))return o.ava;let h=7;for(const ch of String(o?.uid||o?.name||'x'))h=(h*31+ch.charCodeAt(0))>>>0;return AVA[r][h%AVA[r].length]}
+const _av=(p,a,b)=>Array.from({length:b-a+1},(_,i)=>p+String(a+i).padStart(2,'0'));
+/* nhóm ảnh: học sinh mặc đồng phục (nữ/nam) đứng trước, rồi tới "nghề mơ ước" */
+const AVG={s:[['Bạn nữ',['s21','s23','s25','s27','s29','s30','s32','s34','s35']],['Bạn nam',['s22','s24','s26','s28','s31','s33','s36']],['Nghề mơ ước',_av('s',1,20)]],
+  t:[['Thầy cô',_av('t',1,14)],['Thêm',_av('t',15,26)]]};
+const AVA={s:AVG.s.flatMap(g=>g[1]),t:AVG.t.flatMap(g=>g[1])};
+function avaOf(o,role){const r=(role||o?.role)==='teacher'?'t':'s';if(o?.ava&&AVA[r].includes(o.ava))return o.ava;let h=7;for(const ch of String(o?.uid||o?.name||'x'))h=(h*31+ch.charCodeAt(0))>>>0;const pool=r==='s'?AVA.s.slice(0,16):AVA.t.slice(0,14);return pool[h%pool.length]}
+/* lưới chọn ảnh theo nhóm, dùng chung cho đăng ký và hồ sơ */
+const avaGrid=(r,cur)=>AVG[r].map(([n,ks])=>`<h4 class="avah">${n}</h4><div class="avag">${ks.map(k=>`<button type="button" class="${k===cur?'on':''}" data-av="${k}" aria-label="${n} ${k}"><img src="assets/ava/${k}.png" alt="" loading="lazy"></button>`).join('')}</div>`).join('');
 const avaImg=(o,role,cls='ava')=>`<img class="${cls}" src="assets/ava/${avaOf(o,role)}.png" alt="" loading="lazy">`;
 const guideSrc=(pose,g)=>`assets/chars/${g||(typeof P!=='undefined'&&P&&P.guide)||'ngan'}_${pose}.png`;
 const guideImg=(pose,cls='guide',g)=>`<img class="${cls}" src="${guideSrc(pose,g)}" alt="" aria-hidden="true">`;
+/* Linh vật thông báo: thầy cô nhảy lên ở góc màn hình kèm bong bóng nói, vài giây rồi lặn xuống */
+const MASC={t:0,q:0};
+function mascot(msg,o={}){
+  let m=document.getElementById('masc');
+  if(!m){m=document.createElement('div');m.id='masc';m.setAttribute('role','status');m.setAttribute('aria-live','polite');m.title='Bấm để ẩn';document.body.appendChild(m);m.onclick=hideMascot}
+  const g=GALIAS[o.g]||o.g||(typeof P!=='undefined'&&P&&P.guide)||'ngan';
+  clearTimeout(MASC.t);clearTimeout(MASC.q);
+  const show=()=>{
+    m.className='';void m.offsetWidth;
+    m.innerHTML=`<img src="${guideSrc(o.pose||'talk',g)}" alt=""><div class="mbub"><b>${esc(GUIDES[g]||'')}</b>${esc(msg)}</div>`;
+    const ov=document.getElementById('ov'),lf=document.getElementById('lf');
+    const inl=!!(ov&&ov.classList.contains('on'));m.classList.toggle('inl',inl);m.style.bottom=inl&&lf?(lf.offsetHeight+8)+'px':'';
+    m.classList.add('on');
+    MASC.t=setTimeout(hideMascot,o.ms||Math.min(7000,Math.max(3400,msg.length*75)));
+    if(o.say&&typeof TTS!=='undefined'&&TTS.auto)say(msg);
+  };
+  o.delay?MASC.q=setTimeout(show,o.delay):show();
+}
+function hideMascot(){clearTimeout(MASC.t);clearTimeout(MASC.q);const m=document.getElementById('masc');if(m&&m.classList.contains('on')){m.classList.remove('on');m.classList.add('out')}}
 const ICO=(n,cls='ico')=>`<img class="${cls}" src="assets/${n}.png" alt="" aria-hidden="true">`;
 
 const ISL=D.islands,TOP=D.topics,AREAS=D.areas,QS=D.questions,CARDS=D.cards;
@@ -663,14 +724,16 @@ function runSession(o){
   SS={...o,queue:o.qs.slice(),total:o.qs.length,fin:0,wrong:new Set(),retried:new Set(),xp:0,t0:Date.now(),first:{},ans:{}};
   const test=o.mode==='test';
   $('lHearts').classList.toggle('hide',test);$('lTimer').classList.toggle('hide',!test);
-  $('ov').classList.add('on');document.body.style.overflow='hidden';BGM.scene('learn');
+  $('ov').classList.add('on');document.body.style.overflow='hidden';BGM.scene('learn');SS.streak=0;
+  if(typeof ME!=='undefined'&&ME)$('lAva').innerHTML=myAva('ava myava');
   clearInterval(SS.tick);
   if(test&&o.seconds){const end=Date.now()+o.seconds*1000;const up=()=>{const s=Math.round((end-Date.now())/1000);$('lTimer').textContent=mmss(Math.max(0,s));$('lTimer').classList.toggle('low',s<=60);if(s<=0){clearInterval(SS.tick);toast('Hết giờ! Bài đã được nộp.');finishSession()}};up();SS.tick=setInterval(up,1000)}
   nextQ();
+  if(!test&&ME&&ME.role!=='teacher'){const st=o.mode==='review'?'Ôn lại mấy câu từng sai nào. Lần này chắc chắn đúng!':['Cùng vượt ải nào! Sai thì làm lại được, đừng lo.','Đọc kỹ đề rồi chọn nhé. Cố lên!','Bí quá thì sau khi trả lời bấm "Tại sao?" để hiểu bài.'][Math.random()*3|0];mascot(st,{pose:'show',delay:500,ms:3600})}
 }
 function prog(){$('lp').style.width=(SS.fin/SS.total*100)+'%';if(SS.hearts)$('lh').textContent=SS.hearts()}
 function nextQ(){prog();if(SS.mode==='learn'&&SS.hearts()<=0)return noHeart();if(!SS.queue.length)return finishSession();SS.q=SS.queue.shift();renderQ(SS.q)}
-function renderQ(q){
+function renderQ(q){hideMascot();
   $('ov').style.setProperty('--acc',QCOL(q));
   const st=SS.st={sel:new Set(),choice:null,locked:false};
   let h=`<div class="qwrap"><div class="qtop"><span class="tag">${SS.mode==='test'?'Câu '+(SS.fin+1)+'/'+SS.total:esc(q.tag)}</span>${sayBtn('qsay','Nghe câu hỏi')}</div>`+psBox(q)+`<div class="qp">${esc(q.prompt)}</div>`;
@@ -678,7 +741,7 @@ function renderQ(q){
   else if(['mcq','pair','chat'].includes(q.kind)){
     st.order=q.fixedOrder?q.fixedOrder.slice():shuffle(q.options.map((_,i)=>i));
     if(q.kind==='pair')h+=`<div class="pairs">${q.pairs.map((p,i)=>`<div><b>Câu ${i+1}</b>${esc(p)}</div>`).join('')}</div>`;
-    else if(q.kind==='chat')h+=`<div class="chat">${guideImg('talk')}<div class="bub"><small>${esc(q.note)}</small>Em chọn câu nào?</div></div>`;
+    else if(q.kind==='chat')h+=`<div class="chat">${myAva('ava qava myava')}<div class="bub"><small>${esc(q.note)}</small>Em chọn câu nào?</div></div>`;
     else h+=poem(q.text);
     h+=`<div class="opts">${st.order.map((o,n)=>`<button class="chip" data-o="${o}"><b>${n+1}</b><span>${esc(q.options[o])}</span></button>`).join('')}</div>`}
   else if(q.kind==='fill')h+=`<div class="sent">${esc(q.sentence).replace('[...]','<span class="blank" id="blank">&nbsp;</span>')}</div><div class="chips">${shuffle(q.choices).map(c=>`<button class="chip" data-w="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
@@ -752,8 +815,9 @@ function checkQ(reviewed){
   else if(q.kind==='fill')mark(`[data-w="${CSS.escape(st.choice)}"]`,ok);
   else if(q.kind!=='match'){mark(`[data-o="${st.choice}"]`,ok);if(!ok)mark(`[data-o="${q.answer}"]`,true)}
   if(q.kind==='open'){SS.fin++;if(ok){SS.xp+=q.xp;sOk()}prog();return nextQ()}
-  if(ok){SS.fin++;if(!SS.wrong.has(q.id))SS.xp+=q.xp;sOk()}
-  else{SS.wrong.add(q.id);SS.onWrong&&SS.onWrong();sBad();if(!SS.retried.has(q.id)){SS.retried.add(q.id);SS.queue.push(q)}else SS.fin++}
+  if(ok){SS.fin++;if(!SS.wrong.has(q.id))SS.xp+=q.xp;sOk();SS.streak=(SS.streak||0)+1;
+    if(SS.streak===3||SS.streak===5||(SS.streak>5&&SS.streak%5===0))mascot(`${SS.streak} câu đúng liên tiếp! ${['Em đang vào phong độ đó!','Cứ thế phát huy nhé!','Quá đỉnh luôn!'][Math.random()*3|0]}`,{pose:'cheer1',delay:250,ms:3000})}
+  else{SS.streak=0;if(!SS.retried.has(q.id))mascot(['Không sao, sai để nhớ lâu hơn!','Bấm "Tại sao?" để hiểu vì sao nhé.','Câu này sẽ quay lại, lần sau em làm đúng thôi!','Bình tĩnh, đọc lại đáp án rồi đi tiếp nào.'][Math.random()*4|0],{pose:'think',delay:250,ms:3200});SS.wrong.add(q.id);SS.onWrong&&SS.onWrong();sBad();if(!SS.retried.has(q.id)){SS.retried.add(q.id);SS.queue.push(q)}else SS.fin++}
   prog();
   const praise=['Chính xác!','Tuyệt vời!','Giỏi lắm!','Quá chuẩn!'][Math.random()*4|0];
   const note=q.kind==='match'&&!ok?`Em đã nối sai ${st.m} lần (tối đa 2). `:'';
@@ -775,11 +839,13 @@ function finishSession(){
 }
 function endScreen(title,sub,kpis,btn,extra=''){
   $('lf').className='lfoot';$('lf').innerHTML=`<div class="fin"><button class="btn" id="fbtn">${esc(btn)}</button></div>`;
-  $('lb').innerHTML=`<div class="end">${guideImg(/hết|chưa|thử lại/i.test(title)?'hurt':(Math.random()<.5?'cheer0':'cheer1'),'guide big')}<h2>${esc(title)}</h2><p>${esc(sub)}</p>${kpis?`<div class="kpis">${kpis.map(([v,l])=>`<div><b>${esc(v)}</b>${esc(l)}</div>`).join('')}</div>`:''}${extra}</div>`;
+  const sad=/hết|chưa|thử lại/i.test(title);
+  if(typeof ME!=='undefined'&&ME&&ME.role!=='teacher')mascot(sad?'Không sao đâu, nghỉ chút rồi mình thử lại nhé!':['Xuất sắc! Mình tự hào về em.','Hoàn thành rồi! Em làm tốt lắm.','Tuyệt vời! Hẹn em ở ải tiếp theo.'][Math.random()*3|0],{pose:sad?'hurt':'cheer0',delay:700,ms:4200});
+  $('lb').innerHTML=`<div class="end">${typeof ME!=='undefined'&&ME?myAva('ava endava myava'+(sad?'':' hop')):guideImg('cheer0','guide big')}<h2>${esc(title)}</h2><p>${esc(sub)}</p>${kpis?`<div class="kpis">${kpis.map(([v,l])=>`<div><b>${esc(v)}</b>${esc(l)}</div>`).join('')}</div>`:''}${extra}</div>`;
   $('fbtn').onclick=closeSession;$('fbtn').focus();
 }
 function noHeart(){$('ov').classList.add('on');endScreen('Hết tim rồi!','Cứ 5 phút sẽ hồi 1 tim. Em cũng có thể mở phần Lý thuyết của một cửa để ôn bài và hồi ngay 1 tim.',null,'Về bản đồ')}
-function closeSession(){ttsStop();BGM.scene(ME&&ME.role==='teacher'?null:VIEW==='play'?'game':'map');if(SS)clearInterval(SS.tick);$('ov').classList.remove('on');document.body.style.overflow='';const after=SS&&SS.after;SS=null;after&&after()}
+function closeSession(){ttsStop();hideMascot();BGM.scene(ME&&ME.role==='teacher'?null:VIEW==='play'?'game':'map');if(SS)clearInterval(SS.tick);$('ov').classList.remove('on');document.body.style.overflow='';const after=SS&&SS.after;SS=null;after&&after()}
 let closeArm=0;
 $('lClose').onclick=()=>{if(!SS)return closeSession();
   if(SS.mode==='test'&&!SS.ended){if(Date.now()-closeArm>3000){closeArm=Date.now();return toast('Bấm X lần nữa để nộp bài ngay')}return finishSession()}
@@ -796,16 +862,16 @@ document.addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))ret
 /* ---------- HỌC SINH ---------- */
 let ME=null,P=null,CLS=null,VIEW='map',UNREAD=0,saveT;
 function saveP(now){clearTimeout(saveT);const go=()=>{DB.set('progress',ME.uid,P).catch(e=>toast(errMsg(e)));DB.set('reports',P.parentCode,buildReport(P,CLS)).catch(()=>{})};if(now)return go();saveT=setTimeout(go,400)}
-const SNAV=[['map','map','Bản đồ'],['play','game','Sân chơi'],['cards','cardi','Linh thẻ'],['tests','clip','Kiểm tra'],['me','user','Hồ sơ']];
+const SNAV=[['map','map','Hành trình khám phá','Hành trình'],['play','game','Sân chơi'],['cards','cardi','Linh thẻ'],['tests','clip','Kiểm tra'],['me','user','Hồ sơ']];
 function shell(nav,cur,onNav){
-  $('side').innerHTML=`<div class="brand"><img src="assets/chars/${(ME.role==='teacher'?'tung':(P&&P.guide)||'ngan')}_idle.png" alt="">Tiếng Việt 7</div>`+nav.map(([v,ic,l])=>`<button class="nav ${v===cur?'on':''}" data-v="${v}"><img class="i nimg" src="assets/nav/${ic}.png" alt="">${esc(l)}</button>`).join('')+
+  $('side').innerHTML=`<div class="brand"><img src="assets/cards/c_cotutu.png" alt="">Tiếng Việt 7</div>`+nav.map(([v,ic,l,sh])=>`<button class="nav ${v===cur?'on':''}" data-v="${v}"><img class="i nimg" src="assets/nav/${ic}.png" alt="">${sh?`<span class="lgl">${esc(l)}</span><span class="shl">${esc(sh)}</span>`:esc(l)}</button>`).join('')+
    `<div class="me"><button class="meava" id="meAva" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện">${myAva('ava lg myava')}<span>Đổi ảnh</span></button><b>${esc(ME.name)}</b><br><span class="muted">${esc(ME.role==='teacher'?'Giáo viên':'Lớp '+(CLS?.name||''))}</span><br><button class="btn ghost sm" id="logout" style="margin-top:8px"><img class="i" style="width:20px;height:20px" src="assets/nav/out.png" alt=""> Đăng xuất</button></div>`;
   $('side').onclick=e=>{const b=e.target.closest('[data-v]');if(b)onNav(b.dataset.v);if(e.target.closest('#logout'))DB.signOut();if(e.target.closest('#meAva'))pickAva()};
 }
 function myAva(cls){return avaImg(ME.role==='teacher'?ME:{...ME,ava:(P&&P.ava)||ME.ava},ME.role,cls)}
 function pickAva(){const r=ME.role==='teacher'?'t':'s',cur=avaOf(ME.role==='teacher'?ME:{...ME,ava:(P&&P.ava)||ME.ava},ME.role);
-  modal(`<div class="avapick"><h2>Chọn ảnh đại diện</h2><p class="muted">${r==='t'?'Ảnh hiện cạnh tên thầy cô.':'Ảnh hiện trên bảng xếp hạng và trong lớp.'}</p><div class="avag">${AVA[r].map(k=>`<button class="${k===cur?'on':''}" data-av="${k}" aria-label="Ảnh ${k}"><img src="assets/ava/${k}.png" alt="" loading="lazy"></button>`).join('')}</div><button class="btn" data-mclose>Xong</button></div>`);
-  $('mdlP').querySelector('.avag').onclick=async e=>{const b=e.target.closest('[data-av]');if(!b)return;const k=b.dataset.av;
+  modal(`<div class="avapick"><h2>Chọn ảnh đại diện</h2><p class="muted">${r==='t'?'Ảnh hiện cạnh tên thầy cô.':'Ảnh của em hiện khi vào học, trên hành trình và bảng xếp hạng.'}</p>${avaGrid(r,cur)}<button class="btn" data-mclose>Xong</button></div>`,()=>{if(ME.role!=='teacher'&&VIEW==='me')sMe();else if(ME.role!=='teacher'&&VIEW==='map')sMap()});
+  $('mdlP').querySelector('.avapick').onclick=async e=>{const b=e.target.closest('[data-av]');if(!b)return;const k=b.dataset.av;
     $('mdlP').querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('on',x===b));ME.ava=k;
     if(r==='s'&&P){P.ava=k;saveP(true)}
     DB.set('users',ME.uid,{ava:k},true).catch(e=>toast(errMsg(e)));
@@ -834,7 +900,7 @@ const STOP={TT:'Trạm ôn: biện pháp tu từ',LD:'Trạm ôn thi giữa kì 
 function blob(cx,cy,r,seed){let d='';const n=9;for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,k=1+.16*Math.sin(seed*7+i*2.3)+.08*Math.cos(seed*3+i*4.1),x=cx+Math.cos(a)*r*1.3*k,y=cy+Math.sin(a)*r*.8*k;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d+'Z'}
 function smooth(d){return d}
 function sMap(){
-  sTop('Bản đồ');if(P.day?.d!==today())P.day={d:today(),xp:0};
+  sTop('Hành trình khám phá');if(P.day?.d!==today())P.day={d:today(),xp:0};
   const comp=CBY[P.companion]||CBY.c_cotutu,tips=['Mỗi ngày một ải, chuỗi lửa sẽ không tắt!','Đạt 3 sao ở một ải để nhận túi mù Linh thẻ.','Bí câu nào thì bấm "Tại sao?" để hiểu bài.','Ghé Sân chơi để kiếm thêm xu nhé!','Đọc lý thuyết trước khi vượt ải sẽ dễ hơn đó.'];
   const route=ORDER.map(id=>POS[id]);
   let path='M'+route[0].join(' ');for(let i=1;i<route.length;i++){const[a,b]=route[i-1],[c,e]=route[i],my=(b+e)/2;path+=` C${a} ${my} ${c} ${my} ${c} ${e}`}
@@ -849,13 +915,19 @@ function sMap(){
   const me=ISL.filter(i=>!i.bonus&&i.topics).map(i=>i.id),cur=ISL.findIndex(i=>i.id===(me.find(id=>islPct(P,id)<100)||me[me.length-1])),[bx,by]=POS[ISL[Math.max(0,cur)].id];
   $('view').innerHTML=`<div class="view">
    <div class="goal"><div><h2>Chào ${esc(ME.name.split(' ').pop())}!</h2><div>${P.day.xp>=DAILY?'Em đã đạt mục tiêu hôm nay. Tuyệt quá!':`Mục tiêu hôm nay: ${P.day.xp}/${DAILY} XP`}</div><div class="prog"><i style="width:${Math.min(P.day.xp,DAILY)/DAILY*100}%"></i></div>
-   <div class="bub2">${esc(GUIDES[P.guide]||GUIDES.ngan)}: “${esc(tips[new Date().getDate()%tips.length])}”</div></div><button class="compa" id="pickG" title="Đổi thầy cô dẫn đường">${guideImg(P.day.xp>=DAILY?'cheer0':'idle','gbig')}<span class="gname">${esc(GUIDES[P.guide]||GUIDES.ngan)} · đổi</span></button></div>
+   </div><button class="compa meava3" id="meAva3" title="Đổi ảnh đại diện">${myAva('gbig ava myava')}<span class="gname">Đổi ảnh</span></button></div>
    ${UNREAD?`<div class="notice"><svg class="i"><use href="#mail"/></svg><div>Em có <b>${UNREAD}</b> lời nhắn mới từ giáo viên.</div><button class="btn sm" id="goInbox">Xem</button></div>`:''}
    <div class="map"><svg viewBox="0 0 800 ${MAPH}" id="mapSvg"><defs><filter id="gray"><feColorMatrix type="saturate" values=".1"/></filter><pattern id="wv" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20q20-10 40 0t40 0" stroke="#fff" stroke-opacity=".25" fill="none" stroke-width="2"/></pattern></defs>
    <rect width="800" height="${MAPH}" fill="#5cc3dd"/><rect width="800" height="${MAPH}" fill="url(#wv)"/>
-   <path d="${path}" stroke="#fff" stroke-width="6" stroke-dasharray="14 12" fill="none" opacity=".85"/><image href="assets/map/ship2.png" x="20" y="${POS.D3[1]-40}" width="80" height="80" class="drift"/><image href="assets/map/ship1.png" x="700" y="${POS.D7[1]-40}" width="80" height="80" class="drift d2"/><image href="assets/map/boat.png" x="30" y="${POS.D9[1]-20}" width="64" height="64" class="drift"/>${isl}<image href="${guideSrc('idle')}" x="${bx+30}" y="${by-105}" width="96" height="96" class="drift"/></svg></div></div>`;
+   <path d="${path}" stroke="#fff" stroke-width="6" stroke-dasharray="14 12" fill="none" opacity=".85"/><image href="assets/map/ship2.png" x="20" y="${POS.D3[1]-40}" width="80" height="80" class="drift"/><image href="assets/map/ship1.png" x="700" y="${POS.D7[1]-40}" width="80" height="80" class="drift d2"/><image href="assets/map/boat.png" x="30" y="${POS.D9[1]-20}" width="64" height="64" class="drift"/>${isl}<g class="drift"><circle cx="${bx+78}" cy="${by-57}" r="46" fill="#fff" stroke="#ffc800" stroke-width="5"/><image href="assets/ava/${avaOf({...ME,ava:P.ava||ME.ava},'student')}.png" x="${bx+36}" y="${by-101}" width="84" height="84" clip-path="circle(42px)"/><path d="M${bx+64} ${by-12} l14 14 l14-14z" fill="#ffc800"/></g></svg></div></div>`;
   if($('goInbox'))$('goInbox').onclick=()=>sGo('inbox');
-  $('pickG').onclick=pickGuide;
+  $('meAva3').onclick=pickAva;
+  /* linh vật chỉ hiện khi có tin: thư mới > đạt mục tiêu > lời chào đầu phiên */
+  const nm=ME.name.split(' ').pop();
+  if(UNREAD&&MASC.mail!==UNREAD){MASC.mail=UNREAD;mascot(`${nm} ơi, em có ${UNREAD} lời nhắn mới từ thầy cô. Mở hộp thư xem nhé!`,{pose:'show',delay:500})}
+  else if(P.day.xp>=DAILY&&P.day.cele!==today()){P.day.cele=today();saveP();mascot(`Giỏi quá ${nm}! Em đã đạt mục tiêu ${DAILY} XP hôm nay.`,{pose:'cheer1',delay:500})}
+  else if(!MASC.hi){mascot(`Chào ${nm}! ${tips[new Date().getDate()%tips.length]}`,{pose:'wide',delay:600})}
+  MASC.hi=1;
   const go=e=>{const g=e.target.closest('[data-isl]');if(g&&!g.classList.contains('locked'))sGo('isl',g.dataset.isl);else if(g)toast('Đảo này đang được soạn nội dung')};
   $('mapSvg').onclick=go;$('mapSvg').onkeydown=e=>{if(e.key==='Enter')go(e)};
 }
@@ -864,7 +936,7 @@ const ZONES=[['tri','Khu Tri thức','Lý thuyết thể loại trong mục Tri 
 const ZN={tri:'K',vb:'V',tv:'',de:'Đ',on:'Ô'};
 function sIsland(id){
   const I=IBY[id];sTop(I.bonus?I.name:'Đảo '+I.n);
-  $('view').innerHTML=`<div class="view"><button class="btn ghost sm" id="back">← Bản đồ</button>
+  $('view').innerHTML=`<div class="view"><button class="btn ghost sm" id="back">← Hành trình</button>
    <div class="ihead" style="--c:${I.c}"><small>${I.id==='TT'?'Đảo luyện thêm · ngân hàng câu hỏi biện pháp tu từ':I.id==='LD'?'Luyện đề đọc hiểu theo dạng đề kiểm tra giữa kì, cuối kì I':'Đảo '+I.n+' · SGK Ngữ văn 7'}</small><h2>${esc(I.name)}</h2><div class="prog"><i style="width:${islPct(P,id)}%"></i></div><span>Hoàn thành ${islPct(P,id)}% · ${I.topics.reduce((s,t)=>s+topicStars(P,t),0)}/${I.topics.reduce((s,t)=>s+topicMax(t),0)} sao</span></div>
    ${!I.bonus&&!I.topics.some(t=>['tri','vb'].includes(TOP[t].zone))?'<p class="muted" style="margin-top:14px">Khu Tri thức và Khu Văn bản của bài này đang được soạn. Em ôn trước phần Tiếng Việt nhé.</p>':''}${ZONES.filter(([z])=>I.topics.some(t=>TOP[t].zone===z)).map(([z,zn,zd])=>`<div class="zone z-${z}"><h3>${zn}</h3><small class="muted">${zd}</small></div><div class="list">${I.topics.filter(t=>TOP[t].zone===z).map((t,i)=>{const pc=topicPct(P,t),T=TOP[t];return`<div class="item topic" data-t="${t}" role="button" tabindex="0">
      <span class="num zt" style="--c:${I.c}">${ICO('zone/'+z,'zimg')}<b>${ZN[z]}${i+1}</b></span><div class="grow"><h3>${esc(T.name)}</h3><div class="bar" style="margin-top:6px"><i style="width:${pc}%;background:#2fae5b"></i></div><small class="muted">${AI[t].length} ải · ${topicStars(P,t)}/${topicMax(t)} sao${P.chests[t]?' · đã mở rương':''}</small></div><b>${pc}%</b><span class="play">▶</span></div>`}).join('')}</div>`).join('')}</div>`;
@@ -920,7 +992,8 @@ function startAi(t,i){
 }
 function openChest(t){
   P.chests[t]=Date.now();P.coins+=30;P.packs+=2;const nb=checkBadges(P);saveP(true);sOpen();setTimeout(sStar,350);
-  modal(`<div class="end"><div class="chestrow">${ICO('game/chest','chestbig')}${guideImg('cheer0','guide')}</div><h2>Mở rương!</h2><p>Em nhận được <b>30 xu</b> và <b>2 túi mù Linh thẻ</b>.</p>${nb.length?`<div class="newb">${nb.map(b=>badgeHtml(b)).join('')}</div>`:''}<button class="btn" data-mclose style="margin-top:10px">Tuyệt!</button></div>`,()=>sGo('topic',t));
+  modal(`<div class="end"><div class="chestrow">${ICO('game/chest','chestbig')}</div><h2>Mở rương!</h2><p>Em nhận được <b>30 xu</b> và <b>2 túi mù Linh thẻ</b>.</p>${nb.length?`<div class="newb">${nb.map(b=>badgeHtml(b)).join('')}</div>`:''}<button class="btn" data-mclose style="margin-top:10px">Tuyệt!</button></div>`,()=>sGo('topic',t));
+  mascot(nb.length?'Rương đầy ắp, lại thêm huy hiệu mới. Em giỏi lắm!':'Mở rương rồi! Vào Linh thẻ bóc túi mù nhé.',{pose:'cheer0',delay:300});
 }
 function modal(html,after){const m=$('mdl');$('mdlP').innerHTML=html;m.classList.add('on');m.onclick=e=>{if(e.target.closest('[data-mclose]')||e.target===m){m.classList.remove('on');after&&after()}}}
 
@@ -958,8 +1031,8 @@ function showCard(id){const c=CBY[id],I=IBY[c.isl];
 /* ===== Hồ sơ: năng lực, huy hiệu, xếp hạng, phụ huynh ===== */
 async function sMe(tab='nl'){
   sTop('Hồ sơ');const tabs=[['nl','Năng lực'],['bd','Huy hiệu'],['rank','Xếp hạng'],['ph','Phụ huynh']];
-  $('view').innerHTML=`<div class="view"><div class="mehead"><button class="meava big" id="meAva2" title="Đổi ảnh đại diện">${myAva('ava xl myava')}<span>Đổi ảnh</span></button><div><h2>${esc(ME.name)}</h2><p class="muted">Lớp ${esc(CLS?.name||'–')} · ${P.xp} XP · ${totalStars(P)} sao · ${cardCount(P)} Linh thẻ</p></div></div><div class="tabs" id="meTabs">${tabs.map(([k,l])=>`<button data-k="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div><div id="meBody"></div></div>`;
-  $('meTabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b)sMe(b.dataset.k)};$('meAva2').onclick=pickAva;
+  $('view').innerHTML=`<div class="view"><div class="mehead"><button class="meava big" id="meAva2" title="Đổi ảnh đại diện">${myAva('ava xl myava')}<span>Đổi ảnh</span></button><div><h2>${esc(ME.name)}</h2><p class="muted">Lớp ${esc(CLS?.name||'–')} · ${P.xp} XP · ${totalStars(P)} sao · ${cardCount(P)} Linh thẻ</p><button class="btn ghost sm gsel" id="pickG">${guideImg('idle','gmini')} Linh vật nhắc bài: <b>${esc(GUIDES[P.guide]||GUIDES.ngan)}</b> · đổi</button></div></div><div class="tabs" id="meTabs">${tabs.map(([k,l])=>`<button data-k="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div><div id="meBody"></div></div>`;
+  $('meTabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b)sMe(b.dataset.k)};$('meAva2').onclick=pickAva;$('pickG').onclick=pickGuide;
   const B=$('meBody');
   if(tab==='nl'){const rd=radarOf(P);
     B.innerHTML=`<div class="nlgrid"><div class="card"><h3>Chỉ số năng lực</h3><p class="muted" style="margin:2px 0">Tỉ lệ trả lời đúng ngay lần đầu theo từng mảng kiến thức</p>${radarSvg(rd)}</div>
@@ -1026,10 +1099,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-theory]');
 
 /* ===== Chọn nhân vật dẫn đường ===== */
 function pickGuide(){
-  modal(`<div class="end"><h2>Chọn thầy cô dẫn đường</h2><p class="muted">Thầy cô sẽ đi cùng em trên bản đồ, nhắc bài và cổ vũ em khi vượt ải.</p>
-   <div class="gpick">${Object.entries(GUIDES).map(([k,n])=>`<button class="${P.guide===k?'on':''}" data-gk="${k}">${guideImg('idle','gimg',k)}<b>${n}</b></button>`).join('')}</div><button class="btn ghost" data-mclose>Đóng</button></div>`,()=>sGo('map'));
+  modal(`<div class="end"><h2>Chọn linh vật nhắc bài</h2><p class="muted">Thầy cô sẽ bật lên ở góc màn hình khi có tin mới, nhắc bài và cổ vũ em lúc vượt ải.</p>
+   <div class="gpick">${Object.entries(GUIDES).map(([k,n])=>`<button class="${P.guide===k?'on':''}" data-gk="${k}">${guideImg('idle','gimg',k)}<b>${n}</b></button>`).join('')}</div><button class="btn ghost" data-mclose>Xong</button></div>`,()=>sMe());
   $('mdlP').querySelector('.gpick').onclick=e=>{const b=e.target.closest('[data-gk]');if(!b)return;P.guide=b.dataset.gk;saveP();snd('tap');
-    $('mdlP').querySelectorAll('[data-gk]').forEach(x=>x.classList.toggle('on',x===b));b.querySelector('img').src=guideSrc('cheer0',b.dataset.gk)}}
+    $('mdlP').querySelectorAll('[data-gk]').forEach(x=>x.classList.toggle('on',x===b));b.querySelector('img').src=guideSrc('cheer0',b.dataset.gk);mascot('Từ giờ mình sẽ nhắc bài cho em nhé!',{g:b.dataset.gk,pose:'cheer1',ms:2600})}}
 
 /* móc kiểm thử tự động */
 window.__T={sGo:(v,a)=>sGo(v,a),get P(){return P},get BGM(){return BGM},get SC(){return typeof SS}};
@@ -1083,7 +1156,7 @@ function gChest(){
 function gFish(){
   const rw=gameReward('fish');let end=Date.now()+90e3,catchL=[],tick,busy=false,paused=0;
   const fishes=[['Cá nóc',5,'fish_brown'],['Cá vàng',10,'fish_orange'],['Cá hồng',8,'fish_red'],['Rương báu',20,'chest'],['Cá xanh',6,'fish_blue'],['Cá lục',6,'fish_green']];
-  gFrame('Câu kho báu',`<div class="sea"><div class="boat">${guideImg('show','gfish')}${ICO('map/boat','bimg')}</div>${['fish_blue','fish_orange','fish_green','fish_pink','fish_red'].map((f,i)=>`<img class="fishy" src="assets/game/${f}.png" alt="" style="--d:${5+i*1.4}s;--t:${42+i*10}%;animation-delay:-${i*1.7}s">`).join('')}<img class="weed" src="assets/game/seaweed_green_a.png" alt="" style="left:8%"><img class="weed" src="assets/game/seaweed_pink_a.png" alt="" style="left:78%"><img class="weed" src="assets/game/rock_a.png" alt="" style="left:55%;height:34px"><div class="sand"></div></div>
+  gFrame('Câu kho báu',`<div class="sea"><div class="boat">${myAva('ava gfish myava')}${ICO('map/boat','bimg')}</div>${['fish_blue','fish_orange','fish_green','fish_pink','fish_red'].map((f,i)=>`<img class="fishy" src="assets/game/${f}.png" alt="" style="--d:${5+i*1.4}s;--t:${42+i*10}%;animation-delay:-${i*1.7}s">`).join('')}<img class="weed" src="assets/game/seaweed_green_a.png" alt="" style="left:8%"><img class="weed" src="assets/game/seaweed_pink_a.png" alt="" style="left:78%"><img class="weed" src="assets/game/rock_a.png" alt="" style="left:55%;height:34px"><div class="sand"></div></div>
    <div class="fin" style="margin-top:12px"><div class="fb"><b id="fT">1:30</b> · Đã câu: <b id="fN">0</b> · <span id="fX">0</span> xu</div><button class="btn" id="cast">Thả câu</button></div><div class="chips" id="fL" style="margin-top:10px"></div>`);
   const up=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('fT').textContent=mmss(s);if(s<=0){clearInterval(tick);if(!busy)finish()}};
   const finish=()=>{const xu=catchL.reduce((a,f)=>a+f[1],0);if(rw)P.coins+=xu;gEnd('fish',`Em câu được ${catchL.length} con/món, tổng ${xu} xu.`)};
@@ -1097,7 +1170,7 @@ function gFish(){
 function gPotion(){
   const rw=gameReward('potion');let ing=0,left=6;const names=['Lá bạc hà','Giọt sương','Bột sao băng'];
   const draw=()=>{gFrame('Pha phép thuật',`<p>Cần 3 nguyên liệu liên tiếp (trả lời đúng 3 câu liền). Sai một câu, nồi sẽ trào và phải pha lại. Còn <b>${left}</b> lượt hỏi.</p>
-    <div class="cauldron">${guideImg(ing?'cheer0':'think','gpot')}<div class="potw">${Array.from({length:ing*2},(_,i)=>`<img class="bub" src="assets/game/bubble_${i%2?'a':'c'}.png" alt="" style="left:${30+i*9}%;animation-delay:${i*.3}s">`).join('')}${ICO('game/pot','pimg')}</div></div>
+    <div class="cauldron">${myAva('ava gpot myava')}<div class="potw">${Array.from({length:ing*2},(_,i)=>`<img class="bub" src="assets/game/bubble_${i%2?'a':'c'}.png" alt="" style="left:${30+i*9}%;animation-delay:${i*.3}s">`).join('')}${ICO('game/pot','pimg')}</div></div>
     <div class="ings">${['flask_green','flask_blue','bottle_star'].map((f,i)=>`<span class="${i<ing?'on':''}">${f==='bottle_star'?ICO('ui/star'):ICO('game/'+f)}</span>`).join('')}</div>
     <div class="chips" style="justify-content:center">${names.map((n,i)=>`<span class="pill ${i<ing?'ok':''}">${n}</span>`).join('')}</div><p style="text-align:center"><button class="btn" id="addI" style="background:#7a5af0">Thêm nguyên liệu</button></p>`);
     $('addI').onclick=()=>quickQ(ok=>{left--;ing=ok?ing+1:0;if(!ok)toast('Nồi trào mất rồi, pha lại nhé!');
@@ -1133,8 +1206,8 @@ async function gTree(){
 let TC=[],CUR=null,ROWS=[],SORT={k:'name',d:1},TNAV=[['class','users','Lớp & tiến độ'],['tests','clip','Bài kiểm tra']];
 const lastC=()=>{try{return localStorage.getItem('tutu7_cls')}catch(e){return null}};
 async function teacherBoot(){TC=(await DB.query('classes',[['teacherUid','==',ME.uid]])).sort((a,b)=>a.createdAt-b.createdAt);CUR=TC.find(c=>c.id===lastC())||TC[0]||null;tGo('class')}
-function tTop(t){$('topbar').innerHTML=`<div class="ttl">${esc(t)}</div>${TC.length?`<select id="clsSel" style="width:auto;min-width:130px" aria-label="Chọn lớp">${TC.map(c=>`<option value="${c.id}" ${c.id===CUR?.id?'selected':''}>Lớp ${esc(c.name)}</option>`).join('')}</select>`:''}<button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất"><svg class="i"><use href="#out"/></svg></button>`;
-  $('logout2').onclick=()=>DB.signOut();
+function tTop(t){$('topbar').innerHTML=`<div class="ttl">${esc(t)}</div>${TC.length?`<select id="clsSel" style="width:auto;min-width:130px" aria-label="Chọn lớp">${TC.map(c=>`<option value="${c.id}" ${c.id===CUR?.id?'selected':''}>Lớp ${esc(c.name)}</option>`).join('')}</select>`:''}<button class="xb tava" id="tAva" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện">${myAva('ava myava')}</button><button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất"><svg class="i"><use href="#out"/></svg></button>`;
+  $('logout2').onclick=()=>DB.signOut();$('tAva').onclick=pickAva;
   if($('clsSel'))$('clsSel').onchange=e=>{CUR=TC.find(c=>c.id===e.target.value);try{localStorage.setItem('tutu7_cls',CUR.id)}catch(x){}tGo(VIEW)}}
 function tGo(v){VIEW=v;BGM.scene(null);shell(TNAV,v,tGo);(v==='class'?tClass:tTests)();window.scrollTo(0,0)}
 const status=p=>{const d=p.last?Math.floor((Date.now()-p.last)/864e5):99;return !p.last?['Chưa học','bad']:d>=3?['Cần nhắc','warn']:['Đều đặn','ok']};
@@ -1256,15 +1329,17 @@ function weekReport(){
   $('drw').classList.add('on');$('wkC').onclick=()=>navigator.clipboard.writeText($('wkT').value).then(()=>toast('Đã sao chép, dán vào Zalo được ngay'),()=>{$('wkT').select();toast('Trình duyệt chặn sao chép, hãy bấm Ctrl+C')});
 }
 /* ---------- ĐĂNG NHẬP / ĐĂNG KÝ ---------- */
-let REG=false,ROLE='student',BUSY=false;
+let REG=false,ROLE='student',BUSY=false,REG_AVA=null;
 function authUI(){
   $('aTitle').textContent=REG?'Tạo tài khoản':'Đăng nhập';$('aSub').textContent=REG?(ROLE==='student'?'Nhập mã lớp do giáo viên cung cấp.':'Cần mã giáo viên do quản trị cấp.'):'Chào mừng em quay lại!';
   $('roleSeg').classList.toggle('hide',!REG);$('regOnly').classList.toggle('hide',!REG);
   $('aCodeL').textContent=ROLE==='student'?'Mã lớp (giáo viên cung cấp)':'Mã giáo viên';
   $('aGo').textContent=REG?'Đăng ký':'Đăng nhập';$('aSwap').textContent=REG?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký';$('aErr').textContent='';
   $('aPass').autocomplete=REG?'new-password':'current-password';
+  if(REG){const r=ROLE==='teacher'?'t':'s';if(!AVA[r].includes(REG_AVA))REG_AVA=AVA[r][0];$('aAva').innerHTML=avaGrid(r,REG_AVA)}
   document.querySelectorAll('#roleSeg button').forEach(b=>b.classList.toggle('on',b.dataset.r===ROLE));
 }
+$('aAva').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;REG_AVA=b.dataset.av;$('aAva').querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('on',x===b))};
 $('aSwap').onclick=()=>{REG=!REG;authUI()};
 $('roleSeg').onclick=e=>{const b=e.target.closest('[data-r]');if(b){ROLE=b.dataset.r;authUI()}};
 $('authF').onsubmit=async e=>{
@@ -1282,8 +1357,8 @@ $('authF').onsubmit=async e=>{
       if(ROLE==='student'){if(!code)throw{message:'Hãy nhập mã lớp.'};cls=await DB.get('classes',code);if(!cls)throw{message:'Không tìm thấy lớp có mã '+code+'.'}}
       else{if(!code)throw{message:'Hãy nhập mã giáo viên.'};if(!await DB.checkTeacherKey(code))throw{message:'Mã giáo viên không đúng.'}}
       REG_LOCK=true;const uid=await DB.signUp(user,pass);
-      const u={uid,role:ROLE,name,username:user,classId:cls?cls.id:null,createdAt:Date.now()};if(ROLE==='teacher')u.teacherKey=code;
-      try{await DB.set('users',uid,u);if(ROLE==='student')await DB.set('progress',uid,newProgress(uid,u))}
+      const u={uid,role:ROLE,name,username:user,classId:cls?cls.id:null,createdAt:Date.now(),ava:REG_AVA||undefined};if(!u.ava)delete u.ava;if(ROLE==='teacher')u.teacherKey=code;
+      try{await DB.set('users',uid,u);if(ROLE==='student'){const pr=newProgress(uid,u);if(u.ava)pr.ava=u.ava;await DB.set('progress',uid,pr)}}
       catch(x){await DB.deleteMe();REG_LOCK=false;throw ROLE==='teacher'?{message:'Mã giáo viên không đúng.'}:x}
       REG_LOCK=false;await boot(uid);
     }
