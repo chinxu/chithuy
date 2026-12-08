@@ -136,3 +136,37 @@ if 'soni-sokell' not in cr:
            'Magic and Mystic, Romance, Music Instruments, Study, Ocean Life), cùng giấy phép Envato Elements nói trên.\n')
     open(A + 'CREDITS.txt', 'w', encoding='utf-8').write(cr)
 print('soni ok')
+
+# ================= thầy cô dẫn đường + ảnh đại diện (EklipStudio, soni-sokell) =================
+E3 = '/home/claude/env3/trim/'
+def env3(n):
+    return Image.open(E3 + n + '.png').convert('RGBA')
+T = 'classroom_teacher_teacher_'
+POSE_F = {'idle': 'holding_book', 'cheer0': 'with_idea', 'cheer1': 'holding_papers', 'think': 'checking_attendance',
+          'talk': 'pointing_at_board', 'show': 'with_whiteboard', 'wide': 'with_idea', 'jump': 'with_idea',
+          'run0': 'holding_papers', 'hurt': 'writing_on_paper', 'fallDown': 'writing_on_paper'}
+POSE_M = {'idle': 'holding_globe', 'cheer0': 'clapping_hands', 'cheer1': 'clapping_hands', 'think': 'thinking',
+          'talk': 'with_chalk_and_book', 'show': 'with_pointer_stick', 'wide': 'clapping_hands', 'jump': 'clapping_hands',
+          'run0': 'at_desk', 'hurt': 'thinking', 'fallDown': 'thinking'}
+import shutil as _sh
+_sh.rmtree(A + 'chars', ignore_errors=True)
+for g, P_ in [('ngan', POSE_F), ('mai', POSE_F), ('khoa', POSE_M), ('tung', POSE_M)]:
+    for p, n in P_.items():
+        save(env3(T + n), f'{A}chars/{g}_{p}.png', 240)
+
+_sh.rmtree(A + 'ava', ignore_errors=True)
+AVA_S = [f[:-4] for f in sorted(os.listdir(E2)) if f.startswith('kids_avatars_')] + \
+        [f[:-4] for f in sorted(os.listdir(E3)) if f.startswith('student_life_')]
+AVA_T = [f[:-4] for f in sorted(os.listdir(E3)) if f.startswith('classroom_teacher_') or f.startswith('women_professions_')]
+import json as _j
+ids = {'s': [], 't': []}
+for i, n in enumerate(AVA_S):
+    k = f's{i + 1:02d}'; ids['s'].append(k); save(pick(n) if n.startswith('kids') else env3(n), f'{A}ava/{k}.png', 160)
+for i, n in enumerate(AVA_T):
+    k = f't{i + 1:02d}'; ids['t'].append(k); save(env3(n), f'{A}ava/{k}.png', 160)
+open(A + 'ava/list.json', 'w').write(_j.dumps(ids))
+cr = open(A + 'CREDITS.txt', encoding='utf-8').read()
+if 'EklipStudio' not in cr:
+    cr += '- Thầy cô dẫn đường và ảnh đại diện: "Classroom Teacher", "Student Life", "Women Professions" của EklipStudio và "Kids Avatars" của soni-sokell trên Envato Elements, cùng giấy phép nói trên.\n'
+    open(A + 'CREDITS.txt', 'w', encoding='utf-8').write(cr)
+print('ava ok', len(ids['s']), len(ids['t']))

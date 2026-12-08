@@ -372,6 +372,19 @@ img{max-width:100%}
 .cardbig.r1{--g1:#dff3fb;--g2:#b6e0f2}.cardbig.r2{--g1:#ece4ff;--g2:#cdbcff}.cardbig.r3{--g1:#fff3c4;--g2:#ffd96a}
 @media (prefers-reduced-motion:reduce){.lt::after{animation:none!important}}
 .lt .rs{font-size:15px;color:#ffd23f;-webkit-text-stroke:.6px #8a5a00;text-shadow:0 1px 0 rgb(0 0 0/.25)}
+
+/* v6: ảnh đại diện */
+.ava{border-radius:50%;object-fit:cover;object-position:50% 8%;background:radial-gradient(circle at 50% 35%,#fff,#d9eef3);flex:none;display:block}
+.ava.md{width:42px;height:42px}.ava.lg{width:64px;height:64px;border:3px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.15)}.ava.xl{width:96px;height:96px;border:4px solid #fff;box-shadow:0 3px 12px rgb(0 0 0/.15)}
+.meava{border:0;background:none;padding:0;cursor:pointer;position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:6px}
+.meava span{font-size:11px;font-weight:700;color:var(--acc,#0f9e99)}.meava:hover .ava{transform:scale(1.04)}
+.mehead{display:flex;gap:16px;align-items:center;margin-bottom:6px}.mehead h2{margin:0}
+.lbr{grid-template-columns:44px 42px minmax(0,1fr) auto}
+.who{display:flex;gap:10px;align-items:center}
+.avapick h2{margin:0 0 4px}.avag{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;max-height:56vh;overflow:auto;padding:6px;margin:10px 0 14px}
+.avag button{border:3px solid transparent;border-radius:50%;padding:0;background:none;cursor:pointer;aspect-ratio:1}
+.avag button img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 8%;background:radial-gradient(circle at 50% 35%,#fff,#d9eef3)}
+.avag button.on{border-color:var(--acc,#0f9e99);box-shadow:0 0 0 3px rgb(15 158 153/.25)}
 </style>
 <style>@media(min-width:901px){.top #logout2{display:none}}</style><script>
 (()=>{
@@ -447,7 +460,11 @@ function bgmBtn(id){return`<button class="xb bgmB${BGM.on?'':' off'}" id="${id}"
 let ac;function tone(seq){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;for(const[f,d]of seq){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.75}}catch(e){}}
 const sOk=()=>snd('ok'),sBad=()=>snd('bad'),sWin=()=>snd('win',.5),sTap=()=>snd('tap',.4),sStar=()=>snd('star',.5),sOpen=()=>snd('open'),sCoin=()=>snd('coin'),sFail=()=>snd('fail',.5);
 /* nhân vật dẫn đường (Kenney Toon Characters, CC0) */
-const GUIDES={ngan:'Cô Ngân',khoa:'Thầy Khoa',mai:'Cô Mai',tung:'Thầy Tùng'};
+const GUIDES={ngan:'Cô Ngân',khoa:'Thầy Khoa'};const GALIAS={mai:'ngan',tung:'khoa'};
+/* ảnh đại diện 3D: s01–s36 học sinh, t01–t26 thầy cô */
+const AVA={s:Array.from({length:36},(_,i)=>'s'+String(i+1).padStart(2,'0')),t:Array.from({length:26},(_,i)=>'t'+String(i+1).padStart(2,'0'))};
+function avaOf(o,role){const r=(role||o?.role)==='teacher'?'t':'s';if(o?.ava&&AVA[r].includes(o.ava))return o.ava;let h=7;for(const ch of String(o?.uid||o?.name||'x'))h=(h*31+ch.charCodeAt(0))>>>0;return AVA[r][h%AVA[r].length]}
+const avaImg=(o,role,cls='ava')=>`<img class="${cls}" src="assets/ava/${avaOf(o,role)}.png" alt="" loading="lazy">`;
 const guideSrc=(pose,g)=>`assets/chars/${g||(typeof P!=='undefined'&&P&&P.guide)||'ngan'}_${pose}.png`;
 const guideImg=(pose,cls='guide',g)=>`<img class="${cls}" src="${guideSrc(pose,g)}" alt="" aria-hidden="true">`;
 const ICO=(n,cls='ico')=>`<img class="${cls}" src="assets/${n}.png" alt="" aria-hidden="true">`;
@@ -506,7 +523,7 @@ const errMsg=e=>ERRV[e?.code]||ERRV[String(e?.code).replace('firestore/','')]||(
 const newProgress=(uid,u)=>({uid,name:u.name,username:u.username,classId:u.classId,xp:0,xpWeek:0,week:wkey(),hearts:5,hAt:Date.now(),days:[],maxStreak:0,day:{d:today(),xp:0},
   badges:{},guides:[],stats:{lessons:0,perfect:0,fast:0,answered:0,correct:0,early:0,tests:0,test10:0},qs:{},log:[],last:0,created:Date.now(),
   stars:{},chests:{},coins:20,packs:1,cards:{c_cotutu:1},companion:'c_cotutu',guide:'ngan',garden:{plots:[0,0,0,0],wd:['','','',''],harvest:0},games:{},gday:{d:'',n:{}},parentCode:rid(8).toUpperCase()});
-function fixP(p){const d=newProgress(p.uid,p);for(const k in d)if(p[k]==null)p[k]=d[k];for(const k in d.stats)if(p.stats[k]==null)p.stats[k]=0;return p}
+function fixP(p){if(GALIAS[p.guide])p.guide=GALIAS[p.guide];const d=newProgress(p.uid,p);for(const k in d)if(p[k]==null)p[k]=d[k];for(const k in d.stats)if(p.stats[k]==null)p.stats[k]=0;return p}
 function streakOf(p){const set=new Set(p.days||[]);let n=0;const d=new Date();if(!set.has(dkey(d)))d.setDate(d.getDate()-1);while(set.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
 function regen(p){if(p.hearts>=5){p.hAt=Date.now();return}const n=Math.floor((Date.now()-p.hAt)/REGEN);if(n>0){p.hearts=Math.min(5,p.hearts+n);p.hAt+=n*REGEN}}
 const accOf=p=>p.stats?.answered?Math.round(p.stats.correct/p.stats.answered*100):null;
@@ -782,9 +799,17 @@ function saveP(now){clearTimeout(saveT);const go=()=>{DB.set('progress',ME.uid,P
 const SNAV=[['map','map','Bản đồ'],['play','game','Sân chơi'],['cards','cardi','Linh thẻ'],['tests','clip','Kiểm tra'],['me','user','Hồ sơ']];
 function shell(nav,cur,onNav){
   $('side').innerHTML=`<div class="brand"><img src="assets/chars/${(ME.role==='teacher'?'tung':(P&&P.guide)||'ngan')}_idle.png" alt="">Tiếng Việt 7</div>`+nav.map(([v,ic,l])=>`<button class="nav ${v===cur?'on':''}" data-v="${v}"><img class="i nimg" src="assets/nav/${ic}.png" alt="">${esc(l)}</button>`).join('')+
-   `<div class="me"><b>${esc(ME.name)}</b><br><span class="muted">${esc(ME.role==='teacher'?'Giáo viên':'Lớp '+(CLS?.name||''))}</span><br><button class="btn ghost sm" id="logout" style="margin-top:8px"><img class="i" style="width:20px;height:20px" src="assets/nav/out.png" alt=""> Đăng xuất</button></div>`;
-  $('side').onclick=e=>{const b=e.target.closest('[data-v]');if(b)onNav(b.dataset.v);if(e.target.closest('#logout'))DB.signOut()};
+   `<div class="me"><button class="meava" id="meAva" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện">${myAva('ava lg myava')}<span>Đổi ảnh</span></button><b>${esc(ME.name)}</b><br><span class="muted">${esc(ME.role==='teacher'?'Giáo viên':'Lớp '+(CLS?.name||''))}</span><br><button class="btn ghost sm" id="logout" style="margin-top:8px"><img class="i" style="width:20px;height:20px" src="assets/nav/out.png" alt=""> Đăng xuất</button></div>`;
+  $('side').onclick=e=>{const b=e.target.closest('[data-v]');if(b)onNav(b.dataset.v);if(e.target.closest('#logout'))DB.signOut();if(e.target.closest('#meAva'))pickAva()};
 }
+function myAva(cls){return avaImg(ME.role==='teacher'?ME:{...ME,ava:(P&&P.ava)||ME.ava},ME.role,cls)}
+function pickAva(){const r=ME.role==='teacher'?'t':'s',cur=avaOf(ME.role==='teacher'?ME:{...ME,ava:(P&&P.ava)||ME.ava},ME.role);
+  modal(`<div class="avapick"><h2>Chọn ảnh đại diện</h2><p class="muted">${r==='t'?'Ảnh hiện cạnh tên thầy cô.':'Ảnh hiện trên bảng xếp hạng và trong lớp.'}</p><div class="avag">${AVA[r].map(k=>`<button class="${k===cur?'on':''}" data-av="${k}" aria-label="Ảnh ${k}"><img src="assets/ava/${k}.png" alt="" loading="lazy"></button>`).join('')}</div><button class="btn" data-mclose>Xong</button></div>`);
+  $('mdlP').querySelector('.avag').onclick=async e=>{const b=e.target.closest('[data-av]');if(!b)return;const k=b.dataset.av;
+    $('mdlP').querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('on',x===b));ME.ava=k;
+    if(r==='s'&&P){P.ava=k;saveP(true)}
+    DB.set('users',ME.uid,{ava:k},true).catch(e=>toast(errMsg(e)));
+    document.querySelectorAll('img.myava').forEach(i=>i.src=`assets/ava/${k}.png`);sTap&&sTap()}}
 function sTop(title){regen(P);if(!$('ov').classList.contains('on'))BGM.scene(VIEW==='play'?'game':'map');
   $('topbar').innerHTML=`<div class="ttl">${esc(title)}</div><div class="stat" title="Chuỗi ngày học">${ICO('ui/fire')}${streakOf(P)}</div><div class="stat" title="XP">${ICO('ui/star')}${P.xp}</div><div class="stat" title="Xu">${ICO('game/coin')}${P.coins}</div><div class="stat" title="Tim">${ICO('ui/heart')}${P.hearts}</div>`+
    bgmBtn('bgmB')+`<button class="xb" id="muteB" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh">${ICO('icons/'+(MUTE?'audioOff':'audioOn'),'ico dk')}</button><button class="xb" id="mailB" title="Hộp thư" aria-label="Hộp thư" style="position:relative">${ICO('ui/mail')}${UNREAD?`<span class="dot">${UNREAD}</span>`:''}</button><button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất">${ICO('nav/out')}</button>`;
@@ -933,8 +958,8 @@ function showCard(id){const c=CBY[id],I=IBY[c.isl];
 /* ===== Hồ sơ: năng lực, huy hiệu, xếp hạng, phụ huynh ===== */
 async function sMe(tab='nl'){
   sTop('Hồ sơ');const tabs=[['nl','Năng lực'],['bd','Huy hiệu'],['rank','Xếp hạng'],['ph','Phụ huynh']];
-  $('view').innerHTML=`<div class="view"><h2>${esc(ME.name)}</h2><p class="muted">Lớp ${esc(CLS?.name||'–')} · ${P.xp} XP · ${totalStars(P)} sao · ${cardCount(P)} Linh thẻ</p><div class="tabs" id="meTabs">${tabs.map(([k,l])=>`<button data-k="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div><div id="meBody"></div></div>`;
-  $('meTabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b)sMe(b.dataset.k)};
+  $('view').innerHTML=`<div class="view"><div class="mehead"><button class="meava big" id="meAva2" title="Đổi ảnh đại diện">${myAva('ava xl myava')}<span>Đổi ảnh</span></button><div><h2>${esc(ME.name)}</h2><p class="muted">Lớp ${esc(CLS?.name||'–')} · ${P.xp} XP · ${totalStars(P)} sao · ${cardCount(P)} Linh thẻ</p></div></div><div class="tabs" id="meTabs">${tabs.map(([k,l])=>`<button data-k="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div><div id="meBody"></div></div>`;
+  $('meTabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b)sMe(b.dataset.k)};$('meAva2').onclick=pickAva;
   const B=$('meBody');
   if(tab==='nl'){const rd=radarOf(P);
     B.innerHTML=`<div class="nlgrid"><div class="card"><h3>Chỉ số năng lực</h3><p class="muted" style="margin:2px 0">Tỉ lệ trả lời đúng ngay lần đầu theo từng mảng kiến thức</p>${radarSvg(rd)}</div>
@@ -957,7 +982,7 @@ async function rankView(B,mode='week'){
   if(!ME.classId){$('lbList').innerHTML='<p class="muted">Em chưa vào lớp nào.</p>';return}
   const all=await DB.query('progress',[['classId','==',ME.classId]]),wk=wkey(),val=p=>mode==='week'?(p.week===wk?p.xpWeek:0):p.xp;
   all.sort((a,b)=>val(b)-val(a));
-  $('lbList').innerHTML=all.map((p,i)=>`<div class="lbr ${p.uid===ME.uid?'me':''}"><div class="r ${i<3?'g'+(i+1):''}">${i+1}</div><div><b>${esc(p.name)}</b><br><small class="muted">${Object.keys(p.badges||{}).length} huy hiệu · ${Object.keys(p.cards||{}).length} Linh thẻ</small></div><b>${val(p)} XP</b></div>`).join('');
+  $('lbList').innerHTML=all.map((p,i)=>`<div class="lbr ${p.uid===ME.uid?'me':''}"><div class="r ${i<3?'g'+(i+1):''}">${i+1}</div>${avaImg(p,'student','ava md')}<div><b>${esc(p.name)}</b><br><small class="muted">${Object.keys(p.badges||{}).length} huy hiệu · ${Object.keys(p.cards||{}).length} Linh thẻ</small></div><b>${val(p)} XP</b></div>`).join('');
 }
 async function sInbox(){sTop('Hộp thư');$('view').innerHTML=`<div class="view"><h2>Lời nhắn từ giáo viên</h2><div class="list" id="ib"><p class="muted">Đang tải…</p></div></div>`;
   const cm=(await refreshUnread()).sort((a,b)=>b.at-a.at);
@@ -1143,7 +1168,7 @@ function drawTable(){
   const cols=[['name','Học sinh'],['xp','XP'],['xpWeek','XP tuần'],['streak','Chuỗi'],['units','Sao'],['acc','Đúng'],['last','Lần cuối'],['bd','Huy hiệu'],['st','Trạng thái']];
   const v=p=>({name:p.name,xp:p.xp,xpWeek:p.week===wkey()?p.xpWeek:0,streak:streakOf(p),units:totalStars(p),acc:accOf(p)??-1,last:p.last||0,bd:Object.keys(p.badges||{}).length,st:status(p)[0]});
   const rows=ROWS.map(p=>({p,v:v(p)})).sort((a,b)=>{const x=a.v[SORT.k],y=b.v[SORT.k];return(typeof x==='string'?x.localeCompare(y,'vi'):x-y)*SORT.d});
-  $('stT').innerHTML=`<thead><tr>${cols.map(([k,l])=>`<th data-k="${k}" class="${k==='name'||k==='st'?'':'n'}">${l}${SORT.k===k?(SORT.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(({p,v})=>{const s=status(p);return`<tr class="row" data-u="${esc(p.uid)}"><td><b>${esc(p.name)}</b><br><small class="muted">${esc(p.username)}</small></td><td class="n">${v.xp}</td><td class="n">${v.xpWeek}</td><td class="n">${v.streak}</td><td class="n">${v.units}</td><td class="n">${v.acc<0?'–':v.acc+'%'}</td><td class="n">${ago(p.last)}</td><td class="n">${v.bd}</td><td><span class="pill ${s[1]}">${s[0]}</span></td></tr>`}).join(''):`<tr><td colspan="9" class="muted">Chưa có học sinh nào. Đưa mã lớp ${esc(CUR.code)} cho học sinh để đăng ký.</td></tr>`}</tbody>`;
+  $('stT').innerHTML=`<thead><tr>${cols.map(([k,l])=>`<th data-k="${k}" class="${k==='name'||k==='st'?'':'n'}">${l}${SORT.k===k?(SORT.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(({p,v})=>{const s=status(p);return`<tr class="row" data-u="${esc(p.uid)}"><td><div class="who">${avaImg(p,'student','ava md')}<div><b>${esc(p.name)}</b><br><small class="muted">${esc(p.username)}</small></div></div></td><td class="n">${v.xp}</td><td class="n">${v.xpWeek}</td><td class="n">${v.streak}</td><td class="n">${v.units}</td><td class="n">${v.acc<0?'–':v.acc+'%'}</td><td class="n">${ago(p.last)}</td><td class="n">${v.bd}</td><td><span class="pill ${s[1]}">${s[0]}</span></td></tr>`}).join(''):`<tr><td colspan="9" class="muted">Chưa có học sinh nào. Đưa mã lớp ${esc(CUR.code)} cho học sinh để đăng ký.</td></tr>`}</tbody>`;
   $('stT').onclick=e=>{const th=e.target.closest('th'),tr=e.target.closest('tr.row');if(th){const k=th.dataset.k;SORT=SORT.k===k?{k,d:-SORT.d}:{k,d:k==='name'?1:-1};drawTable()}if(tr)studentDetail(ROWS.find(p=>p.uid===tr.dataset.u))};
 }
 async function studentDetail(p){
