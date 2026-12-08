@@ -8,3 +8,6 @@ NHẠC NỀN (assets/music/) — đã chỉnh âm lượng cho đều nhau, khô
 - tiggo, tigrun: "Two Simple Game Music Loops" — qubodup, CC0. https://opengameart.org/content/two-simple-game-music-loops
 - wisdom, sweet, winter, just: "Short Loops Background Music Pack" (A Brand New Wisdom, Swinging Sweet, Winter Dust, Just Saying Tho) — hernandack, CC0. https://opengameart.org/content/short-loops-background-music-pack
 - happy: "Happy Clappy Loop" — OwlishMedia, CC0. https://opengameart.org/content/happy-clappy-loop
+
+BIỂU TƯỢNG 3D (menu, đường ải, khu học, đảo, rương, huy hiệu)
+- Bộ "3D Icon Collection" của spacepixelcreative trên Envato Elements: Education, Back To School, Treasure, Social Media, Vacation V.2, Agriculture, Agriculture V.2. Tải bằng tài khoản Envato Elements trả phí của tác giả, giấy phép Envato Elements (dùng trong dự án này; không phân phối lại riêng lẻ các tệp ảnh).

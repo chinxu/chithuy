@@ -336,6 +336,22 @@ img{max-width:100%}
 .bgmpop{position:fixed;z-index:80;width:260px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .bgmpop input[type=range]{width:100%;accent-color:#0f9e99}
 .sw{position:relative;display:inline-block;width:46px;height:26px}.sw input{opacity:0;width:0;height:0}.sw i{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s;cursor:pointer}.sw i::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+i{background:#0f9e99}.sw input:checked+i::before{transform:translateX(20px)}
+
+/* v6: biểu tượng 3D Envato */
+.topic .num.zt{width:58px;height:58px;border-radius:16px;background:color-mix(in srgb,var(--c) 14%,#fff);border:2px solid color-mix(in srgb,var(--c) 35%,#fff);position:relative;color:var(--ink)}
+.topic .num.zt .zimg{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 2px rgb(0 0 0/.18))}
+.topic .num.zt b{position:absolute;right:-6px;bottom:-6px;min-width:24px;height:22px;padding:0 5px;border-radius:11px;background:var(--c);color:#fff;font-size:13px;line-height:22px;text-align:center;box-shadow:0 2px 0 rgb(0 0 0/.15)}
+.node2{background:#fff;border:5px solid var(--c);box-shadow:0 7px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.node2 .rimg{width:72%;height:72%}
+.node2.boss{background:#fff4e0;border-color:#f0a020;box-shadow:0 7px 0 #b96f00}
+.node2.lock{background:#eef1f4;border-color:#cfd6de;box-shadow:0 6px 0 #aab4bf}.node2.lock .rimg{width:52%;height:52%;opacity:.8}
+.node2.th{border-width:4px}
+.node2.chest{background:#fff3cf;border:5px solid #f0b429;box-shadow:0 7px 0 #b7791f}.node2 .cimg{width:78px}
+.nav .nimg{width:34px;height:34px;filter:drop-shadow(0 1px 1px rgb(0 0 0/.15))}
+.stat .ico{width:28px;height:28px}
+.gcard .gart .ico{max-height:84px}
+.node2.th .rimg{width:80%;height:80%}
+.xb .ico{width:28px;height:28px}
 </style>
 <style>@media(min-width:901px){.top #logout2{display:none}}</style><script>
 (()=>{
@@ -806,7 +822,7 @@ function sIsland(id){
   $('view').innerHTML=`<div class="view"><button class="btn ghost sm" id="back">← Bản đồ</button>
    <div class="ihead" style="--c:${I.c}"><small>${I.id==='TT'?'Đảo luyện thêm · ngân hàng câu hỏi biện pháp tu từ':I.id==='LD'?'Luyện đề đọc hiểu theo dạng đề kiểm tra giữa kì, cuối kì I':'Đảo '+I.n+' · SGK Ngữ văn 7'}</small><h2>${esc(I.name)}</h2><div class="prog"><i style="width:${islPct(P,id)}%"></i></div><span>Hoàn thành ${islPct(P,id)}% · ${I.topics.reduce((s,t)=>s+topicStars(P,t),0)}/${I.topics.reduce((s,t)=>s+topicMax(t),0)} sao</span></div>
    ${!I.bonus&&!I.topics.some(t=>['tri','vb'].includes(TOP[t].zone))?'<p class="muted" style="margin-top:14px">Khu Tri thức và Khu Văn bản của bài này đang được soạn. Em ôn trước phần Tiếng Việt nhé.</p>':''}${ZONES.filter(([z])=>I.topics.some(t=>TOP[t].zone===z)).map(([z,zn,zd])=>`<div class="zone z-${z}"><h3>${zn}</h3><small class="muted">${zd}</small></div><div class="list">${I.topics.filter(t=>TOP[t].zone===z).map((t,i)=>{const pc=topicPct(P,t),T=TOP[t];return`<div class="item topic" data-t="${t}" role="button" tabindex="0">
-     <span class="num" style="background:${I.c}">${ZN[z]}${i+1}</span><div class="grow"><h3>${esc(T.name)}</h3><div class="bar" style="margin-top:6px"><i style="width:${pc}%;background:#2fae5b"></i></div><small class="muted">${AI[t].length} ải · ${topicStars(P,t)}/${topicMax(t)} sao${P.chests[t]?' · đã mở rương':''}</small></div><b>${pc}%</b><span class="play">▶</span></div>`}).join('')}</div>`).join('')}</div>`;
+     <span class="num zt" style="--c:${I.c}">${ICO('zone/'+z,'zimg')}<b>${ZN[z]}${i+1}</b></span><div class="grow"><h3>${esc(T.name)}</h3><div class="bar" style="margin-top:6px"><i style="width:${pc}%;background:#2fae5b"></i></div><small class="muted">${AI[t].length} ải · ${topicStars(P,t)}/${topicMax(t)} sao${P.chests[t]?' · đã mở rương':''}</small></div><b>${pc}%</b><span class="play">▶</span></div>`}).join('')}</div>`).join('')}</div>`;
   $('back').onclick=()=>sGo('map');
   $('view').onclick=e=>{const b=e.target.closest('[data-t]');if(b)sGo('topic',b.dataset.t)};
   $('view').onkeydown=e=>{const b=e.target.closest('[data-t]');if(b&&e.key==='Enter')sGo('topic',b.dataset.t)};
@@ -977,7 +993,7 @@ const GAMES=[
  {id:'chest',n:'Mở rương',d:'Chọn rương, trả lời đúng để mở. 5 chìa khoá mỗi lượt.',c:'#e09a12',art:ICO('game/chest')},
  {id:'fish',n:'Câu kho báu',d:'90 giây thả câu: mỗi câu đúng kéo lên một con cá hoặc rương báu.',c:'#3a6fb0',art:ICO('game/fish_orange')+ICO('game/fish_blue')},
  {id:'potion',n:'Pha phép thuật',d:'Đúng 3 câu liền để pha bình thuốc hồi đầy tim.',c:'#7a5af0',art:ICO('game/testtube')+ICO('game/crystal')},
- {id:'garden',n:'Chăm vườn chữ',d:'Mỗi câu đúng tưới một luống. Mỗi luống tưới 1 lần/ngày, hoa nở thì thu hoạch lấy xu.',c:'#2f8f4e',art:ICO('game/g5')+ICO('game/g3')},
+ {id:'garden',n:'Chăm vườn chữ',d:'Mỗi câu đúng tưới một luống. Mỗi luống tưới 1 lần/ngày, hoa nở thì thu hoạch lấy xu.',c:'#2f8f4e',art:ICO('game/can')+ICO('game/g3')},
  {id:'tree',n:'Cây đa lớp em',d:'Cả lớp góp XP để cây đa lớn lên. Trả lời đúng để góp sức.',c:'#5d8c2e',art:ICO('game/tree')},
 ];
 /* câu hỏi nhanh: lấy từ các chủ đề em đã học */
