@@ -1548,6 +1548,7 @@ async function tData(){
 const QT={VB:'Văn bản / ngữ liệu',TN:'Trắc nghiệm',DS:'Đúng / Sai',TLN:'Trả lời ngắn',NOI:'Nối cột',TL:'Tự luận'};
 const QTS={VB:'Văn bản',TN:'Trắc nghiệm',DS:'Đúng/Sai',TLN:'Trả lời ngắn',NOI:'Nối cột',TL:'Tự luận'};
 const ABC='ABCDEF';
+const MAU_XL=/github\.io$/.test(location.hostname)?'assets/mau/mau_de_kiem_tra.xlsx':'https://chinxu.github.io/chithuy/assets/mau/mau_de_kiem_tra.xlsx';
 const SHEETJS='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 const normA=s=>String(s??'').normalize('NFC').toLowerCase().replace(/\s+/g,' ').replace(/^[\s"“”'‘’.,;:!?…()]+|[\s"“”'‘’.,;:!?…()]+$/g,'').trim();
 const isCustom=t=>Array.isArray(t.qs);
@@ -1660,7 +1661,7 @@ function drawCmp(){
    <section class="dsec"><div class="dhd"><h3>2. Câu hỏi <small class="muted">${T.n} câu · ${fpt(T.pts)} điểm${T.miss?` · ${T.miss} câu chưa có điểm`:''}</small></h3>
      <div class="cp-tools"><button class="btn ghost sm" id="cEven">Chia đều 10 điểm</button></div></div>
     <div class="cp-add"><span class="muted">Thêm:</span>${Object.keys(QT).map(k=>`<button class="btn ghost sm" data-add="${k}">+ ${QTS[k]}</button>`).join('')}</div>
-    <div class="cp-add"><span class="muted">Hoặc:</span><button class="btn sm" id="cXl">Nhập từ Excel</button><a class="btn ghost sm" href="assets/mau/mau_de_kiem_tra.xlsx" download="Mau de kiem tra.xlsx">Tải file Excel mẫu</a><button class="btn ghost sm" id="cBank">Lấy câu từ ngân hàng của web</button><input type="file" id="cFile" accept=".xlsx,.xls,.ods" hidden></div>
+    <div class="cp-add"><span class="muted">Hoặc:</span><button class="btn sm" id="cXl">Nhập từ Excel</button><a class="btn ghost sm" href="${MAU_XL}" download="Mau de kiem tra.xlsx" target="_blank" rel="noopener">Tải file Excel mẫu</a><button class="btn ghost sm" id="cBank">Lấy câu từ ngân hàng của web</button><input type="file" id="cFile" accept=".xlsx,.xls,.ods" hidden></div>
     <div class="cp-list" id="cList">${CMP.qs.length?CMP.qs.map((q,i)=>`<div class="cp-item ${q.type==='VB'?'vb':''}" data-i="${i}">
        <div class="cp-h"><span class="pill kd">${q.type==='VB'?'Văn bản':'Câu '+(++no)+' · '+QTS[q.type]}</span>${q.type!=='VB'?`<label class="cp-pt">Điểm <input type="number" min="0" step="0.25" value="${q.pts??''}" data-pt="${i}" aria-label="Điểm câu ${no}"></label>`:''}
         <span class="grow"></span><button class="xb2" data-up="${i}" aria-label="Lên" ${i?'':'disabled'}>↑</button><button class="xb2" data-dn="${i}" aria-label="Xuống" ${i<CMP.qs.length-1?'':'disabled'}>↓</button><button class="btn ghost sm" data-ed="${i}">Sửa</button><button class="btn ghost sm" data-rm="${i}">Xóa</button></div>
