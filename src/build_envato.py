@@ -97,15 +97,15 @@ E2 = '/home/claude/env2/trim/'
 def env2(n):
     return Image.open(E2 + n + '.png').convert('RGBA')
 
-CARD = {'c_hoai': 'kids_avatars_boy', 'c_bongchanh': 'nature_and_ecology_bird_nest', 'c_an': 'kids_avatars_student',
-        'c_co': 'kids_avatars_farmer', 'c_tianuoi': 'organic_farming_farmer', 'c_linh': 'quality_control_certified',
-        'c_lacomnep': 'organic_farming_plant', 'c_gio': 'sky_and_weather_windy', 'c_concon': 'romance_love_letter',
-        'c_duysen': 'study_books_with_apple', 'c_ech': 'cute_animals_frog_emoji', 'c_hoco': 'cute_animals_tiger_emoji',
-        'c_thomoc': 'survival_axe', 'c_hokhanh': 'nature_and_ecology_forest', 'c_cotutu': 'cute_animals_owl_emoji',
-        'c_cauBe3': 'kids_avatars_musician', 'c_antunai': 'kids_avatars_girl', 'c_thuyen': 'sky_and_weather_sunrise',
-        'c_bo': 'organic_farming_watering', 'c_chienchien': 'cute_animals_chick_emoji', 'c_hoatim': 'flowers_violet_flower',
-        'c_aocham': 'flowers_iris', 'c_cogome': 'organic_farming_farmer_hat', 'c_khanlen': 'gift_collection_pink_gift',
-        'c_hatthoc': 'organic_farming_haystack', 'c_thukhoa': 'study_graduation'}
+CARD = {'c_hoai': 'bees_bee', 'c_bongchanh': 'cute_animals_eagle_emoji', 'c_an': 'cute_animals_otter_emoji',
+        'c_co': 'cute_animals_monkey_emoji', 'c_tianuoi': 'cute_animals_dragon_emoji', 'c_linh': 'cute_animals_elephant_emoji',
+        'c_lacomnep': 'cute_animals_pig_emoji', 'c_gio': 'cute_animals_rabbit_emoji', 'c_concon': 'cny_lion_dance',
+        'c_duysen': 'cute_animals_bear_emoji', 'c_cauBe3': 'cute_animals_cat_emoji', 'c_antunai': 'cute_animals_dog_emoji',
+        'c_thuyen': 'ocean_life_dolphin', 'c_bo': 'ocean_life_turtle', 'c_chienchien': 'cute_animals_chick_emoji',
+        'c_hoatim': 'nature_and_ecology_blue_butterfly', 'c_aocham': 'cute_animals_deer_emoji', 'c_cogome': 'cny_fish',
+        'c_ech': 'cute_animals_frog_emoji', 'c_hoco': 'cute_animals_tiger_emoji', 'c_thomoc': 'cute_animals_cow_emoji',
+        'c_hokhanh': 'cute_animals_axolotl_emoji', 'c_cotutu': 'cute_animals_owl_emoji', 'c_khanlen': 'cute_animals_penguin_emoji',
+        'c_hatthoc': 'cute_animals_hamster_emoji', 'c_thukhoa': 'cny_happy_chinese_new_year'}
 import glob as _g
 def pick(n):
     if os.path.exists(E2 + n + '.png'): return env2(n)

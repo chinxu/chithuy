@@ -290,36 +290,34 @@ for q in Q:
 
 # ================= LINH THẺ =================
 # r: 1 thường, 2 hiếm, 3 huyền thoại (nhân vật đồng hành)
+# Linh thẻ: con vật và linh vật may mắn của từng đảo. Thẻ Huyền thoại (r=3) là bạn đồng hành của đảo.
 CARDS = [
- dict(id='c_hoai', isl='D1', r=1, icon='kid', name='Hoài', src='Bồng chanh đỏ – Đỗ Chu', d='Cậu bé mê chim trong truyện "Bồng chanh đỏ". Qua câu chuyện về đôi chim, Hoài lớn lên trong nhận thức và biết yêu thương thiên nhiên.'),
- dict(id='c_bongchanh', isl='D1', r=2, icon='bird', name='Chim bồng chanh đỏ', src='Bồng chanh đỏ – Đỗ Chu', d='Loài chim nhỏ có bộ lông rực rỡ, được nhà văn Đỗ Chu miêu tả tỉ mỉ, sống động.'),
- dict(id='c_an', isl='D1', r=1, icon='kid', name='An', src='Đi lấy mật – Đoàn Giỏi', d='Cậu bé lưu lạc vì chiến tranh, được gia đình Cò cưu mang. Theo tía nuôi vào rừng U Minh, An khám phá bao điều mới lạ.'),
- dict(id='c_co', isl='D1', r=1, icon='kid', name='Cò', src='Đi lấy mật – Đoàn Giỏi', d='Cậu bé sinh ra và lớn lên giữa rừng U Minh, thạo đường rừng, hiểu tập tính của loài ong.'),
- dict(id='c_tianuoi', isl='D1', r=3, icon='man', name='Tía nuôi của An', src='Đi lấy mật – Đoàn Giỏi', d='Người cha nuôi hiền hậu, giàu kinh nghiệm sống ở rừng phương Nam. Nhân vật đồng hành của Đảo 1.'),
- dict(id='c_linh', isl='D2', r=2, icon='star', name='Người lính', src='Đồng dao mùa xuân – Nguyễn Khoa Điềm', d='Người lính trẻ đã ngã xuống, mãi trẻ trung trong kí ức của quê hương và đồng đội.'),
- dict(id='c_lacomnep', isl='D2', r=1, icon='leaf', name='Lá cơm nếp', src='Gặp lá cơm nếp – Thanh Thảo', d='Chiếc lá thơm mùi xôi, gợi người con xa nhà nhớ mẹ, nhớ quê hương.'),
- dict(id='c_gio', isl='D2', r=1, icon='wind', name='Cơn gió trở mùa', src='Trở gió – Nguyễn Ngọc Tư', d='Cơn gió mỗi năm lại trở về, đánh thức trong lòng người bao nỗi nhớ và những rung động khó gọi thành tên.'),
- dict(id='c_concon', isl='D2', r=3, icon='heart', name='Người con xa quê', src='Gặp lá cơm nếp – Thanh Thảo', d='Người con mang theo hương vị quê nhà trên mọi nẻo đường. Nhân vật đồng hành của Đảo 2.'),
- dict(id='c_duysen', isl='D3', r=2, icon='book', name='Thầy Đuy-sen', src='Người thầy đầu tiên – Ai-tơ-ma-tốp', d='Người thầy kiên trì dạy chữ cho trẻ em vùng quê nghèo, hết lòng bảo vệ học trò.'),
+ dict(id='c_hoai', isl='D1', r=1, icon='bee', name='Ong mật U Minh', src='Gợi từ "Đi lấy mật" – Đoàn Giỏi', d='Đàn ong rừng U Minh siêng năng làm mật. Ong chỉ đốt khi tổ bị phá, nên người "ăn ong" phải hiểu tập tính của chúng.'),
+ dict(id='c_bongchanh', isl='D1', r=2, icon='bird', name='Đại bàng Bầu Trời', src='Linh vật Đảo 1', d='Sải cánh trên bầu trời tuổi thơ, nhắc em luôn mơ ước bay cao, bay xa.'),
+ dict(id='c_an', isl='D1', r=1, icon='otter', name='Rái cá rừng tràm', src='Gợi từ "Đi lấy mật" – Đoàn Giỏi', d='Chú rái cá tinh nghịch sống bên những con kênh ở rừng tràm phương Nam.'),
+ dict(id='c_co', isl='D1', r=1, icon='monkey', name='Khỉ con lém lỉnh', src='Linh vật Đảo 1', d='Leo trèo giỏi, hay tò mò khám phá như những đứa trẻ trong các trang văn tuổi thơ.'),
+ dict(id='c_tianuoi', isl='D1', r=3, icon='dragon', name='Rồng con Tuổi Thơ', src='Bạn đồng hành Đảo 1', d='Rồng là linh vật đứng đầu tứ linh, tượng trưng cho sức mạnh và may mắn. Rồng con đồng hành cùng em trên Đảo 1.'),
+ dict(id='c_linh', isl='D2', r=2, icon='elephant', name='Voi con mê đồng dao', src='Gợi từ "Đồng dao mùa xuân"', d='Voi con thích nghe những câu đồng dao, vừa nghe vừa vẫy tai theo nhịp.'),
+ dict(id='c_lacomnep', isl='D2', r=1, icon='pig', name='Heo đất may mắn', src='Linh vật Đảo 2', d='Heo đất giữ từng đồng tiết kiệm. Ở quê, heo đất là món quà mong ước đủ đầy.'),
+ dict(id='c_gio', isl='D2', r=1, icon='rabbit', name='Thỏ con đón gió', src='Gợi từ "Trở gió" – Nguyễn Ngọc Tư', d='Thỏ con vểnh tai nghe cơn gió trở mùa, đoán xem gió mang theo điều gì.'),
+ dict(id='c_concon', isl='D2', r=3, icon='lion', name='Lân may mắn', src='Bạn đồng hành Đảo 2', d='Lân là một trong tứ linh. Múa lân ngày Tết để cầu may, xua điều xấu. Lân đồng hành cùng em trên Đảo 2.'),
+ dict(id='c_duysen', isl='D3', r=2, icon='bear', name='Gấu nâu hiền lành', src='Linh vật Đảo 3', d='To khoẻ mà hiền, luôn che chở bạn nhỏ, như người thầy che chở học trò.'),
+ dict(id='c_cauBe3', isl='D3', r=1, icon='cat', name='Mèo mướp', src='Gợi từ "Vừa nhắm mắt vừa mở cửa sổ"', d='Nhắm mắt vẫn biết khu vườn có gì nhờ đôi tai thính và chiếc mũi nhạy.'),
+ dict(id='c_antunai', isl='D3', r=1, icon='dog', name='Cún con trung thành', src='Linh vật Đảo 3', d='Cún con luôn quấn quýt bên người thân, biểu tượng của tình nghĩa.'),
+ dict(id='c_thuyen', isl='D3', r=1, icon='dolphin', name='Cá heo làng chài', src='Gợi từ "Quê hương" – Tế Hanh', d='Cá heo bơi theo thuyền ra khơi, vui đùa giữa sóng biển quê hương.'),
+ dict(id='c_bo', isl='D3', r=3, icon='turtle', name='Rùa thần', src='Bạn đồng hành Đảo 3', d='Rùa (quy) là một trong tứ linh, tượng trưng cho sự bền bỉ và trường thọ. Rùa thần đồng hành cùng em trên Đảo 3.'),
+ dict(id='c_chienchien', isl='D4', r=1, icon='chick', name='Gà con vàng', src='Linh vật Đảo 4', d='Gà con lon ton đón nắng xuân, kêu "chiếp chiếp" vang cả sân.'),
+ dict(id='c_hoatim', isl='D4', r=1, icon='butterfly', name='Bướm xanh mùa xuân', src='Gợi từ "Mùa xuân nho nhỏ" – Thanh Hải', d='Bướm bay lượn bên bông hoa tím biếc giữa dòng sông xanh.'),
+ dict(id='c_aocham', isl='D4', r=2, icon='deer', name='Hươu sao vùng núi', src='Gợi từ "Đường núi" – Nguyễn Đình Thi', d='Hươu sao nhanh nhẹn, nhảy qua những nương rẫy vùng cao.'),
+ dict(id='c_cogome', isl='D4', r=3, icon='koi', name='Cá chép đỏ', src='Bạn đồng hành Đảo 4', d='Cá chép vượt vũ môn hoá rồng: biểu tượng của sự kiên trì và học hành đỗ đạt. Cá chép đồng hành cùng em trên Đảo 4.'),
  dict(id='c_ech', isl='D6', r=1, icon='frog', name='Ếch ngồi đáy giếng', src='Ếch ngồi đáy giếng – Trang Tử', d='Chú ếch tưởng cái giếng là cả thế giới, cho đến khi nghe rùa kể về biển đông.'),
  dict(id='c_hoco', isl='D6', r=2, icon='tiger', name='Con hổ có nghĩa', src='Con hổ có nghĩa – Vũ Trinh', d='Con hổ biết đền ơn người đã giúp mình, một câu chuyện về lòng biết ơn.'),
- dict(id='c_thomoc', isl='D6', r=1, icon='axe', name='Anh thợ mộc', src='Đẽo cày giữa đường – Ngụ ngôn', d='Người thợ ai bảo gì cũng nghe theo nên mất hết vốn liếng. Bài học về chính kiến.'),
- dict(id='c_hokhanh', isl='D7', r=2, icon='cave', name='Hồ Khanh', src='Dấu ấn Hồ Khanh – Nhật Văn', d='Người dân vùng di sản đã phát hiện hang Sơn Đoòng và nhiều hang động tuyệt đẹp.'),
- dict(id='c_cotutu', isl='TT', r=3, icon='owl', name='Cú Tu Từ', src='Linh vật của web', d='Chú cú thông thái thuộc làu mọi biện pháp tu từ, người bạn đồng hành mặc định. Huyền thoại của Đảo Tu từ.'),
-]
-
-CARDS += [
- dict(id='c_cauBe3', isl='D3', r=1, icon='kid', name='Cậu bé có "con mắt thần"', src='Vừa nhắm mắt vừa mở cửa sổ – Nguyễn Ngọc Thuần', d='Nhắm mắt vẫn "nhìn" được cả khu vườn bằng đôi tay, đôi tai và chiếc mũi tuyệt nhất thế giới.'),
- dict(id='c_antunai', isl='D3', r=1, icon='kid', name='An-tư-nai', src='Người thầy đầu tiên – Ai-tơ-ma-tốp', d='Cô bé mồ côi dạn dĩ, được thầy Đuy-sen dạy chữ và giúp lên tỉnh học, sau này trở thành viện sĩ.'),
- dict(id='c_thuyen', isl='D3', r=1, icon='boat', name='Con thuyền ra khơi', src='Quê hương – Tế Hanh', d='Chiếc thuyền hăng như con tuấn mã, cánh buồm như mảnh hồn làng chài.'),
- dict(id='c_bo', isl='D3', r=3, icon='man', name='Người bố trồng hoa', src='Vừa nhắm mắt vừa mở cửa sổ – Nguyễn Ngọc Thuần', d='Người bố dạy con cảm nhận thế giới bằng mọi giác quan và trân trọng mọi món quà. Nhân vật đồng hành của Đảo 3.'),
- dict(id='c_chienchien', isl='D4', r=1, icon='bird', name='Chim chiền chiện', src='Mùa xuân nho nhỏ – Thanh Hải', d='Tiếng hót vang trời rơi thành từng giọt long lanh trong bàn tay nhà thơ.'),
- dict(id='c_hoatim', isl='D4', r=1, icon='flower', name='Bông hoa tím biếc', src='Mùa xuân nho nhỏ – Thanh Hải', d='Bông hoa mọc giữa dòng sông xanh, mở đầu bức tranh mùa xuân xứ Huế.'),
- dict(id='c_aocham', isl='D4', r=2, icon='girl', name='Dải áo chàm bay múa', src='Đường núi – Nguyễn Đình Thi', d='Áo chàm, tiếng hát trên nương: niềm vui lặng thầm của buổi chiều vùng núi.'),
- dict(id='c_cogome', isl='D4', r=3, icon='girl', name='Cô gái Gò Me', src='Gò Me – Hoàng Tố Nguyên', d='Má núng đồng tiền, nghiêng nón làm duyên, giọng hò làm say lòng trai Biên Hoà. Nhân vật đồng hành của Đảo 4.'),
- dict(id='c_khanlen', isl='LD', r=1, icon='gift', name='Chiếc khăn len của bà', src='Đề luyện 1', d='Món quà không mua được ở cửa hàng nào.'),
- dict(id='c_hatthoc', isl='LD', r=2, icon='grain', name='Hạt thóc kiên gan', src='Đề luyện 3', d='Mưa dầm nắng gắt, hạt thóc vẫn vươn mầm thành bát cơm thơm.'),
- dict(id='c_thukhoa', isl='LD', r=3, icon='owl', name='Thủ khoa Luyện đề', src='Đảo Luyện đề', d='Danh hiệu cho người chinh phục mọi đề luyện. Nhân vật đồng hành của Đảo Luyện đề.'),
+ dict(id='c_thomoc', isl='D6', r=1, icon='cow', name='Trâu kéo cày', src='Gợi từ "Đẽo cày giữa đường"', d='Trâu là bạn nhà nông. Cái cày phải đẽo đúng thì trâu mới kéo được.'),
+ dict(id='c_hokhanh', isl='D7', r=2, icon='axolotl', name='Kỳ giông hang động', src='Gợi từ "Dấu ấn Hồ Khanh"', d='Sinh vật nhỏ bé sống trong lòng hang tối, nhắc em về những hang động kì vĩ của Phong Nha – Kẻ Bàng.'),
+ dict(id='c_cotutu', isl='TT', r=3, icon='owl', name='Cú Tu Từ', src='Linh vật của web', d='Chú cú thông thái thuộc làu mọi biện pháp tu từ. Huyền thoại và bạn đồng hành của Đảo Tu từ.'),
+ dict(id='c_khanlen', isl='LD', r=1, icon='penguin', name='Cánh cụt quàng khăn', src='Gợi từ đề luyện 1 "Chiếc khăn len của bà"', d='Trời lạnh đã có chiếc khăn len ấm áp, món quà không mua được ở đâu.'),
+ dict(id='c_hatthoc', isl='LD', r=2, icon='hamster', name='Chuột giữ thóc', src='Gợi từ đề luyện 3 "Hạt thóc"', d='Chăm chỉ cất từng hạt thóc vàng cho mùa đông, chẳng bỏ phí hạt nào.'),
+ dict(id='c_thukhoa', isl='LD', r=3, icon='rabbit', name='Thỏ ngọc Thủ khoa', src='Bạn đồng hành Đảo Luyện đề', d='Thỏ ngọc giương cao tấm bảng vinh danh người chinh phục mọi đề luyện.'),
 ]
 
 out = dict(islands=ISLANDS, topics=TOPICS, areas=AREAS, questions=Q, cards=CARDS, passages=PASSAGES)
