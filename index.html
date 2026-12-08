@@ -695,7 +695,6 @@ const BADGES=[
  {id:'cards10',n:'Nhà sưu tập',d:'Có 10 Linh thẻ khác nhau',c:'#b0408a',g:'10',ok:p=>cardCount(p)>=10},
  {id:'legend',n:'Bạn đồng hành',d:'Mở một nhân vật đồng hành mới',c:'#d4a106',g:'♛',ok:p=>CARDS.some(c=>c.r===3&&c.id!=='c_cotutu'&&p.cards[c.id])},
  {id:'garden',n:'Người làm vườn',d:'Thu hoạch bông hoa đầu tiên',c:'#5d8c2e',g:'✿',ok:p=>p.garden.harvest>=1},
- {id:'games5',n:'Nhà thám hiểm',d:'Chơi đủ 5 trò trong Sân chơi',c:'#3a6fb0',g:'5',ok:p=>Object.keys(p.games||{}).length>=5},
  {id:'test1',n:'Thí sinh',d:'Nộp bài kiểm tra đầu tiên',c:'#5f6b80',g:'KT',ok:p=>p.stats.tests>=1},
  {id:'test10',n:'Điểm 10',d:'Đạt điểm tuyệt đối bài kiểm tra',c:'#d4a106',g:'10',ok:p=>p.stats.test10>=1},
 ];
@@ -912,8 +911,8 @@ function endScreen(title,sub,kpis,btn,extra=''){
   $('lb').innerHTML=`<div class="end">${typeof ME!=='undefined'&&ME?myAva('ava endava myava'+(sad?'':' hop')):guideImg('cheer0','guide big')}<h2>${esc(title)}</h2><p>${esc(sub)}</p>${kpis?`<div class="kpis">${kpis.map(([v,l])=>`<div><b>${esc(v)}</b>${esc(l)}</div>`).join('')}</div>`:''}${extra}</div>`;
   $('fbtn').onclick=closeSession;$('fbtn').focus();
 }
-function noHeart(){$('ov').classList.add('on');endScreen('Hết tim rồi!','Cứ 5 phút sẽ hồi 1 tim. Em cũng có thể mở phần Lý thuyết của một cửa để ôn bài và hồi ngay 1 tim.',null,'Về bản đồ')}
-function closeSession(){ttsStop();hideMascot();BGM.scene(ME&&ME.role==='teacher'?null:VIEW==='play'?'game':'map');if(SS)clearInterval(SS.tick);$('ov').classList.remove('on');document.body.style.overflow='';const after=SS&&SS.after;SS=null;after&&after()}
+function noHeart(){$('ov').classList.add('on');endScreen('Hết tim rồi!','Cứ 5 phút sẽ hồi 1 tim. Em cũng có thể mở phần Lý thuyết của một cửa để ôn bài và hồi ngay 1 tim.',null,'Về Hành trình')}
+function closeSession(){ttsStop();hideMascot();BGM.scene(ME&&ME.role==='teacher'?null:'map');if(SS)clearInterval(SS.tick);$('ov').classList.remove('on');document.body.style.overflow='';const after=SS&&SS.after;SS=null;after&&after()}
 let closeArm=0;
 $('lClose').onclick=()=>{if(!SS)return closeSession();
   if(SS.mode==='test'&&!SS.ended){if(Date.now()-closeArm>3000){closeArm=Date.now();return toast('Bấm X lần nữa để nộp bài ngay')}return finishSession()}
@@ -930,7 +929,7 @@ document.addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))ret
 /* ---------- HỌC SINH ---------- */
 let ME=null,P=null,CLS=null,VIEW='map',UNREAD=0,saveT;
 function saveP(now){clearTimeout(saveT);const go=()=>{DB.set('progress',ME.uid,P).catch(e=>toast(errMsg(e)));DB.set('reports',P.parentCode,buildReport(P,CLS)).catch(()=>{})};if(now)return go();saveT=setTimeout(go,400)}
-const SNAV=[['map','map','Hành trình khám phá','Hành trình'],['play','game','Sân chơi'],['cards','cardi','Linh thẻ'],['tests','clip','Kiểm tra'],['me','user','Hồ sơ']];
+const SNAV=[['map','map','Hành trình khám phá','Hành trình'],['cards','cardi','Linh thẻ'],['tests','clip','Kiểm tra'],['me','user','Hồ sơ']];
 function shell(nav,cur,onNav){
   $('side').innerHTML=`<div class="brand"><img src="assets/cards/c_cotutu.png" alt="">Tiếng Việt 7</div>`+nav.map(([v,ic,l,sh])=>`<button class="nav ${v===cur?'on':''}" data-v="${v}"><img class="i nimg" src="assets/nav/${ic}.png" alt="">${sh?`<span class="lgl">${esc(l)}</span><span class="shl">${esc(sh)}</span>`:esc(l)}</button>`).join('')+
    `<div class="me"><button class="meava" id="meAva" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện">${myAva('ava lg myava')}<span>Đổi ảnh</span></button><b>${esc(ME.name)}</b><br><span class="muted">${esc(ME.role==='teacher'?'Giáo viên':'Lớp '+(CLS?.name||''))}</span><br><button class="btn ghost sm" id="logout" style="margin-top:8px"><img class="i" style="width:20px;height:20px" src="assets/nav/out.png" alt=""> Đăng xuất</button></div>`;
@@ -944,7 +943,7 @@ function pickAva(){const r=ME.role==='teacher'?'t':'s',cur=avaOf(ME.role==='teac
     if(r==='s'&&P){P.ava=k;saveP(true)}
     DB.set('users',ME.uid,{ava:k},true).catch(e=>toast(errMsg(e)));
     document.querySelectorAll('img.myava').forEach(i=>i.src=`assets/ava/${k}.png`);sTap&&sTap()}}
-function sTop(title){regen(P);if(!$('ov').classList.contains('on'))BGM.scene(VIEW==='play'?'game':'map');
+function sTop(title){regen(P);if(!$('ov').classList.contains('on'))BGM.scene('map');
   $('topbar').innerHTML=`<div class="ttl">${esc(title)}</div><div class="stat" title="Chuỗi ngày học">${ICO('ui/fire')}${streakOf(P)}</div><div class="stat" title="XP">${ICO('ui/star')}${P.xp}</div><div class="stat" title="Xu">${ICO('game/coin')}${P.coins}</div><div class="stat" title="Tim">${ICO('ui/heart')}${P.hearts}</div>`+
    bgmBtn('bgmB')+`<button class="xb" id="muteB" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh">${ICO('icons/'+(MUTE?'audioOff':'audioOn'),'ico dk')}</button><button class="xb" id="mailB" title="Hộp thư" aria-label="Hộp thư" style="position:relative">${ICO('ui/mail')}${UNREAD?`<span class="dot">${UNREAD}</span>`:''}</button><button class="xb" id="logout2" title="Đăng xuất" aria-label="Đăng xuất">${ICO('nav/out')}</button>`;
   $('bgmB').onclick=e=>bgmPanel(e.currentTarget);$('logout2').onclick=()=>DB.signOut();$('muteB').onclick=()=>{toggleMute();sTop(title);if(!MUTE)sTap()};$('mailB').onclick=()=>sGo('inbox');
@@ -957,7 +956,7 @@ async function studentBoot(){
 }
 async function refreshUnread(){try{const cm=await DB.query('comments',[['studentUid','==',ME.uid]]);UNREAD=cm.filter(c=>!c.read).length;return cm}catch(e){return[]}}
 function sGo(v,arg){VIEW=v;shell(SNAV,v.split(':')[0],sGo);
-  const f={map:sMap,isl:sIsland,topic:sTopic,play:sPlay,cards:sCards,tests:sTests,me:sMe,inbox:sInbox}[v];f(arg);window.scrollTo(0,0)}
+  const f={map:sMap,isl:sIsland,topic:sTopic,cards:sCards,tests:sTests,me:sMe,inbox:sInbox}[v]||sMap;f(arg);window.scrollTo(0,0)}
 
 /* ===== Bản đồ đảo ===== */
 /* thứ tự trên đường đi: Đảo Tu từ là trạm ôn sau Đảo 2 (biện pháp tu từ), Đảo Luyện đề là trạm ôn thi giữa kì I sau Đảo 4 */
@@ -969,7 +968,7 @@ function blob(cx,cy,r,seed){let d='';const n=9;for(let i=0;i<=n;i++){const a=i/n
 function smooth(d){return d}
 function sMap(){
   sTop('Hành trình khám phá');if(P.day?.d!==today())P.day={d:today(),xp:0};
-  const comp=CBY[P.companion]||CBY.c_cotutu,tips=['Mỗi ngày một ải, chuỗi lửa sẽ không tắt!','Đạt 3 sao ở một ải để nhận túi mù Linh thẻ.','Bí câu nào thì bấm "Tại sao?" để hiểu bài.','Ghé Sân chơi để kiếm thêm xu nhé!','Đọc lý thuyết trước khi vượt ải sẽ dễ hơn đó.'];
+  const comp=CBY[P.companion]||CBY.c_cotutu,tips=['Mỗi ngày một ải, chuỗi lửa sẽ không tắt!','Đạt 3 sao ở một ải để nhận túi mù Linh thẻ.','Bí câu nào thì bấm "Tại sao?" để hiểu bài.','Gom xu để đổi túi mù Linh thẻ nhé!','Đọc lý thuyết trước khi vượt ải sẽ dễ hơn đó.'];
   const route=ORDER.map(id=>POS[id]);
   let path='M'+route[0].join(' ');for(let i=1;i<route.length;i++){const[a,b]=route[i-1],[c,e]=route[i],my=(b+e)/2;path+=` C${a} ${my} ${c} ${my} ${c} ${e}`}
   const isl=ISL.map((I,k)=>{const[x,y]=POS[I.id]||[400,100];const has=!!I.topics,pct=has?islPct(P,I.id):0,w=I.bonus?170:210,src='isle_'+I.id;
@@ -1196,102 +1195,6 @@ function pickGuide(){
 
 /* móc kiểm thử tự động */
 window.__T={hideM:()=>hideMascot(),sGo:(v,a)=>sGo(v,a),get P(){return P},get BGM(){return BGM},get SC(){return typeof SS}};
-/* ---------- SÂN CHƠI: 5 trò chơi dùng chung ngân hàng câu hỏi ---------- */
-const GAMES=[
- {id:'chest',n:'Mở rương',d:'Chọn rương, trả lời đúng để mở. 5 chìa khoá mỗi lượt.',c:'#e09a12',art:ICO('game/chest')},
- {id:'fish',n:'Câu kho báu',d:'90 giây thả câu: mỗi câu đúng kéo lên một con cá hoặc rương báu.',c:'#3a6fb0',art:ICO('game/fish_orange')+ICO('game/fish_blue')},
- {id:'potion',n:'Pha phép thuật',d:'Đúng 3 câu liền để pha bình thuốc hồi đầy tim.',c:'#7a5af0',art:ICO('game/testtube')+ICO('game/crystal')},
- {id:'garden',n:'Chăm vườn chữ',d:'Mỗi câu đúng tưới một luống. Mỗi luống tưới 1 lần/ngày, hoa nở thì thu hoạch lấy xu.',c:'#2f8f4e',art:ICO('game/can')+ICO('game/g3')},
- {id:'tree',n:'Cây đa lớp em',d:'Cả lớp góp XP để cây đa lớn lên. Trả lời đúng để góp sức.',c:'#5d8c2e',art:ICO('game/tree')},
-];
-/* câu hỏi nhanh: lấy từ các chủ đề em đã học */
-function gamePool(){const learned=new Set(Object.keys(P.stars).map(k=>k.split('#')[0]));if(!learned.size)learned.add('tn');
-  return QS.filter(q=>learned.has(q.topic)&&!q.ps&&['mcq','pair','chat','fill'].includes(q.kind))}
-function quickQ(cb,title=''){
-  const pool=gamePool(),q=pool[Math.random()*pool.length|0],fill=q.kind==='fill',opts=fill?q.choices:q.options,ans=fill?q.choices.indexOf(q.answer):q.answer,order=shuffle(opts.map((_,i)=>i));
-  const ctx=q.kind==='pair'?q.pairs.map((p,i)=>`Câu ${i+1}: ${p}`).join('\n'):q.kind==='chat'?q.note:fill?q.sentence:q.text;
-  $('qqP').innerHTML=`<div style="--acc:${QCOL(q)}"><span class="tag">${esc(title||q.tag)}</span><div class="qp" style="font-size:20px">${esc(q.prompt)}</div>${ctx?`<div class="poem" style="font-size:15px">${esc(ctx)}</div>`:''}
-   <div class="opts">${order.map((o,n)=>`<button class="chip" data-qo="${o}"><b>${n+1}</b><span>${esc(opts[o])}</span></button>`).join('')}</div><div id="qqF"></div></div>`;
-  $('qq').classList.add('on');let done=false;
-  $('qqP').onclick=e=>{const b=e.target.closest('[data-qo]');
-    if(b&&!done){done=true;const ok=+b.dataset.qo===ans;b.classList.add(ok?'good':'wrong');if(!ok)document.querySelector(`[data-qo="${ans}"]`).classList.add('good');ok?sOk():sBad();
-      recordAns(P,{[q.id]:ok});
-      $('qqF').innerHTML=`<div class="fin" style="margin-top:12px"><div class="fb"><h3 style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'Chính xác!':'Chưa đúng'}</h3></div><button class="btn ghost sm" id="qqWhy">Tại sao?</button><button class="btn" id="qqGo">Tiếp tục</button></div>`;
-      $('qqWhy').onclick=()=>{if(!$('qqP').querySelector('.whyc'))$('qqF').insertAdjacentHTML('beforeend',whyHtml(q,ok))};
-      $('qqGo').onclick=()=>{$('qq').classList.remove('on');cb(ok)};$('qqGo').focus()}};
-}
-function gameReward(id){if(P.gday.d!==today())P.gday={d:today(),n:{}};return(P.gday.n[id]||0)<3}
-function gameDone(id){if(P.gday.d!==today())P.gday={d:today(),n:{}};P.gday.n[id]=(P.gday.n[id]||0)+1;P.games[id]=(P.games[id]||0)+1;wkAdd(P,{g:1});const nb=checkBadges(P);saveP(true);return nb}
-function sPlay(){
-  sTop('Sân chơi');
-  $('view').innerHTML=`<div class="view"><h2>Sân chơi</h2><p class="muted">Luyện lại kiến thức đã học qua 5 trò chơi. Mỗi trò có 3 lượt nhận thưởng mỗi ngày.</p>
-   <div class="ggrid">${GAMES.map(g=>`<button class="gcard" data-g="${g.id}" style="--gc:${g.c}"><span class="gart">${g.art}</span><b>${g.n}</b><small>${g.d}</small><span class="pill">${gameReward(g.id)?'Còn '+(3-(P.gday.d===today()?P.gday.n[g.id]||0:0))+' lượt thưởng':'Hết lượt thưởng hôm nay'}</span></button>`).join('')}</div></div>`;
-  $('view').querySelector('.ggrid').onclick=e=>{const b=e.target.closest('[data-g]');if(b)({chest:gChest,fish:gFish,potion:gPotion,garden:gGarden,tree:gTree})[b.dataset.g]()};
-}
-function gFrame(title,body){sTop(title);$('view').innerHTML=`<div class="view"><button class="btn ghost sm" id="back">← Sân chơi</button><h2 style="margin-top:10px">${esc(title)}</h2>${body}</div>`;$('back').onclick=()=>sPlay()}
-function gEnd(id,msg){const rw=gameReward(id),nb=gameDone(id);
-  modal(`<div class="end"><h2>Kết thúc lượt chơi</h2><p>${msg}</p>${rw?'':'<p class="muted">Hôm nay đã hết lượt thưởng của trò này, phần thưởng không được cộng.</p>'}${nb.length?`<div class="newb">${nb.map(b=>badgeHtml(b)).join('')}</div>`:''}<button class="btn" data-mclose>Về Sân chơi</button></div>`,()=>sPlay())}
-
-/* 1. Mở rương */
-function gChest(){
-  const rw=gameReward('chest');let keys=5,got={xu:0,pack:0,heart:0};const st=Array(9).fill(0);
-  const draw=()=>{gFrame('Mở rương',`<p>Chìa khoá còn lại: <b>${keys}</b> · Đã nhận: <b>${got.xu}</b> xu${got.pack?`, ${got.pack} túi mù`:''}${got.heart?`, ${got.heart} tim`:''}</p>
-    <div class="chestgrid">${st.map((s,i)=>`<button class="cbox s${s}" data-c="${i}" ${s||!keys?'disabled':''} aria-label="Rương ${i+1}">${ICO('game/chest')}${s===2?'<small>Khoá</small>':''}</button>`).join('')}</div>`);
-    $('view').querySelector('.chestgrid').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||b.disabled)return;const i=+b.dataset.c;
-      quickQ(ok=>{keys--;if(ok){st[i]=1;sOpen();const r=Math.random();if(r<.12){got.pack++;if(rw)P.packs++;toast('Túi mù Linh thẻ!')}else if(r<.25&&P.hearts<5){got.heart++;if(rw)P.hearts++;toast('+1 tim')}else{const x=[10,15,20][Math.random()*3|0];got.xu+=x;if(rw)P.coins+=x;toast('+'+x+' xu')}}else st[i]=2;
-        if(!keys)return gEnd('chest',`Em mở được ${st.filter(x=>x===1).length}/5 rương, nhận ${got.xu} xu${got.pack?`, ${got.pack} túi mù`:''}${got.heart?`, ${got.heart} tim`:''}.`);draw()},'Mở rương')}};
-  draw();
-}
-/* 2. Câu kho báu */
-function gFish(){
-  const rw=gameReward('fish');let end=Date.now()+90e3,catchL=[],tick,busy=false,paused=0;
-  const fishes=[['Cá nóc',5,'fish_brown'],['Cá vàng',10,'fish_orange'],['Cá hồng',8,'fish_red'],['Rương báu',20,'chest'],['Cá xanh',6,'fish_blue'],['Cá lục',6,'fish_green']];
-  gFrame('Câu kho báu',`<div class="sea"><div class="boat">${myAva('ava gfish myava')}${ICO('map/boat','bimg')}</div>${['fish_blue','fish_orange','fish_green','fish_pink','fish_red'].map((f,i)=>`<img class="fishy" src="assets/game/${f}.png" alt="" style="--d:${5+i*1.4}s;--t:${42+i*10}%;animation-delay:-${i*1.7}s">`).join('')}<img class="weed" src="assets/game/seaweed_green_a.png" alt="" style="left:8%"><img class="weed" src="assets/game/seaweed_pink_a.png" alt="" style="left:78%"><img class="weed" src="assets/game/rock_a.png" alt="" style="left:55%;height:34px"><div class="sand"></div></div>
-   <div class="fin" style="margin-top:12px"><div class="fb"><b id="fT">1:30</b> · Đã câu: <b id="fN">0</b> · <span id="fX">0</span> xu</div><button class="btn" id="cast">Thả câu</button></div><div class="chips" id="fL" style="margin-top:10px"></div>`);
-  const up=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('fT').textContent=mmss(s);if(s<=0){clearInterval(tick);if(!busy)finish()}};
-  const finish=()=>{const xu=catchL.reduce((a,f)=>a+f[1],0);if(rw)P.coins+=xu;gEnd('fish',`Em câu được ${catchL.length} con/món, tổng ${xu} xu.`)};
-  tick=setInterval(up,500);
-  $('cast').onclick=()=>{if(busy||Date.now()>end)return;busy=true;paused=Date.now();
-    quickQ(ok=>{busy=false;end+=Date.now()-paused;if(ok){const f=fishes[Math.random()<.15?3:[0,1,2,4,5][Math.random()*5|0]];catchL.push(f);snd('splash');setTimeout(sCoin,250);$('fL').insertAdjacentHTML('beforeend',`<span class="pill catch">${ICO('game/'+f[2])}${f[0]} +${f[1]}</span>`);$('fN').textContent=catchL.length;$('fX').textContent=catchL.reduce((a,x)=>a+x[1],0)}else toast('Cá xổng mất rồi!');
-      if(Date.now()>end){clearInterval(tick);finish()}},'Câu kho báu')};
-  const back=$('back').onclick;$('back').onclick=()=>{clearInterval(tick);back()};
-}
-/* 3. Pha phép thuật */
-function gPotion(){
-  const rw=gameReward('potion');let ing=0,left=6;const names=['Lá bạc hà','Giọt sương','Bột sao băng'];
-  const draw=()=>{gFrame('Pha phép thuật',`<p>Cần 3 nguyên liệu liên tiếp (trả lời đúng 3 câu liền). Sai một câu, nồi sẽ trào và phải pha lại. Còn <b>${left}</b> lượt hỏi.</p>
-    <div class="cauldron">${myAva('ava gpot myava')}<div class="potw">${Array.from({length:ing*2},(_,i)=>`<img class="bub" src="assets/game/bubble_${i%2?'a':'c'}.png" alt="" style="left:${30+i*9}%;animation-delay:${i*.3}s">`).join('')}${ICO('game/pot','pimg')}</div></div>
-    <div class="ings">${['flask_green','flask_blue','bottle_star'].map((f,i)=>`<span class="${i<ing?'on':''}">${f==='bottle_star'?ICO('ui/star'):ICO('game/'+f)}</span>`).join('')}</div>
-    <div class="chips" style="justify-content:center">${names.map((n,i)=>`<span class="pill ${i<ing?'ok':''}">${n}</span>`).join('')}</div><p style="text-align:center"><button class="btn" id="addI" style="background:#7a5af0">Thêm nguyên liệu</button></p>`);
-    $('addI').onclick=()=>quickQ(ok=>{left--;ing=ok?ing+1:0;if(!ok)toast('Nồi trào mất rồi, pha lại nhé!');
-      if(ing>=3){if(rw){P.hearts=5;P.coins+=10}return gEnd('potion','Pha thành công Bình hồi sinh: tim được hồi đầy và +10 xu!')}
-      if(!left)return gEnd('potion','Hết lượt hỏi mà chưa pha xong. Thử lại nhé!');draw()},'Pha phép thuật')};
-  draw();
-}
-/* 4. Chăm vườn chữ (lưu lâu dài) */
-const PLANT=['', 'g1','g2','g3','g4','g5'];const STAGES=['Đất trống','Hạt giống','Mầm non','Cây con','Nụ hoa','Hoa nở'];
-function plantSvg(s){return`<div class="soil">${s?ICO('game/'+PLANT[s],'pimg s'+s):''}</div>`}
-function gGarden(){
-  const G=P.garden;
-  gFrame('Chăm vườn chữ',`<p>Mỗi luống được tưới 1 lần mỗi ngày. Tưới 5 ngày, hoa sẽ nở; thu hoạch hoa để nhận <b>15 xu</b>.</p>
-   <div class="garden">${G.plots.map((s,i)=>{const w=G.wd[i]===today();return`<div class="plot"><div class="pl">${plantSvg(s)}</div><b>${STAGES[s]}</b>${s>=5?`<button class="btn sm" data-h="${i}">Thu hoạch</button>`:`<button class="btn sm ${w?'ghost':''}" data-w="${i}" ${w?'disabled':''}>${w?'Đã tưới hôm nay':'Tưới nước'}</button>`}</div>`}).join('')}</div>
-   <p class="muted">Đã thu hoạch: ${G.harvest} bông hoa.</p>`);
-  $('view').querySelector('.garden').onclick=e=>{const w=e.target.closest('[data-w]'),h=e.target.closest('[data-h]');
-    if(h){const i=+h.dataset.h;G.plots[i]=0;G.harvest++;P.coins+=15;sCoin();const nb=checkBadges(P);saveP(true);toast('+15 xu'+(nb.length?' · Huy hiệu mới!':''));return gGarden()}
-    if(w&&!w.disabled){const i=+w.dataset.w;quickQ(ok=>{if(ok){G.plots[i]=Math.min(5,G.plots[i]+1);G.wd[i]=today();P.games.garden=(P.games.garden||0)+1;checkBadges(P);saveP(true);toast('Cây lớn thêm một chút!')}else toast('Chưa đúng, thử lại câu khác nhé');gGarden()},'Chăm vườn chữ')}};
-}
-/* 5. Cây đa lớp em */
-async function gTree(){
-  gFrame('Cây đa lớp em','<p class="muted">Đang tải…</p>');
-  const all=ME.classId?await DB.query('progress',[['classId','==',ME.classId]]):[P],wk=wkey(),xp=all.reduce((s,p)=>s+(p.week===wk?(p.uid===P.uid?P.xpWeek:p.xpWeek):0),0);
-  const TH=[0,100,250,500,800,1200],lv=TH.filter(t=>xp>=t).length,nxt=TH[lv]||null,sc=.55+lv*.09;
-  const top=[...all].sort((a,b)=>(b.week===wk?b.xpWeek:0)-(a.week===wk?a.xpWeek:0)).slice(0,3);
-  gFrame('Cây đa lớp em',`<div class="nlgrid"><div class="card" style="text-align:center"><div class="treebox"><img class="timg" style="height:${90+lv*30}px" src="assets/game/${lv>=4?'tree':'tree2'}.png" alt="">${lv>=2?'<img class="bush l" src="assets/game/bush.png" alt="">':''}${lv>=3?'<img class="bush r" src="assets/game/bush.png" alt="">':''}</div>
-     <h3>Cấp ${lv} / ${TH.length}</h3><p>Cả lớp đã góp <b>${xp} XP</b> tuần này${nxt?`, còn ${nxt-xp} XP nữa để cây lên cấp`:'. Cây đa đã lớn tối đa!'}.</p><button class="btn" id="water" style="background:#5d8c2e">Góp sức (5 câu hỏi)</button></div>
-    <div class="card"><h3>Góp nhiều nhất tuần</h3>${top.map((p,i)=>`<p><b>${i+1}. ${esc(p.name)}</b> · ${p.week===wk?p.xpWeek:0} XP</p>`).join('')||'<p class="muted">Chưa có.</p>'}<p class="muted">Cây đa lớn lên theo tổng XP cả lớp kiếm được trong tuần, mỗi thứ Hai bắt đầu lại từ đầu.</p></div></div>`);
-  $('water').onclick=()=>{const rw=gameReward('tree');let n=0,ok=0;const ask=()=>quickQ(c=>{n++;if(c)ok++;if(n<5)return ask();
-    if(rw){if(P.week!==wkey()){P.week=wkey();P.xpWeek=0}P.xp+=ok*2;P.xpWeek+=ok*2}gEnd('tree',`Em trả lời đúng ${ok}/5 câu, góp ${ok*2} XP cho cây đa của lớp.`)},'Cây đa lớp em');ask()};
-}
 /* ---------- GIÁO VIÊN ---------- */
 const KIND={pre:'Đầu vào',post:'Cuối kỳ'};
 let TC=[],CUR=null,ROWS=[],SORT={k:'name',d:1},TNAV=[['class','users','Lớp & tiến độ'],['tests','clip','Bài kiểm tra'],['data','chart','Số liệu sáng kiến','Số liệu']];
@@ -1550,8 +1453,8 @@ async function tData(){
   const W={};for(const p of rows)for(const[k,w]of Object.entries(p.wk||{})){const o=W[k]??={k,hs:0,n:0,g:0,sec:0,a:0,c:0,acs:0,nl:0};if(w.n||w.g)o.hs++;o.n+=w.n||0;o.g+=w.g||0;o.sec+=w.sec||0;o.a+=w.a||0;o.c+=w.c||0;if(!w.a){o.acs+=w.acs||0;o.nl+=w.n||0}}
   const ws=Object.values(W).sort((a,b)=>a.k<b.k?-1:1).slice(-26);ws.forEach(w=>w.acc=w.a?(w.c/w.a*100):w.nl?w.acs/w.nl:NaN);
   if(ws.length){h+=`<section class="dsec"><h3>Biểu đồ. Hoạt động học trên web theo tuần</h3>${weekChart(ws)}</section>`;
-    h+=dtbl('b5','Bảng hoạt động học trên web theo tuần',['Tuần','Số HS học','Lượt bài học','Lượt trò chơi','Tổng phút','Phút TB / HS học','Tỉ lệ đúng lần đầu'],
-      ws.map(w=>[wkLbl(w.k),`${w.hs}/${N}`,w.n,w.g,Math.round(w.sec/60),w.hs?fx(w.sec/60/w.hs,1):'–',isFinite(w.acc)?fx(w.acc,1)+'%':'–']),'Tuần tính từ thứ Hai. Số liệu trước khi cập nhật tính năng này được dựng lại từ 60 lượt học gần nhất của mỗi em, nên các tuần đầu có thể thiếu.')}
+    h+=dtbl('b5','Bảng hoạt động học trên web theo tuần',['Tuần','Số HS học','Lượt bài học','Tổng phút','Phút TB / HS học','Tỉ lệ đúng lần đầu'],
+      ws.map(w=>[wkLbl(w.k),`${w.hs}/${N}`,w.n,Math.round(w.sec/60),w.hs?fx(w.sec/60/w.hs,1):'–',isFinite(w.acc)?fx(w.acc,1)+'%':'–']),'Tuần tính từ thứ Hai. Số liệu trước khi cập nhật tính năng này được dựng lại từ 60 lượt học gần nhất của mỗi em, nên các tuần đầu có thể thiếu.')}
   $('view').innerHTML=h+'</div>';
 
   /* --- thao tác --- */
@@ -1638,7 +1541,7 @@ async function seedDemo(S){
     p.day={d:today(),xp:p.log.filter(l=>dkey(new Date(l.at))===today()).reduce((a,l)=>a+l.xp,0)};p.guides=tops.slice(0,3);
     const give={an:['c_hoai','c_bongchanh','c_an','c_co','c_tianuoi','c_lacomnep','c_ech'],binh:['c_hoai','c_an','c_gio'],chi:['c_co','c_linh'],dung:['c_hoai'],em:[]}[user];
     for(const c of give)p.cards[c]=1;if(user==='an')p.companion='c_tianuoi';
-    p.garden={plots:user==='an'?[3,5,2,1]:[1,0,0,0],wd:['','','',''],harvest:user==='an'?2:0};if(user==='an'){p.games={chest:2,fish:1,potion:1,garden:3};p.packs=2}
+    p.garden={plots:user==='an'?[3,5,2,1]:[1,0,0,0],wd:['','','',''],harvest:user==='an'?2:0};if(user==='an'){p.packs=2}
     p.parentCode=({an:'AN7A2026',binh:'BINH7A26',chi:'CHI7A026',dung:'DUNG7A26',em:'EM7A2026'})[user];
     checkBadges(p);await S.set('progress',u.uid,p);await S.set('reports',p.parentCode,buildReport(p,cls));
     if(user==='dung')await S.add('comments',{studentUid:u.uid,classId:'TUTU7A',teacherUid:gv.uid,teacherName:gv.name,kind:'Nhắc nhở',text:'Dũng ơi, mấy hôm nay em chưa vào học. Em sắp xếp mỗi ngày 10 phút để học tiếp nhé!',at:T(1),read:false});
