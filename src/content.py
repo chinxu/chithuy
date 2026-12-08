@@ -320,6 +320,30 @@ CARDS = [
  dict(id='c_thukhoa', isl='LD', r=3, icon='rabbit', name='Thỏ ngọc Thủ khoa', src='Bạn đồng hành Đảo Luyện đề', d='Thỏ ngọc giương cao tấm bảng vinh danh người chinh phục mọi đề luyện.'),
 ]
 
+# Ảnh minh hoạ văn bản (Envato Elements – Photos), tạo bằng build_vb.py
+VBIMG = {
+ 'v1a': 'Chim bói cá đậu trên cành khô bên mặt nước',
+ 'v1b': 'Tổ ong mật lớn bám trên cành cây trong rừng',
+ 'v1c': 'Bầu trời đầy sao trên cánh đồng lúa và dãy núi',
+ 'v2a': 'Núi rừng xanh chìm trong mây trắng',
+ 'v2b': 'Đĩa xôi nếp trắng trên lá chuối',
+ 'v2c': 'Chiếc xuồng nằm giữa rặng dừa nước miền Tây',
+ 'v3a': 'Một người nhắm mắt thưởng thức hương hoa trong vườn',
+ 'v3b': 'Hai cây cao đứng cạnh nhau trên đồi cỏ',
+ 'v3c': 'Thuyền đánh cá trên biển lúc mặt trời mọc',
+ 'v4a': 'Những bông hoa tím biếc mọc giữa dòng nước',
+ 'v4b': 'Đường đất nhỏ giữa cánh đồng lúa xanh và hàng dừa',
+ 'v4c': 'Con đường núi uốn lượn giữa hai sườn núi',
+ 'p1': 'Bà ngồi đan len bên cửa sổ',
+ 'p2': 'Người đội nón lá chở đầy hoa đào, hoa cúc ngày Tết',
+ 'p3': 'Bông lúa chín vàng trĩu hạt',
+}
+for k, alt in VBIMG.items():
+    d = TOPICS[k] if k in TOPICS else PASSAGES[k]
+    d['img'] = f'assets/vb/{k}.jpg'; d['alt'] = alt
+for t, ps in (('de1', 'p1'), ('de2', 'p2'), ('de3', 'p3')):
+    TOPICS[t]['img'] = PASSAGES[ps]['img']; TOPICS[t]['alt'] = PASSAGES[ps]['alt']
+
 out = dict(islands=ISLANDS, topics=TOPICS, areas=AREAS, questions=Q, cards=CARDS, passages=PASSAGES)
 json.dump(out, open(os.path.join(HERE,'content.json'),'w'), ensure_ascii=False)
 from collections import Counter
