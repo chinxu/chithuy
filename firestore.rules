@@ -59,7 +59,7 @@ service cloud.firestore {
     match /submissions/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || isTeacher());
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.submitted == false;
-      allow update: if signedIn() && resource.data.uid == request.auth.uid && resource.data.submitted != true;
+      allow update: if (signedIn() && resource.data.uid == request.auth.uid && resource.data.submitted != true) || isTeacher();
       allow delete: if isTeacher();
     }
   }

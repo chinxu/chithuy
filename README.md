@@ -41,6 +41,15 @@ Tệp `index.html` chạy được ngay ở **chế độ chạy thử**: mở b
 - Tên đăng nhập: chữ không dấu, số, dấu chấm, gạch dưới (vd `an.nguyen`). Mật khẩu ít nhất 6 ký tự.
 - Học sinh quên mật khẩu: giáo viên vào Firebase → Authentication → tìm `tendangnhap@tutu7.app` → xóa tài khoản; học sinh đăng ký lại (tiến độ cũ sẽ mất), hoặc đổi mật khẩu thủ công trong Console.
 
+## Soạn đề kiểm tra
+- Giáo viên vào **Bài kiểm tra → + Soạn đề mới**.
+- Thêm câu hỏi theo 3 cách: nhập từ file Excel (tải **file Excel mẫu** ngay trên trang), thêm từng câu trực tiếp, hoặc lấy câu từ ngân hàng của web.
+- 6 loại mục: VB (văn bản dùng chung), TN (trắc nghiệm), DS (đúng/sai), TLN (trả lời ngắn), NOI (nối cột), TL (tự luận).
+- Đặt giờ mở và giờ đóng đề, chọn các lớp được giao. Sau này bấm **Sửa đề** hoặc **Giao thêm lớp** để thêm lớp.
+- Học sinh chỉ làm được trong khung giờ mở. Bài được lưu tự động; hết giờ hoặc tới giờ đóng đề thì tự nộp.
+- Câu tự luận: giáo viên chấm trong **Kết quả → Chấm bài**.
+- Nếu đã dán luật Firestore từ trước, hãy dán lại tệp `firestore.rules` mới (giáo viên cần quyền ghi điểm tự luận vào bài làm).
+
 ## Lưu ý
 - Ai có mã kết nối phụ huynh đều xem được báo cáo của em đó, nên chỉ gửi mã cho đúng phụ huynh.
 - Điểm bài học và bài kiểm tra được chấm ngay trên máy học sinh, đáp án nằm trong tệp web. Phù hợp để luyện tập và kiểm tra lấy điểm động viên, chưa nên dùng cho kiểm tra lấy điểm chính thức.
