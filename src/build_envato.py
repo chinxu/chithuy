@@ -91,3 +91,48 @@ if 'spacepixelcreative' not in cr:
            'giấy phép Envato Elements (dùng trong dự án này; không phân phối lại riêng lẻ các tệp ảnh).\n')
     open(A + 'CREDITS.txt', 'w', encoding='utf-8').write(cr)
 print('envato ok')
+
+# ================= bộ soni-sokell (Envato): Linh thẻ, trò chơi, icon nhỏ =================
+E2 = '/home/claude/env2/trim/'
+def env2(n):
+    return Image.open(E2 + n + '.png').convert('RGBA')
+
+CARD = {'c_hoai': 'kids_avatars_boy', 'c_bongchanh': 'nature_and_ecology_bird_nest', 'c_an': 'kids_avatars_student',
+        'c_co': 'kids_avatars_farmer', 'c_tianuoi': 'organic_farming_farmer', 'c_linh': 'quality_control_certified',
+        'c_lacomnep': 'organic_farming_plant', 'c_gio': 'sky_and_weather_windy', 'c_concon': 'romance_love_letter',
+        'c_duysen': 'study_books_with_apple', 'c_ech': 'cute_animals_frog_emoji', 'c_hoco': 'cute_animals_tiger_emoji',
+        'c_thomoc': 'survival_axe', 'c_hokhanh': 'nature_and_ecology_forest', 'c_cotutu': 'cute_animals_owl_emoji',
+        'c_cauBe3': 'kids_avatars_musician', 'c_antunai': 'kids_avatars_girl', 'c_thuyen': 'sky_and_weather_sunrise',
+        'c_bo': 'organic_farming_watering', 'c_chienchien': 'cute_animals_chick_emoji', 'c_hoatim': 'flowers_violet_flower',
+        'c_aocham': 'flowers_iris', 'c_cogome': 'organic_farming_farmer_hat', 'c_khanlen': 'gift_collection_pink_gift',
+        'c_hatthoc': 'organic_farming_haystack', 'c_thukhoa': 'study_graduation'}
+import glob as _g
+def pick(n):
+    if os.path.exists(E2 + n + '.png'): return env2(n)
+    m = sorted(_g.glob(E2 + n + '*.png'))
+    assert m, n
+    return Image.open(m[0]).convert('RGBA')
+for c, n in CARD.items():
+    save(pick(n), f'{A}cards/{c}.png', 320)
+
+# icon nhỏ thanh trên: tim có cánh, sao, tai nghe nhạc
+save(pick('heart_red'), A + 'ui/heart.png', 96)
+save(pick('star_top'), A + 'ui/star.png', 96)
+save(pick('romance_love_music'), A + 'icons/music.png', 96)
+
+# trò chơi
+for o, n in [('fish_orange', 'ocean_life_clown_fish'), ('fish_blue', 'ocean_life_dolphin'), ('fish_green', 'ocean_life_codfish'),
+             ('fish_red', 'ocean_life_crab'), ('fish_brown', 'ocean_life_salmon'), ('fish_pink', 'ocean_life_starfish'),
+             ('seaweed_green_a', 'ocean_life_seagrass'), ('seaweed_pink_a', 'ocean_life_sea_urchin'), ('rock_a', 'nature_and_ecology_boulder'),
+             ('rod', 'survival_fishing_rod'), ('testtube', 'magic_and_mystic_magic_wand'), ('crystal', 'magic_and_mystic_crystal'),
+             ('pot', 'magic_and_mystic_cauldron'), ('g1', 'organic_farming_seeding'), ('g2', 'organic_farming_plant'),
+             ('g3', 'organic_farming_sprouts'), ('g4', 'flowers_tulip'), ('g5', 'organic_farming_sunflower'),
+             ('tree', 'organic_farming_apple_tree'), ('bush', 'organic_farming_grass')]:
+    save(pick(n), f'{A}game/{o}.png', 192)
+cr = open(A + 'CREDITS.txt', encoding='utf-8').read()
+if 'soni-sokell' not in cr:
+    cr += ('- Linh thẻ, trò chơi, tim/sao/tai nghe: các bộ "3D Illustrations" của soni-sokell trên Envato Elements (Cute Animals, Kids Avatars, '
+           'Bees, Nature and Ecology, Sky and Weather, Organic Farming, Quality Control, Gift Collection, Survival, Flowers, '
+           'Magic and Mystic, Romance, Music Instruments, Study, Ocean Life), cùng giấy phép Envato Elements nói trên.\n')
+    open(A + 'CREDITS.txt', 'w', encoding='utf-8').write(cr)
+print('soni ok')

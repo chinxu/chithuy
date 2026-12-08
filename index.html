@@ -352,6 +352,26 @@ img{max-width:100%}
 .gcard .gart .ico{max-height:84px}
 .node2.th .rimg{width:80%;height:80%}
 .xb .ico{width:28px;height:28px}
+
+/* v6: Linh thẻ mới */
+.lt{position:relative;overflow:hidden;border:3px solid rgb(255 255 255/.55);padding:8px 8px 12px;min-height:206px;transition:transform .15s}
+.lt:not(.off):hover{transform:translateY(-3px) rotate(-1deg)}
+.lt .rs{position:absolute;top:6px;left:8px;z-index:2;font-style:normal;font-size:12px;letter-spacing:-1px;color:#fff6b0;text-shadow:0 1px 2px rgb(0 0 0/.35)}
+.lt .art{position:relative;padding:6px;background:radial-gradient(circle at 50% 38%,#fff 0 38%,var(--g1) 75%,var(--g2));box-shadow:inset 0 -6px 12px rgb(0 0 0/.08)}
+.lt.r1{--g1:#dff3fb;--g2:#b6e0f2}.lt.r2{--g1:#ece4ff;--g2:#cdbcff}.lt.r3{--g1:#fff3c4;--g2:#ffd96a}
+.lt .art img{width:94%;height:94%;filter:drop-shadow(0 6px 6px rgb(0 0 0/.22))}
+.lt .nm{font-size:14.5px;text-shadow:0 1px 2px rgb(0 0 0/.25)}
+.lt.r3::after,.lt.r2::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgb(255 255 255/.55) 50%,transparent 60%);transform:translateX(-60%);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
+.lt.r2::after{animation-duration:4.5s;background:linear-gradient(115deg,transparent 42%,rgb(255 255 255/.35) 50%,transparent 58%)}
+@keyframes shine{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.lt.off{--g1:#eef1f4;--g2:#dfe4ea}.lt.off .rs{opacity:.5}
+.lt.off .art img{filter:brightness(0) opacity(.18)}
+.lt.off .art b{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:#6b7686}
+.cardbig{position:relative;overflow:hidden;border:4px solid rgb(255 255 255/.6)}
+.cardbig img{background:radial-gradient(circle at 50% 38%,#fff 0 38%,var(--g1) 75%,var(--g2));filter:none}
+.cardbig.r1{--g1:#dff3fb;--g2:#b6e0f2}.cardbig.r2{--g1:#ece4ff;--g2:#cdbcff}.cardbig.r3{--g1:#fff3c4;--g2:#ffd96a}
+@media (prefers-reduced-motion:reduce){.lt::after{animation:none!important}}
+.lt .rs{font-size:15px;color:#ffd23f;-webkit-text-stroke:.6px #8a5a00;text-shadow:0 1px 0 rgb(0 0 0/.25)}
 </style>
 <style>@media(min-width:901px){.top #logout2{display:none}}</style><script>
 (()=>{
@@ -578,7 +598,7 @@ function radarSvg(rd,col='#4656d8'){
 
 const cardArt=c=>`<img src="assets/cards/${c.id}.png" alt="" aria-hidden="true" loading="lazy">`;
 const RAR=['','Thường','Hiếm','Huyền thoại'];
-const cardHtml=(c,own=true,n=0)=>`<button class="lt r${c.r} ${own?'':'off'}" data-card="${c.id}" aria-label="${own?esc(c.name):'Thẻ chưa có'}"><span class="art">${own?cardArt(c):'<b>?</b>'}</span><b class="nm">${own?esc(c.name):'???'}</b><small>${own?RAR[c.r]:'Chưa mở'}${n>1?' ×'+n:''}</small></button>`;
+const cardHtml=(c,own=true,n=0)=>`<button class="lt r${c.r} ${own?'':'off'}" data-card="${c.id}" aria-label="${own?esc(c.name):'Thẻ chưa có'}"><i class="rs">${'★'.repeat(c.r)}</i><span class="art">${cardArt(c)}${own?'':'<b>?</b>'}</span><b class="nm">${own?esc(c.name):'???'}</b><small>${own?RAR[c.r]:'Chưa mở'}${n>1?' ×'+n:''}</small></button>`;
 /* ---------- Giọng đọc (Web Speech API, giọng tiếng Việt có sẵn trên máy) ---------- */
 const TTS={auto:(()=>{try{return localStorage.getItem('tv7auto')==='1'}catch(e){return false}})(),v:null,ok:'speechSynthesis' in window,warned:false};
 function ttsPick(){if(!TTS.ok)return null;const vs=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));if(!vs.length)return null;
