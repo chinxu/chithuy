@@ -267,7 +267,7 @@ chat(T,'Em gái hỏi: "Sao người ta nói đồng hồ \'chạy\'? Đồng h�
 
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
-for _f in ['more_d1.py','more_d2.py','more_d3.py','more_d4.py','more_de.py','more_bank.py']: exec(open(os.path.join(HERE,_f),encoding='utf-8').read())
+for _f in ['more_d1.py','more_d2.py','more_d3.py','more_d4.py','more_de.py','more_bank.py','more_ontap.py']: exec(open(os.path.join(HERE,_f),encoding='utf-8').read())
 
 # ================= ĐẢO TU TỪ (ngân hàng cũ) =================
 old = json.load(open('/home/claude/build/data.json'))['questions']
